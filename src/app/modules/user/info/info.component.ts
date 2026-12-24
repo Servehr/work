@@ -1,18 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { InputFieldComponent } from '../../../components/controls/input-field/input-field.component';
 import { FormGroup } from '@angular/forms';
 import { LabelComponent } from '../../../components/controls/label/label.component';
 import { BotinComponent } from '../../../components/controls/botin/botin.component';
 import { NgStyle } from '@angular/common';
+import { PageTittleComponent } from '../section/page-tittle/page-tittle.component';
 
 @Component({
   selector: 'app-info',
   standalone: true,
-  imports: [InputFieldComponent, LabelComponent, BotinComponent, NgStyle],
+  imports: [InputFieldComponent, LabelComponent, BotinComponent, NgStyle, PageTittleComponent],
   templateUrl: './info.component.html',
   styleUrl: './info.component.scss'
 })
 export class InfoComponent {
+
+   title = signal<string>('Profile')
    
    heading: string = 'User Information'
 
@@ -27,7 +30,7 @@ export class InfoComponent {
    } 
 
    style = {
-      'padding' : '5px 10px 5px 10px'
+      'padding' : '3px 5px 3px 5px'
    }
 
   //  registerForm: FormGroup;

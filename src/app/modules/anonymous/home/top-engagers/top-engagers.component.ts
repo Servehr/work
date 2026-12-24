@@ -30,7 +30,7 @@ export class TopEngagersComponent {
 
   ngOnChanges(changes: SimpleChanges): void 
   {
-     console.log(changes)   
+    //  console.log(changes)   
   }
 
 

@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideZoneChangeDetection, isDevMode, APP_INITIALIZER } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection, isDevMode, APP_INITIALIZER, inject } from '@angular/core';
 import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -22,7 +22,6 @@ import { GeolocationService } from './util/location/geolocation.service';
 import { LocationService } from './util/location/location.service';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideToastr } from 'ngx-toastr'
-import { CategoryEffect } from './state/effects/management/category.effects';
 import { RemoveEffect } from './state/effects/remove.effects';
 import { DivisionEffect } from './state/effects/management/division.effects';
 import { DepartmentEffect } from './state/effects/management/department.effects';
@@ -31,6 +30,9 @@ import { RexourceEffect } from './state/effects/management/rexource.effects';
 import { PageEffect } from './state/effects/management/page.effects';
 import { AboutUsEffect } from './state/effects/cms/about.effects';
 import { AktionEffect } from './state/effects/management/aktion.effects';
+import { ProfessionalsService } from './service/professions/professionals.service';
+import { ArtisanEffect } from './state/effects/management/artisan.effects';
+import { UserTypeEffect } from './state/effects/administration/user-type.effects';
 
 
 export function initializeLocation(locationService: LocationService) 
@@ -39,16 +41,33 @@ export function initializeLocation(locationService: LocationService)
 }
 
 
+// {
+//   provide: APP_INITIALIZER,
+//   useFactory: initializeLocation,
+//   deps: [LocationService],
+//   multi: true
+// },
 
+
+// {
+//      provide: APP_INITIALIZER,
+//      useFactory: () => 
+//      {
+//         const configService = inject(ProfessionalsService);
+//         return () => configService.loadInitialData();
+//      }, 
+//    },
 
 
 export const appConfig: ApplicationConfig = {
   providers: [
     // {
-    //   provide: APP_INITIALIZER,
-    //   useFactory: initializeLocation,
-    //   deps: [LocationService],
-    //   multi: true
+    //   provide: APP_INITIALIZER,    
+    //   useFactory: () => 
+    //   {
+    //      const configService = inject(ProfessionalsService);
+    //      return () => configService.loadInitialData();
+    //   }, 
     // },
     provideAnimations(),
     provideToastr({
@@ -66,8 +85,8 @@ export const appConfig: ApplicationConfig = {
     provideStore(AppReducer),
     provideEffects(
         [
-          AuthEffect, UserEffect, AktionEffect, JobEffect, AboutUsEffect,
-          CategoryEffect, RemoveEffect, DivisionEffect, DepartmentEffect, RoleEffect, RexourceEffect, PageEffect
+          AuthEffect, UserEffect, AktionEffect, JobEffect, AboutUsEffect, UserTypeEffect,
+          ArtisanEffect, RemoveEffect, DivisionEffect, DepartmentEffect, RoleEffect, RexourceEffect, PageEffect
         ]
     ),
     provideRouterStore({
@@ -77,8 +96,18 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([requestInterceptor])
     ),
     provideQuillConfig({}),
-    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
+    provideStoreDevtools(
+      { maxAge: 25, logOnly: !isDevMode(), autoPause: true,  trace: false, traceLimit: 75 }
+    ),
     AuthService,
     // provideAngularPaystack(`${environment.PUBLIC_KEY}`)
   ]
 };
+
+
+    // provideRouter(routes, 
+    //               withRouterConfig({ onSameUrlNavigation: 'reload' }),
+    //               withInMemoryScrolling({
+    //                 scrollPositionRestoration: 'top',
+    //               })
+    //             ),

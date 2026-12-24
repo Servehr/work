@@ -46,7 +46,7 @@ export class ImageListingScrollingComponent {
           alt: ''
         },
         {
-          logo: '../../../../../logo/mobil.jpg ',
+          logo: '../../../../../logo/mobil.jpg',
           name: '9:00am',
           alt: ''
         },
@@ -57,16 +57,6 @@ export class ImageListingScrollingComponent {
         },
         {
           logo: '../../../../../logo/total-energy.jpg',
-          name: '9:00am',
-          alt: ''
-        },
-        {
-          logo: '../../../../../logo/milo-logo-png_seeklogo-326243.png',
-          name: '9:00am',
-          alt: ''
-        },
-        {
-          logo: '../../../../../logo/samsung-logo-png_seeklogo-122017.png',
           name: '9:00am',
           alt: ''
         },

@@ -1,79 +1,140 @@
-<div 
-    class="container gap-1 md:p-0 mb-5 -mt-3 px-5"
->
-  <div 
-    class="flex space-between-10 items-center"
-  >
-    <p 
-      class="font-bold text-md text-gray-500 mb-3"
-    >
-      {{ PageTitle }}
-    </p>
-
+@if(fetchingData() === true)
+{
     <div 
-      class="rounded-full flex justify-center ml-5 -mt-1 items-center w-fit py-1 px-1 hover:border-2 hover:border-[#3e4095] hover:py-1 hover:px-1 cursor-pointer"
-      (click)="userToggle('Add Staff')"
+      class="h-[400px] box-shadow w-full flex justify-center items-center"
     >
-      <ng-icon 
-        [svg]="addIcon" 
-        [size]="'20'" 
-        [color]="'black'"
-      />
+        <app-loader></app-loader>
     </div>
-  </div>
+}
 
-
+@if(fetchingData() === false)
+{ 
   <div 
-    class="flex md:block md:w-full border-y-2 bg-red-600 h-fit overflow-y-scroll shadow-md bg-white mt-4 pb-20"
+    class="px-1 md:px-1"
   >
-    <table>
-      <thead>
-        @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
-          <tr>
-            @for (header of headerGroup.headers; track header.id) {
-              @if (!header.isPlaceholder) {
-                <th>
-                  <ng-container
-                    *flexRender="
-                      header.column.columnDef.header;
-                      props: header.getContext();
-                      let header
-                    "
-                  >
-                    <div [innerHTML]="header"></div>
-                  </ng-container>
-                </th>
-              }
-            }
-          </tr>
-        }
-      </thead>
-      <tbody>
-        @for (row of table.getRowModel().rows; track row.id) {
-          <tr class="table-row-hover">
-            @for (cell of row.getVisibleCells(); track cell.id) {
-              <td>
-                <ng-container
-                  *flexRender="
-                    cell.column.columnDef.cell;
-                    props: cell.getContext();
-                    let cell
-                  "
-                >
-                  <div [innerHTML]="cell"></div>
-                </ng-container>
-              </td>
-            }
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+    <div 
+      class="grid md:grid-cols-12 grid-cols-1 gap-5 mt-7 mb-2 justify-center items-center md:px-3"
+    >
+      <div 
+        class="flex space-between-10 items-center"
+      >
+        <p 
+          class="font-bold text-md text-gray-500 mb-3"
+        >
+          {{ PageTitle }}
+        </p>
 
-</div>
+        <div 
+          class="rounded-full flex justify-center ml-5 -mt-1 items-center w-fit py-1 px-1 hover:border-2 hover:border-[#3e4095] hover:py-1 hover:px-1 cursor-pointer"
+          (click)="userToggle('Add Staff')"
+        >
+          <ng-icon 
+            [svg]="addIcon" 
+            [size]="'20'" 
+            [color]="'black'"
+          />
+        </div>
+      </div>
+    </div>
+
+    @if(data()?.length > 0)
+    {
+      <div 
+        class="flex md:block md:w-full px-3 bg-red-600 h-fit overflow-y-scroll shadow-md bg-white mt-1 pb-20"
+      >
+        <table>
+          <thead>
+            @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
+              <tr>
+                @for (header of headerGroup.headers; track header.id) {
+                  @if (!header.isPlaceholder) {
+                    <th>
+                      <ng-container
+                        *flexRender="
+                          header.column.columnDef.header;
+                          props: header.getContext();
+                          let header
+                        "
+                      >
+                        <div [innerHTML]="header"></div>
+                      </ng-container>
+                    </th>
+                  }
+                }
+              </tr>
+            }
+          </thead>
+          <tbody>
+            @for (row of table.getRowModel().rows; track row.id) {
+              <tr class="table-row-hover">
+                @for (cell of row.getVisibleCells(); track cell.id) {
+                  <td>
+                    <ng-container
+                      *flexRender="
+                        cell.column.columnDef.cell;
+                        props: cell.getContext();
+                        let cell
+                      "
+                    >
+                      <div [innerHTML]="cell"></div>
+                    </ng-container>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+
+    @if(data()?.length === 0)
+    {
+      <div
+        class="w-full h-[600px] flex justify-center items-center mx-auto border-2 border-gray-200"
+      >
+        No record for staff yet
+      </div>
+    }
+
+  </div>
+}
 
 
 <app-modal 
+  [isOpen]="writeStaff()" 
+  title="title" 
+  [modalWidth]="modalWidth"
+  (closeModal)="closeWriteStff()"
+  (confirmAction)="onConfirm()"
+>
+  <app-write-staff 
+    [title]="title" 
+    [buttonName]="buttonName" 
+    (close)="closeWriteStff()"
+    [openWriteStaff]="writeStaff()"
+  >
+  </app-write-staff>
+</app-modal>
+
+<app-modal 
+  [isOpen]="administring" 
+  title="title" 
+  [modalWidth]="'w-[650px]'"
+  (closeModal)="administring = false"
+  (confirmAction)="onConfirm()"
+>
+  <app-administer
+    [title]="title" 
+    [buttonName]="buttonName" 
+    (close)="administring = false"
+    [authority]="authority()"
+  >
+  </app-administer>
+</app-modal>
+
+
+<!-- <app-modal 
   [isOpen]="isModalOpen" 
   title="title" 
   [modalWidth]="modalWidth"
@@ -85,22 +146,8 @@
   >
      You are about to delete category
   </app-remove>
-</app-modal>
+</app-modal> -->
 
-<app-modal 
-  [isOpen]="writeStaff" 
-  title="title" 
-  [modalWidth]="modalWidth"
-  (closeModal)="writeStaff = false"
-  (confirmAction)="onConfirm()"
->
-  <app-write-staff 
-    [title]="title" 
-    [buttonName]="buttonName" 
-    (close)="writeStaff = false"
-  >
-  </app-write-staff>
-</app-modal>
 
 <app-modal 
   [isOpen]="takeActionOnStaff" 
@@ -115,19 +162,4 @@
     (close)="takeActionOnStaff = false"
   >
   </app-take-action-on-staff>
-</app-modal>
-
-<app-modal 
-  [isOpen]="administring" 
-  title="title" 
-  [modalWidth]="'w-[650px]'"
-  (closeModal)="administring = false"
-  (confirmAction)="onConfirm()"
->
-  <app-administer
-    [title]="title" 
-    [buttonName]="buttonName" 
-    (close)="administring = false"
-  >
-  </app-administer>
 </app-modal>

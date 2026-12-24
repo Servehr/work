@@ -7,6 +7,12 @@ export const UserInitialState: Profile =
         firstname: "",
         surname: 0,
         profilePicture: ""
+    },
+    staff: {
+       firstname: "", 
+       surname: "",
+       role: "",
+       department: "",
     }
 }
 
@@ -15,6 +21,12 @@ export const UserProfileInitialState: Profile = {
         firstname: "",
         surname: 0,
         profilePicture: ""
+    },
+    staff: {
+        firstname: "",
+        surname: "",
+        role: "",
+        department: ""
     }
 }
 

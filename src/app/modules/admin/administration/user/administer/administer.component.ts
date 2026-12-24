@@ -1,4 +1,4 @@
-import { Component, computed, EventEmitter, inject, Input, OnInit, Output, signal, TemplateRef } from '@angular/core';
+import { Component, computed, EventEmitter, inject, input, Input, OnInit, Output, signal, SimpleChanges, TemplateRef } from '@angular/core';
 import {
   createAngularTable,
   getCoreRowModel,
@@ -14,7 +14,7 @@ import { bootstrapPlusCircleFill } from '@ng-icons/bootstrap-icons';
 import { NgIcon } from '@ng-icons/core';
 import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { getResponseMessage, getSpinnerStatus } from '../../../../../state/selectors/spinner.selector';
-import { categoryNameRequired, categoryDescriptionRequired } from '../../../management/category/write-category/write-category.component';
+import { artisanNameRequired, artisanDescriptionRequired } from '../../../management/artisan/write-artisan/write-artisan.component';
 import { Store } from '@ngrx/store';
 import AppState from '../../../../../state/app.state';
 import { InputFieldComponent } from '../../../../../components/controls/input-field/input-field.component';
@@ -81,11 +81,13 @@ export class AdministerComponentmponent  implements OnInit {
    'color': 'black',
    'padding': '20px'
   }
+
+  authority = input<{ user: string, roleId: string, roleName: string, passport: string }>({ user: '', roleId: '', roleName: '', passport: '' })
   
   errorMessages = 
   { 
-    categoryNameRequired: 'Enter category name', 
-    categoryDescriptionRequired: 'Write a note about category to be created'
+    artisanNameRequired: 'Enter category name', 
+    artisanDescriptionRequired: 'Write a note about category to be created'
   }   
     
   departments:{ _id: string, name: string }[] = 
@@ -95,13 +97,6 @@ export class AdministerComponentmponent  implements OnInit {
     { _id: 'Finance', name:'Finance' },
     { _id: 'agent', name:'Agent' },
   ]
-    
-  actions:{ _id: string, name: string }[] = 
-  [
-    { _id: 'Human Resource', name:'HR Manager' },
-    { _id: 'Sales', name: 'Sales Manager' },
-    { _id: 'Finance', name:'Finance Manager' }
-  ]
 
   administerForm: FormGroup
 
@@ -109,8 +104,7 @@ export class AdministerComponentmponent  implements OnInit {
   {
     this.administerForm = new FormGroup(
      {
-       department: new FormControl('-1', [categoryNameRequired]),
-       actions: new FormControl('-1', [categoryDescriptionRequired])
+       role: new FormControl('-1', [artisanDescriptionRequired])
       }
     ) 
     this.store.select(getResponseMessage).subscribe((data) => 
@@ -123,142 +117,11 @@ export class AdministerComponentmponent  implements OnInit {
   
   ngOnInit(): void 
   {
+    console.log(this.authority())
     this.store.select(getSpinnerStatus).subscribe((data: any) => {
       // this.isLoading = status
     })
   }  
-
-  // 2. Define data
-  data = signal<Person[]>([
-    { firstName: 'Tanner', lastName: 'Linsley', role: 'Admin', department: 'Sales' },
-    { firstName: 'Stephen', lastName: 'Fresh', role: 'Super Admin', department: 'Director' },
-    { firstName: 'Bimbo', lastName: 'Awomasun', role: 'Manager', department: 'Sales' },
-    { firstName: 'Bright', lastName: 'Ben', role: 'Human Resource', department: 'Recruitment' },
-    { firstName: 'Wasiu', lastName: 'Kehinde', role: 'Secretary', department: 'Reception' },
-  ]);
-
-  onConfirm = () => 
-  {
-     
-  } 
-
-  columns: ColumnDef<any>[] = [
-    {
-       accessorKey: 'firstName',
-       header: 'First Name'
-    },
-    {
-       accessorKey: 'lastName',
-       header: 'Last Name'
-    },
-    {
-       accessorKey: 'role',
-       header: 'Role'
-    },
-    {
-       accessorKey: 'department',
-       header: 'Department'
-    },
-    {
-       accessorKey: '...',
-       header: 'Administer',
-       cell: (context) => {
-        
-        //  const name: string = context.row.getValue('name')
-        //  const description: string = context.row.getValue('description')
-         const rowData: any =  { name: '', description: '' }
-
-         return flexRenderComponent(
-            EditComponent, {
-              inputs: {
-                value: context.getValue<string>(),
-                data: rowData
-              },
-              outputs: {
-                clickEvent: (cellData) => 
-                { 
-                  this.change(cellData)
-                }
-              }
-            }
-         )
-       }       
-    },
-    // {
-    //    accessorKey: '...',
-    //    header: 'Change',
-    //    cell: (context) => {
-    //      return flexRenderComponent(
-    //         EditComponent, {
-    //           inputs: {
-    //             value: context.getValue<string>()
-    //           },
-    //           outputs: {
-    //             clickEvent: (value) => this.handleClick(value)
-    //           }
-    //         }
-    //      )
-    //    }       
-    // },
-    {
-       accessorKey: '...',
-       header: '',
-       cell: (context) => {
-        
-        //  const name: string = context.row.getValue('name')
-        //  const description: string = context.row.getValue('description')
-         const rowData: any =  { name: '', description: '' }
-
-         return flexRenderComponent(
-            EditComponent, {
-              inputs: {
-                value: context.getValue<string>(),
-                data: rowData
-              },
-              outputs: {
-                clickEvent: (cellData) => 
-                { 
-                  this.change(cellData)
-                }
-              }
-            }
-         )
-       }      
-    },
-    {
-       accessorKey: 'firstName',
-       header: '',
-       cell: (context) => {
-         return flexRenderComponent(
-            DeleteComponent, {
-              inputs: {
-                value: context.getValue<string>()
-              },
-              outputs: {
-                clickEvent: (value) => this.takeAction(value)
-              }
-            }
-         )
-       }       
-    }
-  ]
-
-  // 4. Create the table instance
-  table = createAngularTable(() => ({
-    data: this.data(),
-    columns: this.columns,
-    getCoreRowModel: getCoreRowModel(),
-  }))
-
-  callOut = () => 
-  {
-      alert("Yeah!! Good")
-  }
-
-  takeAction(data: string)
-  {
-     this.takeActionOnStaff = true
-  }
 
   closeModal()
   {
@@ -270,14 +133,17 @@ export class AdministerComponentmponent  implements OnInit {
 
   }
 
-  wrteCategory()
+  writeCategory()
   {
 
   }
 
-  ToggleWithTitle(data: string)
+  ngOnChanges(changes: SimpleChanges): void 
   {
-
+    if(changes['authority'])
+    {
+      console.log(this.authority()?.roleName)
+    }
   }
 
   ChangeOnButtonHoverIn()

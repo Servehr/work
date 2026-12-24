@@ -35,9 +35,6 @@ export class AboutUsEffect {
              .pipe(
                 map((data) => 
                 {
-                  console.log(data)
-                  console.log(data?.data)
-                  console.log(data?.data?.aboutus)
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200, page: 'write-about' }}))
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "write-about"  }))
                   return ABOUT_SUCCESS({ about: data?.data })

@@ -4,5 +4,11 @@ export interface Profile
         firstname: string
         surname: number
         profilePicture: string
+    },
+    staff: {
+        firstname: string
+        surname: string
+        role: string
+        department: string
     }
 }

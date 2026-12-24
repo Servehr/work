@@ -29,20 +29,20 @@ export class AuthEffect {
             return this.authService.login(action.email, action.password)
              .pipe(
                 map((data) => {
-                  console.log(data)
-                  console.log("Talk to me")
+                  Object.assign(data?.data, { token: data?.data?.token })
                   let stringIt = JSON.stringify(data?.data)
                   let parsetData = JSON.parse(stringIt)
-                  Object.assign(parsetData?.user, { token: data?.data?.token })
-                  const user = this.authService.formatUserResponse(data?.message, parsetData?.user)
+                  
+                  const user = this.authService.formatUserResponse(data?.message, parsetData)
+                  
                   this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "authenticate-uxer"  }))
-                  this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
+                  // this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
                   return LOGIN_SUCCESS({ auth: user });
               }),
               catchError((err: any) => 
                 {
                   this.store.dispatch(SetErrorMessage({ msg: err.error?.message, statusCode: err.error?.statusCode, operation: "authenticate-user"  }))
-                  this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400 }}))
+                  this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400, page: 'login' }}))
                   return of();
                 }
               )
@@ -51,14 +51,31 @@ export class AuthEffect {
         )
     })
 
+    // loginSuccess$ = createEffect(
+    //   () =>
+    //     this.actions$.pipe(
+    //       ofType(LOGIN_SUCCESS),
+    //       tap((action) => {
+    //         console.log(action)
+    //         this.router.navigate(['/dashboard']).then(success => {
+    //           // console.log('Navigation successful:', success);
+    //         });
+    //       })
+    //     ),
+    //   { dispatch: false }
+    // )
+
     loginRedirect$ = createEffect(() => {
-      return this.actions$.pipe(
-        ofType(LOGIN_SUCCESS),
-          tap((action) => {
-            this.router.navigate(['dashboard'])
-          })
-        )
-    }, { dispatch: false })
+        return this.actions$.pipe(
+          ofType(LOGIN_SUCCESS),
+            tap(() => {
+              // this.router.navigate(['/dashboard'])
+              this.router.navigate(['/'])
+            })
+          )
+      }, 
+      { dispatch: false }
+    )
 
     register$ = createEffect(() => {
        return this.actions$.pipe(
@@ -69,7 +86,7 @@ export class AuthEffect {
                 map((data) => {
                   this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "register-user"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
-                   return REGISTER_SUCCESS({ data: data?.data })
+                  return REGISTER_SUCCESS({ data: data?.data })
                 }),
                 catchError((err: any) => 
                   {
@@ -114,9 +131,8 @@ export class AuthEffect {
           exhaustMap((action) => {
              return this.authService.forgot(action?.email)
              .pipe(
-                map((data) => {
-                  console.log(data)
-                  console.log(data?.data)
+                map((data) => 
+                {
                   this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "forgot-user"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
                   return FORGOT_SUCCESS()

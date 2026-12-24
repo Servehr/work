@@ -35,6 +35,7 @@ export class HeaderComponent implements OnInit {
     broadcastService = inject(BroadcastService)
     router = inject(Router)
     postJob = signal<boolean>(false)
+    db = inject(DatabaseService)
 
     modalWidth = signal<string>('w-[700px]')
     style =  signal({
@@ -158,16 +159,16 @@ export class HeaderComponent implements OnInit {
 
     async logOutUser()
     {      
-       this.logOut.update((currentValue: boolean) => !currentValue)
+      this.logOut.update((currentValue: boolean) => !currentValue)
       
-       await this.dbService.removeUser()
-       this.takeOut$.subscribe(() =>
-       {
-         this.store.dispatch(PASS_THE_TOKEN())
-         this.logOut.update((currentValue: boolean) => !currentValue)
-         this.sendMessage()
-         this.router.navigate(['auth/login'])
-       })
+      await this.dbService.removeUser()
+      this.takeOut$.subscribe(() =>
+      {
+        this.store.dispatch(PASS_THE_TOKEN())
+        this.logOut.update((currentValue: boolean) => !currentValue)
+        this.sendMessage()
+        this.router.navigate(['auth/login'])
+      })
     }
 
     wrteCategory()
@@ -206,6 +207,24 @@ export class HeaderComponent implements OnInit {
     closeModal()
     {
       this.postJob.update((toggle) => !toggle)
+    }
+
+    goToPage  = async (page: any) =>
+    {
+      if(page === '/dashboard')
+      {
+        const userType = await this.db.getUser()
+        if(userType[0].uType === 'admin')
+        {
+          this.router.navigate(['/admin'])
+        } else {
+          this.router.navigate(['/user'])
+        } 
+      }
+      if(page !== '/dashboard')
+      {
+        this.router.navigate([page])
+      }   
     }
 
 }

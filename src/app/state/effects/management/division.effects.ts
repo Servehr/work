@@ -121,7 +121,7 @@ export class DivisionEffect {
                       this.store.dispatch(LOAD_DIVISIONS({ category: action.category, page: Number(action.page), limit: Number(action.perPage) }))
                     },
                     error: (err) => { 
-                      this.toastr.error( err?.error?.message, 'Error updating category'),
+                      this.toastr.error( err?.error?.message, 'Error updating division'),
                       this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400  } }))
                     },
                     complete: () => { 

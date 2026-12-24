@@ -10,8 +10,20 @@
       >
          
         <div 
-          class="bg-white shadow-md p-4 static"
+          class="bg-white shadow-md px-1 static flex items-center space-between gap-6"
         >
+          <div 
+            class="w-1/12 flex items-center justify-center"
+          >
+            <app-image
+               [src]="logo()"
+               [alt]="'alt'"
+               [height]="height()"
+               [width]="width()"
+               class="cursor-none"
+            >
+            </app-image> 
+         </div>
           <p class="text-[26px] text-black -mt-2">{{ 'Daily Intelligence Studies Rewired incidents' }}</p>
           <!-- <p>Ongoing Events</p> -->
         </div>

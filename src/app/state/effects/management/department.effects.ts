@@ -7,7 +7,7 @@ import { Store } from "@ngrx/store";
 import AppState from "../../app.state";
 import { SetErrorMessage, SetLoadingStatus } from "../../actions/spinner.action";
 import { ToastrService } from "ngx-toastr";
-import { CREATE_DEPARTMENT, DEPARTMENT_SUCCESS, REMOVE_DEPARTMENT, START_DEPARTMENT, UPDATE_DEPARTMENT } from "../../actions/management/department.actions";
+import { CREATE_DEPARTMENT, DEPARTMENT_SUCCESS, DEPARTMENTS_ROLES, DEPARTMENTS_ROLES_SUCCESS, REMOVE_DEPARTMENT, START_DEPARTMENT, UPDATE_DEPARTMENT } from "../../actions/management/department.actions";
 import { DepartmentService } from "../../../service/management/department.service";
 
 
@@ -159,6 +159,33 @@ export class DepartmentEffect {
            }
         )
       )
-    }, { dispatch: false, functional: true })     
+    }, { dispatch: false, functional: true })  
+
+
+    deptRole$ = createEffect(() => {
+      return this.actions$.pipe(
+        ofType(DEPARTMENTS_ROLES),
+          switchMap(() => 
+           {
+            return this.departmentService.deptRole()
+             .pipe(
+                map((data) => 
+                {
+                  this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "depts-roles"  }))
+                  this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200 }}))
+                  return DEPARTMENT_SUCCESS({ departments: data?.data });
+                }
+              ),
+              catchError((errMsg: any) => 
+                {
+                  this.store.dispatch(SetErrorMessage({ msg: errMsg?.error?.message?.message, statusCode: errMsg?.error?.message?.statusCode, operation: "department-list"  }))
+                  this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400 }}))
+                  return of();
+                }
+              )
+            )
+          })
+      )
+    })  
 
 }

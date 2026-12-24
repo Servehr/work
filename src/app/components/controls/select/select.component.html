@@ -31,7 +31,7 @@
               [selected]="option._id === value"
               [ngStyle]="style"
             >
-             {{ option.name }}
+             {{ option.name.charAt(0).toUpperCase() + option.name.slice(1).toLowerCase() }}
             </option>
           }
         <!-- } -->

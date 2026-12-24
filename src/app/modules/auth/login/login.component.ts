@@ -92,7 +92,10 @@ export class LoginComponent
        this.isLoading = false
        this.store.select(getSpinnerStatus).subscribe((data: any) => 
        {
-          this.isLoading = data
+         if(data?.loader?.page === 'login')
+         {console.log(data?.loader?.page)
+            this.isLoading = data?.loader?.loading
+         }
        })
     }
 
@@ -126,14 +129,13 @@ export class LoginComponent
           .subscribe(UserDetail => 
               {
                 const email = UserDetail['email']!
-                const password = UserDetail['password']!  
-                console.log("Authenticating ...")    
+                const password = UserDetail['password']!
                 this.store.dispatch(START_LOGIN({ email, password }))
               }
           )
        } else {
           this.loginForm.markAllAsTouched()
-          this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
+          this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'login' }}))
           this.message = "Attend to all fields"
           this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "authenticate-user"  }))
        }     

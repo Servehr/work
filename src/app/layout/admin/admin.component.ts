@@ -16,26 +16,28 @@ import { NgIcon } from '@ng-icons/core';
 })
 export class AdminComponent {
 
-    openMobileNav : boolean = false;
+   
+
+   openMobileNav : boolean = false;
     
-    @Input() toggleSideBar: boolean = true
+   @Input() toggleSideBar: boolean = true
 
-    constructor(){}
+   constructor(){}
 
-    OpenSideBar(status: any)
-    {
-       this.openMobileNav = status
-    }
+   OpenSideBar(status: any)
+   {
+     this.openMobileNav = status
+   }
 
-    CloseSideBar()
-    {
-       this.openMobileNav = false
-    }
+   CloseSideBar()
+   {
+     this.openMobileNav = false
+   }
 
-    getIt()
-    {
-        this.openMobileNav = false 
-    }
+   getIt()
+   {
+     this.openMobileNav = false 
+   }
 
     
 

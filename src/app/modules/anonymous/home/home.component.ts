@@ -76,7 +76,7 @@ export class HomeComponent implements OnInit
        status: 'active'
      },
      {
-       id: "1",
+       id: "2",
        image: '../../../../../man.jpg',
        alt: '',
        firstname: "Moham",
@@ -86,7 +86,7 @@ export class HomeComponent implements OnInit
        status: 'active'
      },
      {
-       id: "1",
+       id: "3",
        image: '../../../../../man.jpg',
        alt: '',
        firstname: "Moham",
@@ -96,7 +96,7 @@ export class HomeComponent implements OnInit
        status: 'active'
      },
      {
-       id: "1",
+       id: "4",
        image: '../../../../../man.jpg',
        alt: '',
        firstname: "Blessing",
@@ -106,7 +106,7 @@ export class HomeComponent implements OnInit
        status: 'active'
      },
      {
-       id: "1",
+       id: "5",
        image: '../../../../../man.jpg',
        alt: '',
        firstname: "Stephen",
@@ -116,7 +116,7 @@ export class HomeComponent implements OnInit
        status: 'active'
      },
      {
-       id: "1",
+       id: "6",
        image: '../../../../../man.jpg',
        alt: '',
        firstname: "Mustapha",
@@ -204,7 +204,7 @@ export class HomeComponent implements OnInit
          surname: 'Dumar Wright +',
          token: "PODfdfdfdf"
       }      
-      await this.dbService.newUser(user)
+      // await this.dbService.newUser(user)
    }
 
 }

@@ -4,7 +4,9 @@ export const AuthInitialState: AuthResponse = {
     message: "",
     firstname: "",
     surname: "",
-    token: ""
+    token: "",
+    uType: "",
+    passport: ""
 }
 
 export const AuthRegInitialState: { message: string } = {

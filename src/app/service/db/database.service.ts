@@ -9,7 +9,7 @@ export class DatabaseService {
   constructor() { }
 
   // { userId: string, firstname: string, surname: string, token: string }
-  async newUser(user: { userId: string, firstname: string, surname: string, token: string }) 
+  async newUser(user: { userId: string, firstname: string, surname: string, token: string, uType: string, passport: string }) 
   {
     try 
     {
@@ -34,6 +34,7 @@ export class DatabaseService {
     return db.user.delete(id)
   }
 
+  // user location
   async userLocation(currentLocation: any) 
   {
     try 
@@ -53,5 +54,27 @@ export class DatabaseService {
   {
     return await db.location.toArray()
   }
+
+  // artisans
+  async storeArtisan(workers: any) 
+  {
+    try 
+    {
+      await db.artisans.add(workers)
+    } catch (error) {
+      console.error('Error adding artisan => :', error)
+    }
+  }
+
+  async clearStoredArtisan() 
+  {
+    return await db.artisans.clear()
+  }
+
+  async getStoredArtisan() 
+  {
+    return await db.artisans.toArray()
+  }
+
 
 }

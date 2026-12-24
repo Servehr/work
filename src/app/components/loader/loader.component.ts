@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { GifComponent } from '../controls/gif/gif.component';
 
 @Component({
@@ -10,8 +10,9 @@ import { GifComponent } from '../controls/gif/gif.component';
 })
 export class LoaderComponent {
 
-  height: number = 5
-  width: number = 21
+  height = input<number>(45)
+  width = input<number>(45)
+
   alt: string = 'image-here'
   src: string = '../../../../../loader.gif'
   

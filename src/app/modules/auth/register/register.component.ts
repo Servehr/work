@@ -1,5 +1,5 @@
 import { NgStyle } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors, FormBuilder, ValidatorFn } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { BotinComponent } from '../../../components/controls/botin/botin.component';
@@ -23,6 +23,11 @@ import { ImageUploadComponent } from '../../../components/image-upload/image-upl
 import { reduceImageSize } from '../../../util/image';
 import { InputFileComponent } from '../../../components/controls/input-file/input-file.component';
 import { InputFileValidationComponent } from '../../../validations/input-file-validation/input-file-validation.component';
+import { START_USER_TYPE } from '../../../state/actions/administration/user-type.actions';
+import { sleepWait } from '../../../util/sleep';
+import { getAllSetOfUser } from '../../../state/selectors/admin/administrator/user-type.selector';
+import { LoaderComponent } from '../../../components/loader/loader.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
 export const FirstnameRequired = (control: AbstractControl): ValidationErrors | null => 
@@ -96,7 +101,6 @@ export const ConfirmPasswordRequired = (control: AbstractControl): ValidationErr
 export const PassportRequired = (control: AbstractControl): ValidationErrors | null => 
 {
    const passportDocument = control?.parent?.get('passportImage')?.value
-   console.log(passportDocument)
    return control.value
 
   //  return control.value.length >  0 ? 
@@ -112,15 +116,10 @@ export function fileValidator(location: string, maxSizeInBytes: number, allowedE
 {
   return (control: AbstractControl): ValidationErrors | null => {
    const file = control.value as File;
+  
 
-   console.log(file)
-   
-
-   const formControl = control as FormControl;
-   console.log(formControl)
+   const formControl = control as FormControl;   
    const passPort = formControl.get('passportImage');
-   console.log("Boundary")
-   console.log(passPort)
 
     // If no file is selected, pass validation (let 'Validators.required' handle empty states)
    if (!file) 
@@ -131,7 +130,6 @@ export function fileValidator(location: string, maxSizeInBytes: number, allowedE
    }
 
    // Validate File Size
-   console.log(file.size)
    if (file.size > maxSizeInBytes) 
    {
      // return { fileSizeExceeded: { max: maxSizeInBytes, actual: file.size } };
@@ -140,7 +138,6 @@ export function fileValidator(location: string, maxSizeInBytes: number, allowedE
 
    // Validate File Extension
    const fileType = file.type
-   console.log(fileType)
    const extension = fileType.split("/")
    if (!allowedExtensions.includes(extension[1])) 
    {
@@ -156,7 +153,7 @@ export function fileValidator(location: string, maxSizeInBytes: number, allowedE
   selector: 'app-register',
   standalone: true,
   imports: [
-             RouterModule, InputFieldValidationComponent, InputFileValidationComponent, ReactiveFormsModule, InputFieldComponent, InputFileComponent,
+             RouterModule, LoaderComponent, InputFieldValidationComponent, InputFileValidationComponent, ReactiveFormsModule, InputFieldComponent, InputFileComponent,
              BotinComponent, NgStyle, SelectComponent, DragDropDirective, ImageComponent, NgIcon, AlertComponent, ImageUploadComponent
            ],
   templateUrl: './register.component.html',
@@ -166,6 +163,7 @@ export class RegisterComponent
 {
    title: string = 'Register'
    isLoading = signal(false);
+   dataLoading = signal(false);
    value: string = '-1'
    disabled: boolean = false
    ChangeOnHover: boolean = false
@@ -182,6 +180,8 @@ export class RegisterComponent
    imageStyle: any = {
      'border-radius' : '20%'
    }
+   loaderWidth = signal(30)
+   loaderHeight = signal(30)
 
    private base64textString:String="";
 
@@ -221,6 +221,9 @@ export class RegisterComponent
       fileSizeExceeded: 'File maximum upload exceeded',
       invalidExtension: 'Only file types is allowed (png)'  
    } 
+   private destroyRef = inject(DestroyRef);
+   data = signal<any>([])
+
    // passportRequired: 'Kindly upload your passport photograph'
 
    // errorMessages = 
@@ -259,23 +262,33 @@ export class RegisterComponent
           cPassword: new FormControl('', [ConfirmPasswordRequired]),          
           passportImage: new FormControl(null, fileValidator('passportRequired', this.MAX_SIZE, this.ALLOWED_EXT)),
           ninImage: new FormControl(null, fileValidator('ninRequired', this.MAX_SIZE, this.ALLOWED_EXT))
-        })       
+        })   
     }  
 
-    ngOnInit()
-    {
-      this.store.select(getSpinnerStatus).subscribe((data: any) => 
-      {
-         // this.isLoading.update((currentValue: boolean) => !currentValue)
-         this.isLoading.set(data?.loader?.loading)
-       })
-       this.store.select(getResponseMessage).subscribe((data) => 
+    async ngOnInit()
+    { 
+      this.dataLoading.set(true);
+
+      // 1. Subscribe BEFORE dispatching so you don't miss immediate state changes
+      this.store.select(getSpinnerStatus)
+         .pipe(takeUntilDestroyed(this.destroyRef))
+         .subscribe((data: any) => 
          {
-           const { statusCode, msg } = data.response
-           this.message = msg
-           this.statusCode = statusCode
-         }
-       )       
+            this.isLoading.set(data?.loader?.loading);
+         });
+
+      this.store.select(getAllSetOfUser)
+         .pipe(delay(1000), takeUntilDestroyed(this.destroyRef))
+         .subscribe((data: any) => {
+            if (data?.user_type) 
+            {
+               this.data.set(data.user_type);
+               this.dataLoading.set(false);
+            }
+         });
+
+      // 2. Dispatch once
+      this.store.dispatch(START_USER_TYPE({ page: 1, limit: 20 }));    
     }
 
     ChangeOnButtonHoverIn()
@@ -307,18 +320,13 @@ export class RegisterComponent
        const ninDocument: File = this.registerForm.value.ninImage;
        const nin = await this.toBase64(ninDocument)
 
-       console.log(passport)
-       console.log(nin)
-
        of(this.registerForm.value)
        .pipe(delay(1000))
        .subscribe(UserDetail => 
          {   
-            console.log("Crazy")
             UserDetail['passport'] = passport
             UserDetail['nin'] = nin
 
-            console.log(UserDetail)
             const firstname: string = UserDetail['firstname']!                
             const surname: string  = UserDetail['surname']!  
             const phone: string  = UserDetail['phone']!    
@@ -328,15 +336,12 @@ export class RegisterComponent
             const category: string  = UserDetail['category']!
             const ninImage: string = UserDetail['nin']
             const passportImage: string = UserDetail['passport']
-            console.log("Done")
-            // this.store.dispatch(START_REGISTER({ firstname, surname, phone, email, category, password, cPassword, ninImage, passportImage }))            
+            // console.log({ firstname, surname, email, phone, category, cPassword, ninImage, passportImage })
+            this.store.dispatch(START_REGISTER({ firstname, surname, phone, email, category, password, cPassword, ninImage, passportImage }))            
             // this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
          }
        )
      } else {
-        console.log(this.registerForm.errors)
-        console.log("********")
-        console.log(this.registerForm.value) 
         this.registerForm.markAllAsTouched()
         this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
         //   setTimeout(() => {           

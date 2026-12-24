@@ -4,7 +4,7 @@ import { Store } from '@ngrx/store';
 import AppState from '../../state/app.state';
 import { sleepWait } from '../../util/sleep';
 import { getSpinnerStatus } from '../../state/selectors/spinner.selector';
-import { REMOVE } from '../../state/actions/management/category.actions';
+// import { REMOVE } from '../../state/actions/management/category.actions';
 
 @Component({
   selector: 'app-remove',
@@ -65,7 +65,7 @@ export class RemoveComponent {
     this.isLoading.set(true)
     await sleepWait(1000)
     console.log(this.data())
-    this.store.dispatch(REMOVE({ data: this.data() }))
+    // this.store.dispatch(REMOVE({ data: this.data() }))
   }
 
 }

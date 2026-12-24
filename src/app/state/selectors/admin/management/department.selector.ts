@@ -7,5 +7,17 @@ const getDepartments = createFeatureSelector<any>(DEPARTMENT_STATE_NAME)
 
 export const getAllDepartment = createSelector(getDepartments, state => 
 {
-    return state
+   return state
 })
+
+
+const getDepartmentsRoles = createFeatureSelector<any>(DEPARTMENT_STATE_NAME)
+
+export const getDeptRoles = createSelector(getDepartmentsRoles, state => 
+{
+   return state
+})
+
+
+
+

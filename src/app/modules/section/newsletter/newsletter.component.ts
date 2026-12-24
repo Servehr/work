@@ -82,14 +82,14 @@ export class NewsletterComponent {
       this.store.select(getSpinnerStatus).subscribe((data: any) => 
       {
          if(data?.loader?.page === 'letter-for-user')
-         {
+         {console.log("Fine")
             this.isLoading.set(data?.loader?.loading)
             this.statusCode.set(data?.loader?.statusCode)
          }
       }) 
     }
 
-    reload= () => 
+    reload = () => 
     {
         this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => 
         {
@@ -101,6 +101,7 @@ export class NewsletterComponent {
    {
       if(this.subscribe.valid)
       {
+        this.isLoading.set(true)
         this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 } }))
         of(this.subscribe.value)
           .pipe(delay(1000))
@@ -109,6 +110,8 @@ export class NewsletterComponent {
               const email: string  = UserDetail['email']!  
               this.store.dispatch(SUBSCRIBE({ email }))
           })
+      } else {
+         this.subscribe.markAllAsTouched()
       }
    }
 

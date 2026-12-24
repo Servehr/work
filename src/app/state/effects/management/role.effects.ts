@@ -127,7 +127,7 @@ export class RoleEffect {
                       this.store.dispatch(START_ROLE({ page: action.page, limit: action.perPage }))
                     },
                     error: (err) => { 
-                      this.toastr.error( err?.error?.message, 'Error updating category'),
+                      this.toastr.error( err?.error?.message, 'Error updating role'),
                       this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400  } }))
                     },
                     complete: () => { 

@@ -1,0 +1,27 @@
+@if (isOpen()) 
+{
+  <div class="backdrop" (click)="close()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="close()" aria-label="Close">&times;</button>
+
+      @if (!isSubmitted()) {
+        <h2>Join Our Newsletter</h2>
+        <p>Get the latest updates and exclusive offers straight to your inbox.</p>
+
+        <form [formGroup]="newsletterForm" (ngSubmit)="onSubmit()">
+          <input 
+            type="email" 
+            formControlName="email" 
+            placeholder="Enter your email" 
+          />
+          <button type="submit" [disabled]="newsletterForm.invalid">
+            Subscribe
+          </button>
+        </form>
+      } @else {
+        <h2>Thank You!</h2>
+        <p>You're officially subscribed.</p>
+      }
+    </div>
+  </div>
+}

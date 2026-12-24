@@ -1,5 +1,5 @@
 import { createAction, props } from "@ngrx/store";
-import { DEPARTMENT_CREATION, DEPARTMENT_CREATION_SUCCESS, DEPARTMENT_REMOVAL, DEPARTMENT_START, DEPARTMENT_UPDATE } from "../../constants/management/department";
+import { DEPARTMENT_CREATION, DEPARTMENT_CREATION_SUCCESS, DEPARTMENT_REMOVAL, DEPARTMENT_START, DEPARTMENT_UPDATE, DEPARTMENTS_AND_ROLES, DEPT_ROLE_SUCCESS } from "../../constants/management/department";
 
 
 
@@ -14,4 +14,7 @@ export const REMOVE_DEPARTMENT = createAction(DEPARTMENT_REMOVAL, props<{departm
 
 export const CREATE_DEPARTMENT = createAction(DEPARTMENT_CREATION, props<{name: string, description: string, page: number, perPage: number}>())
 export const UPDATE_DEPARTMENT = createAction(DEPARTMENT_UPDATE, props<{ department: string, name: string, description: string, page: number, perPage: number}>())
+
+export const DEPARTMENTS_ROLES = createAction(DEPARTMENTS_AND_ROLES)
+export const DEPARTMENTS_ROLES_SUCCESS = createAction(DEPT_ROLE_SUCCESS, props<{ deptRoles: any}>())
 
