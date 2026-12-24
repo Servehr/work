@@ -36,15 +36,15 @@ export class AuthService {
        return this._http.post<IAppResponse>(`${environment.url}auth/login`, { email, password })
     }
 
-    formatUserResponse(message: string, user: { id: string, firstname: string, surname: string, token: string})
+    formatUserResponse(message: string, user: { _id: string, firstname: string, surname: string, token: string, uType: string, passport: string })
     {
-       const { id, firstname, surname, token } = user
-       const InSession: { userId: string, firstname: string, surname: string, token: string } = { userId: id, firstname: firstname, surname: surname, token: token }
+       const { _id, firstname, surname, token, uType, passport } = user
+       const InSession: { userId: string, firstname: string, surname: string, token: string, uType: string, passport: string } = { userId: _id, firstname: firstname, surname: surname, token: token, uType: uType, passport: passport }
        this.persistUser(InSession)
-       return new AuthResponse(message, firstname, surname, token)
+       return new AuthResponse(message, firstname, surname, token, uType, passport)
     }
     
-    persistUser = async (InSession: { userId: string, firstname: string, surname: string, token: string }) =>
+    persistUser = async (InSession: { userId: string, firstname: string, surname: string, token: string, uType: string, passport: string }) =>
     {
        return await this.dbService.newUser(InSession)   
     }
@@ -54,13 +54,18 @@ export class AuthService {
        let user: any =  await this.dbService.getUser()
        return user[0]?.token
     }
+    
+    IsUserAnAdmin =  async () : Promise<string> =>
+    {
+      let user: any =  await this.dbService.getUser()
+      return user[0]?.uType
+    }
 
     DoesUserExist =  async () : Promise<string> =>
     {
        let user: any =  await this.dbService.getUser()
        return user[0]?.token
     }
-
     
     isUnAuthenticated$(): Observable<any>
     {
@@ -72,9 +77,14 @@ export class AuthService {
                )
     }
 
-    isAdmin(): boolean 
+    isAdmin$(): Observable<any>
     {
-       return true
+        return from(this.IsUserAnAdmin())
+               .pipe(
+                 tap((role) => {
+                    return role
+                 })
+               )
     }
 
     forgot(email: string) : Observable<IAppResponse> {
@@ -94,5 +104,18 @@ export class AuthService {
     logOut() : Observable<string>{
         return this._http.post<string>(`${environment.url}auth/logout`, {  })
     }
+
+   userInfo = async () => 
+   {
+     const userInfo = await this.dbService.getUser()
+     let info = 
+     { 
+       firstname: userInfo[0]['firstname'],
+       surname: userInfo[0]['surname'],
+       userType: userInfo[0]['uType'],
+       passport: userInfo[0]['passport']
+     }
+     return info
+  }
 
 }

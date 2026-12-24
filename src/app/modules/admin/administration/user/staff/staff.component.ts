@@ -1,4 +1,4 @@
-import { Component, computed, EventEmitter, inject, Input, OnInit, Output, signal, TemplateRef } from '@angular/core';
+import { Component, computed, DestroyRef, EventEmitter, inject, Input, OnInit, Output, signal, TemplateRef } from '@angular/core';
 import {
   createAngularTable,
   getCoreRowModel,
@@ -12,9 +12,7 @@ import { DeleteComponent } from '../../../../../util/icons/delete/delete.compone
 import { EditComponent } from '../../../../../util/icons/edit/edit.component';
 import { bootstrapPlusCircleFill } from '@ng-icons/bootstrap-icons';
 import { NgIcon } from '@ng-icons/core';
-import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
-import { getResponseMessage, getSpinnerStatus } from '../../../../../state/selectors/spinner.selector';
-import { categoryNameRequired, categoryDescriptionRequired } from '../../../management/category/write-category/write-category.component';
+import { ReactiveFormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import AppState from '../../../../../state/app.state';
 import { InputFieldComponent } from '../../../../../components/controls/input-field/input-field.component';
@@ -24,6 +22,13 @@ import { WriteStaffComponent } from '../write-staff/write-staff.component';
 import { TakeActionOnStaffComponent } from '../../../../../shared/take-action-on-staff/take-action-on-staff.component';
 import { AdministerComponentmponent } from '../administer/administer.component';
 import { BoteenComponent } from '../../../../../util/icons/boteen/boteen.component';
+import { BotinContentComponent } from '../../../../../util/icons/botin-content/botin-content.component';
+import { delay, take } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { getStaffs } from '../../../../../state/selectors/admin/user.selector';
+import { STAFFS } from '../../../../../state/actions/user.actions';
+import { LoaderComponent } from '../../../../../components/loader/loader.component';
+import { UserAuthorizationComponent } from './user-authorization/user-authorization.component';
 
 // 1. Define your data structure
 type Person = { firstName: string; lastName: string; role: string, department: string }
@@ -34,30 +39,31 @@ const columnHelper = createColumnHelper<any>();
   selector: 'app-staff',
   standalone: true,
   imports: [
-              FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, 
+              FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, LoaderComponent, 
               InputFieldComponent, BotinComponent, RemoveComponent, WriteStaffComponent, TakeActionOnStaffComponent, AdministerComponentmponent
            ],
   templateUrl: './staff.component.html',
   styleUrl: './staff.component.scss'
 })
-export class StaffComponent  implements OnInit {
+export class StaffComponent implements OnInit {
 
   private store = inject(Store<AppState>)
+  private destroyRef = inject(DestroyRef)
 
   @Input() title: string = ''
   @Input() buttonName: string = ''
   @Output() close: EventEmitter<void> = new EventEmitter()
 
-  PageTitle: string = 'Users'
+  PageTitle: string = 'Staffs'
 
   isModalOpen: boolean = false
   isLoading: boolean = false
   message: string = ''
   statusCode!: number
-  writeStaff: boolean = false
+  writeStaff = signal<boolean>(false)
   administring: boolean = false
   takeActionOnStaff: boolean = false
-  modalWidth: string = 'w-[900px]'
+  modalWidth: string = 'w-[750px]'
   addIcon: any = bootstrapPlusCircleFill
   style: any = {
    'background-color' : '#be9d18',
@@ -73,46 +79,35 @@ export class StaffComponent  implements OnInit {
   linkCss: string = "text-black border-2 border-yellow-400 bg-gray-200 hover:bg-[#3e4095] hover:text-white text-[9px]"
   unLinkCss: string = "text-black border-2 bg-yellow-200 hover:bg-gray-600 hover:text-white"
   boteeName: string = 'Assign'
+  lableName = signal<string>('Act')
+
+  data = signal<any>([])  
+  fetchingData = signal<boolean>(false)
+  authority = signal<{ user: string, roleId: string, roleName: string, passport: string }>({ user: '', roleId: '', roleName: '', passport: '' })
   
   errorMessages = 
   { 
-    categoryNameRequired: 'Enter category name', 
-    categoryDescriptionRequired: 'Write a note about category to be created'
+    artisanNameRequired: 'Enter category name', 
+    artisanDescriptionRequired: 'Write a note about category to be created'
   } 
-
-  administerForm: FormGroup
-
-  constructor()
-  {
-    this.administerForm = new FormGroup(
-     {
-       categoryName: new FormControl('', [categoryNameRequired]),
-       categoryDescription: new FormControl('', [categoryDescriptionRequired])
-      }
-    ) 
-    this.store.select(getResponseMessage).subscribe((data) => 
-    {
-      const { statusCode, msg } = data.response
-      this.message = msg
-      this.statusCode = statusCode
-    })
-  }
   
-  ngOnInit(): void 
+  async ngOnInit()
   {
-    this.store.select(getSpinnerStatus).subscribe((data: any) => {
-      // this.isLoading = status
-    })
-  }  
+    this.fetchingData.set(true)
 
-  // 2. Define data
-  data = signal<Person[]>([
-    { firstName: 'Tanner', lastName: 'Linsley', role: 'Admin', department: 'Sales' },
-    { firstName: 'Stephen', lastName: 'Fresh', role: 'Super Admin', department: 'Director' },
-    { firstName: 'Bimbo', lastName: 'Awomasun', role: 'Manager', department: 'Sales' },
-    { firstName: 'Bright', lastName: 'Ben', role: 'Human Resource', department: 'Recruitment' },
-    { firstName: 'Wasiu', lastName: 'Kehinde', role: 'Secretary', department: 'Reception' },
-  ]);
+    this.store.select(getStaffs)
+      .pipe(delay(1000), takeUntilDestroyed(this.destroyRef))
+      .subscribe((data: any) => 
+      {
+        if(data) 
+        {
+          this.data.set(data);
+          this.fetchingData.set(false);
+        }
+      }); 
+
+      this.store.dispatch(STAFFS())  
+  }
 
   onConfirm = () => 
   {
@@ -121,59 +116,61 @@ export class StaffComponent  implements OnInit {
 
   columns: ColumnDef<any>[] = [
     {
-       accessorKey: 'firstName',
+       accessorKey: 'firstname',
        header: 'First Name'
     },
     {
-       accessorKey: 'lastName',
+       accessorKey: 'surname',
        header: 'Last Name'
     },
     {
-       accessorKey: 'role',
-       header: 'Role'
+       accessorKey: 'status',
+       header: 'Status'
+    },
+    {
+       accessorKey: 'phone',
+       header: 'Mobile Phone'
+    },
+    {
+       accessorKey: 'email',
+       header: 'Email Address'
     },
     {
        accessorKey: 'department',
-       header: 'Department'
+       header: 'Department',
+       cell: (context) => {
+          return context?.row?.original?.department?.name ? context?.row?.original?.department?.name : 'Pending'
+       }
     },
     {
-       accessorKey: '...',
-       header: 'Administer',
+       accessorKey: 'role',
+       header: 'Role',
        cell: (context) => {
-         return flexRenderComponent(
-            BoteenComponent, {
+          return context?.row?.original?.role ?.name ? context?.row?.original?.role  ?.name : 'Pending'
+       }
+    },
+    {
+       accessorKey: 'assign',
+       header: 'Administer',
+       cell: (context) => 
+       {
+          return flexRenderComponent(
+            UserAuthorizationComponent, {
               inputs: {
-                 value: context.getValue<{ count: number, data: any }>(),
-                 boteenStyle: this.boteenStyle,
-                 boteeName: this.boteeName,
-                 boteenCssClass: this.linkCss
+                value: context.getValue<any>(),
               },
               outputs: {
-                 clickEvent: (value) => this.administer(value)
+                clickEvent: (cellData) => {
+                  this.authorize(cellData)
+                }
               }
             }
-         )
-       }       
+          )
+       }
     },
-    // {
-    //    accessorKey: '...',
-    //    header: 'Change',
-    //    cell: (context) => {
-    //      return flexRenderComponent(
-    //         EditComponent, {
-    //           inputs: {
-    //             value: context.getValue<number>()
-    //           },
-    //           outputs: {
-    //             clickEvent: (value) => this.handleClick(value)
-    //           }
-    //         }
-    //      )
-    //    }       
-    // },
     {
-       accessorKey: '...',
-       header: '',
+       accessorKey: 'edit',
+       header: 'Edit',
        cell: (context) => {
         
         //  const name: string = context.row.getValue('name')
@@ -197,18 +194,20 @@ export class StaffComponent  implements OnInit {
        }        
     },
     {
-       accessorKey: 'firstName',
-       header: '',
-       cell: (context) => {
-         return flexRenderComponent(
-            DeleteComponent, {
-              inputs: {
-                value: context.getValue<string>()
-              },
-              outputs: {
-                clickEvent: (value) => this.takeAction(value)
-              }
-            }
+      accessorKey: 'takeAction',
+      header: 'Take Action',
+      cell: (context) => {
+      return flexRenderComponent(
+           BotinContentComponent, 
+           {
+             inputs: {
+               value: context.getValue<{ count: number, data: any, text: string }>(),
+               labelName: this.lableName()
+             },
+             outputs: {
+               clickEvent: (value) => this.actOnUser(1)
+             }
+           }
          )
        }       
     }
@@ -223,7 +222,7 @@ export class StaffComponent  implements OnInit {
 
   callOut = () => 
   {
-      alert("Yeah!! Good")
+    
   }
 
   closeModal()
@@ -263,12 +262,17 @@ export class StaffComponent  implements OnInit {
   {
     this.title = status
     this.buttonName = 'Save'
-    this.writeStaff = true
+    this.writeStaff.set(true)
   }  
 
   takeAction(data: string)
   {
      this.takeActionOnStaff = true
+  }
+
+  closeWriteStff = () => 
+  {
+     this.writeStaff.set(false)
   }
 
   handleClick(value: string): void 
@@ -283,9 +287,16 @@ export class StaffComponent  implements OnInit {
      this.isModalOpen = true
   }  
 
-  administer(value: number): void 
+  actOnUser(value: number): void 
   {
-     this.administring = true
+     this.takeActionOnStaff = true
+  }
+
+  authorize(data: any)
+  {
+    console.log(data)
+    this.authority.set(data)
+    this.administring = true
   }
 
 

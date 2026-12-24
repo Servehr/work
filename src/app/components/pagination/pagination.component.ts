@@ -49,8 +49,7 @@ export class PaginationComponent {
                this.decrease.update(current => [...current, this.currentPage()-index])
             }
           }
-          this.decrease().reverse()     
-          console.log(this.decrease())       
+          this.decrease().reverse()        
         }
 
         if((this.noOfPages() > this.currentPage()) && this.hasNextPage())
@@ -68,8 +67,7 @@ export class PaginationComponent {
             {
                this.increase.update(current => [...current, this.currentPage()+index])
             }
-          }   
-          console.log(this.increase())  
+          }     
         }
         
       },  { allowSignalWrites: true }) 

@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { ImageComponent } from '../controls/image/image.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-logo',
   standalone: true,
-  imports: [ImageComponent],
+  imports: [ImageComponent, RouterLink],
   templateUrl: './logo.component.html',
   styleUrl: './logo.component.scss'
 })

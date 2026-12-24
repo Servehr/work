@@ -11,8 +11,8 @@ import { Router } from '@angular/router';
 })
 export class ImageComponent {
 
-  height = input<any>(40)
-  width = input<any>(40)
+  height = input<any>(20)
+  width = input<any>(20)
   
   // @Input()
   // alt: string = 'company-logo'
@@ -32,7 +32,8 @@ export class ImageComponent {
   //   this.router.navigate(['/'])
   // }
 
-  @Input({ required: true }) src!: string;
+  // @Input({ required: true }) src!: string;
+  src = input() 
   @Input({ required: true }) alt!: string;
 
   // Layout toggles

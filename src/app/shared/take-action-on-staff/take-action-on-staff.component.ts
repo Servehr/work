@@ -49,6 +49,7 @@ export class TakeActionOnStaffComponent implements OnInit {
       { _id: 'exit', name: 'Exit' },
       { _id: 'sack', name:'Sack' },
       { _id: 'relieve', name:'relieve' },
+      { _id: 'active', name:'Activate' },
    ]
     
    pageTitle: string = ''

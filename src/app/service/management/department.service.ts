@@ -23,10 +23,15 @@ export class DepartmentService {
     update(department: string, name: string, description: string) : Observable<any> 
     {
       return this._http.put<{department: string, name: string, description: string}>(`${environment.url}department/update`, { department: department, name: name, description: description });
-    } 
+    }   
     
     remove(value: string) : Observable<any> 
     {
       return this._http.put<any>(`${environment.url}department/remove`, { department: value })
+    }  
+    
+    deptRole() : Observable<any> 
+    {
+      return this._http.get<any>(`${environment.url}department/roles`)
     }    
-}
+} 

@@ -31,12 +31,7 @@ export class CommunityComponent {
 
   pageLinks = [
     { label: 'Feed', path: '/user/info', icon: '' },
-    { label: 'Connections', path: '/user/upload-passport', icon: '' },
-    { label: 'Latest News', path: '/user/upload-passport', icon: '' },
-    { label: 'Events', path: '/user/upload-passport', icon: '' },
-    { label: 'Groups', path: '/user/upload-passport', icon: '' },
-    { label: 'Notifications', path: '/user/upload-passport', icon: '' },
-    { label: 'Settings', path: '/user/upload-passport', icon: '' },
+    { label: 'Connections', path: '/user/upload-passport', icon: '' }
   ]
 
   latestNews = [

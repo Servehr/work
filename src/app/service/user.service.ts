@@ -31,5 +31,15 @@ export class UserService {
     {
       return this._http.post<any>(`${environment.url}user/fast-response`, { firstname, surname, phone, email, message });
     }
+    
+    staffs() : Observable<any> 
+    {
+      return this._http.get<any>(`${environment.url}user/staffs`);
+    }    
+
+    createStaff(user: any): Observable<any>
+    {
+      return this._http.post<any>(`${environment.url}user/create-staff`, { user: user })
+    }
 
 }

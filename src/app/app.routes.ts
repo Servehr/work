@@ -26,7 +26,7 @@ import { SettingsComponent } from './modules/admin/settings/settings.component';
 import { PartnersComponent } from './modules/admin/partners/partners.component';
 import { PartnerComponent } from './modules/anonymous/partner/partner.component';
 import { ProfileComponent } from './modules/admin/profile/profile/profile.component';
-import { adminGuard } from './core/guard/admin.guard';
+import { AuthorizationGuard } from './core/guard/authorization.guard';
 import { unauthenticateGuard } from './core/guard/unauthenticate/unauthenticate.guard';
 import { NewPasswordComponent } from './modules/auth/new-password/new-password.component';
 import { UserComponent } from './layout/user/user.component';
@@ -41,6 +41,21 @@ import { PlanComponent } from './modules/anonymous/plan/plan.component';
 import { EventDetailComponent } from './modules/anonymous/events/event-detail/event-detail.component';
 import { MarketPlaceComponent } from './modules/anonymous/market-place/market-place.component';
 import { CourseDetailComponent } from './modules/anonymous/training/course-detail/course-detail.component';
+import { BlogDetailComponent } from './modules/anonymous/blog/blog-detail/blog-detail.component';
+import { UserTypeComponent } from './modules/admin/administration/user-type/user-type.component';
+import { UnauthorizeComponent } from './modules/anonymous/unauthorize/unauthorize.component';
+import { OfferComponent } from './modules/user/offer/offer.component';
+import { OverviewComponent } from './modules/user/overview/overview.component';
+import { WalletComponent } from './modules/user/wallet/wallet.component';
+import { CommunityPostComponent } from './modules/user/community-post/community-post.component';
+import { HappeningComponent } from './modules/user/happening/happening.component';
+import { ReviewComponent } from './modules/user/review/review.component';
+import { PromoComponent } from './modules/user/promo/promo.component';
+import { AdvertComponent } from './modules/user/advert/advert.component';
+import { SettingComponent } from './modules/user/setting/setting.component';
+import { PortfolioComponent } from './modules/user/portfolio/portfolio.component';
+import { BusinessDetailComponent } from './modules/user/business-detail/business-detail.component';
+import { OffersComponent } from './modules/admin/offers/offers.component'
 
 
 export const routes: Routes = [
@@ -53,8 +68,7 @@ export const routes: Routes = [
         { path: 'home', component: HomeComponent  },
         { path: 'about', component: AboutComponent  },
         { 
-          path: 'events', 
-          component: EventsComponent,
+          path: 'events', component: EventsComponent,
          //  children: [
          //    { path: 'details', component: EventDetailComponent },
          //  ]  
@@ -66,11 +80,18 @@ export const routes: Routes = [
         { path: 'community', component: CommunityComponent  },
         { path: 'market-place', component: MarketPlaceComponent  },
         { path: 'blog', component: BlogComponent  },
+        { path: 'blog-detail/:page', component: BlogDetailComponent  },
         { path: 'partner', component: PartnerComponent   },
         { path: 'faq', component: FaqComponent  },
         { path: 'contact', component: ContactComponent  },
         { path: 'plan', component: PlanComponent  }
       ]  
+   },
+   { 
+      path: 'unauthorize', 
+      component: LandingComponent,
+      canActivateChild: [unauthenticateGuard],
+      children: [ { path: '',  component: UnauthorizeComponent } ] 
    },
    { 
       path: 'auth', 
@@ -86,15 +107,17 @@ export const routes: Routes = [
       ]  
    },
    { 
-      path: '', 
-      canActivateChild: [adminGuard],
-      component: AdminComponent, 
+      path: 'admin', 
+      component: AdminComponent,
+      canActivateChild: [AuthorizationGuard],
       children: 
       [
+        { path: '', component: DashboardComponent  },
         { path: 'dashboard', component: DashboardComponent  },
         { path: 'profile', component: ProfileComponent  },
         { path: 'management', component: ManagementComponent  },
         { path: 'administration', component: StaffComponent  },
+        { path: 'offers', component: OffersComponent  },
         { path: 'technicians', component: TechniciansComponent  },
         { path: 'vendors', component: VendorsComponent  },
         { path: 'partners', component: PartnersComponent  },
@@ -104,16 +127,28 @@ export const routes: Routes = [
         { path: 'request', component: RequestComponent  },
         { path: 'notifications', component: NotificationComponent  },
         { path: 'user-detail', component: UserDetailComponent  },
-        { path: 'user-search', component: UserSearchComponent  },
+        { path: 'user-type', component: UserTypeComponent  },
       ]  
    },
    { 
       path: 'user',
       component: UserComponent, 
+      canActivateChild: [AuthorizationGuard],
       children: 
       [
+         { path: '', component: InfoComponent  },
+         { path: 'dashboard', component: OverviewComponent },
          { path: 'info', component: InfoComponent  },
-         { path: 'upload-passport', component: UploadComponent  }
+         { path: 'offers', component: OfferComponent  },
+         { path: 'wallet', component: WalletComponent  },
+         { path: 'post', component: CommunityPostComponent  },
+         { path: 'events', component: HappeningComponent  },
+         { path: 'portfolio', component: PortfolioComponent  },
+         { path: 'promotion', component: PromoComponent  },
+         { path: 'reviews', component: ReviewComponent  },
+         { path: 'advert', component: AdvertComponent  },
+         { path: 'business-detail', component: BusinessDetailComponent  },
+         { path: 'settings', component: SettingComponent  },
       ]  
    }
 ];

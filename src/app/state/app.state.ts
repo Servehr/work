@@ -8,7 +8,7 @@ import { routerReducer, RouterReducerState } from "@ngrx/router-store";
 import { userReducer } from "./reducer/user.reducer";
 import { SuggestionReducer } from "./reducer/suggestion.reducer";
 import { Profile } from "./models/profile";
-import { CategoryReducer } from "./reducer/management/category.reducer";
+import { ArtisanReducer } from "./reducer/management/artisan.reducer";
 import { DivisionReducer } from "./reducer/management/division.reducer.";
 import { RoleReducer } from "./reducer/management/role.reducer.";
 import { DepartmentReducer } from "./reducer/management/department.reducer";
@@ -16,6 +16,7 @@ import { RexourceReducer } from "./reducer/management/rexource.reducer";
 import { PageReducer } from "./reducer/management/page.reducer";
 import { AboutReducer } from "./reducer/cms/about.reducer";
 import { AktionReducer } from "./reducer/management/aktion.reducer";
+import { UserTypeReducer } from "./reducer/adminstrator/user-type.reducer";
 
 
 export default interface AppState 
@@ -26,7 +27,8 @@ export default interface AppState
    msg: Msg
    profile: Profile
    search: any
-   category: any
+   artisan: any,
+   userType: any,
    divisions: any
    roles: any
    department: any
@@ -45,7 +47,7 @@ export const AppReducer =
    msgState: MessageReducer,
    userState: userReducer,
    suggestionState: SuggestionReducer,
-   categoryState: CategoryReducer,
+   artisanState: ArtisanReducer,
    divisionState: DivisionReducer,
    roleState: RoleReducer,
    departmentState: DepartmentReducer,
@@ -53,4 +55,5 @@ export const AppReducer =
    pageState: PageReducer,
    aboutState: AboutReducer,
    aktionState: AktionReducer,
+   userTypeState: UserTypeReducer
 }

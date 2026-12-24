@@ -4,7 +4,7 @@ import { SetLoadingStatus } from '../../../../state/actions/spinner.action';
 import AppState from '../../../../state/app.state';
 import { START_PROFILE } from '../../../../state/actions/user.actions';
 import { Router } from '@angular/router';
-import { getProfile } from '../../../../state/selectors/admin/user.action';
+import { getProfile } from '../../../../state/selectors/admin/user.selector';
 
 
 @Component({

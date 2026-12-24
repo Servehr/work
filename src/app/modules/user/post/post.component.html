@@ -20,15 +20,18 @@
         >
         </app-suggestion>
 
+        <!-- {{ options.controls.length > 0 ? 'border-orange-200' : '' }} -->
+        <!-- class="grid grid-cols-2 border-2 my-2 rounded-lg {{ options.controls.length > 0 ? 'border-orange-200' : '' }} p-3 md:grid-cols-4 gap-2 mt-2 h-fit max-h-[380px] overflow-y-auto drop-shadow-xl scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-red-400 hover:scrollbar-thumb-blue-400" -->
+
         <div 
           formArrayName="options"
-          class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2 h-fit max-h-[600px] overflow-y-auto drop-shadow-xl scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-red-400 hover:scrollbar-thumb-blue-400"
+          class="grid grid-cols-2 md:grid-cols-4 rounded-lg {{ options.controls.length > 0 ? 'border-2 border-orange-200 my-2' : 'hidden' }} p-3 md:grid-cols-4 gap-2 mt-2 h-fit max-h-[160px] md:max-h-[320px] overflow-y-auto drop-shadow-xl scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-red-400 hover:scrollbar-thumb-blue-400"
         >
 
-          @for(opt of options.controls; track opt; let i = $index)
+          @for(opt of options.controls; track opt.value._id; let i = $index)
           {
             <div 
-              class="w-full px-5 py-3 text-black shadow-lg mb-2 d-flex justify-center items-center"
+              class="w-full px-3 pb-3 text-black shadow-lg mb-2 d-flex justify-center items-center"
             >
               <div 
                 class="flex justify-center items-center"
@@ -43,19 +46,64 @@
                   <!-- {{ opt.value.name }} -->
                 </app-check>
               </div>
-              <p
-                class="mt-1 w-full text-center"
+              <span
+                class="w-full flex justify-center items-center text-sm text-center" style="font-size: '19px';"
               >
                 {{ opt.value.name }}
-              </p>
+             </span>
             </div>
-          }              
+          }            
           <!-- <div 
             *ngFor="let opt of options.controls; let i=index"
           >
             {{ opt.value }}
+             
             <input type="checkbox" [formControlName]="i" class="border-2 border-red-200 p-10 rounded-full">
-          </div> -->
+          </div> --> 
+        </div>
+
+        <div 
+          class="row {{ postingJobError() ? 'text-red-400 mb-3 text-[14px] font-bolder mt-2' : 'text-red-400 mb-3 text-[14px] font-bolder mt-2' }}"
+          style="font-weight: bold;"
+        >          
+          {{ postingJobError() ? postingJobError() : selectDivisionError()  }} 
+        </div>
+
+        <div 
+          class="w-full mb-4"
+        >
+          <input-field
+            [id]="'amount'"
+            #amount
+            [name]="'amount'"
+            [placeholder]="'Enter amount'"
+            [type]="'text'"
+            [value]="''"
+            formControlName="amount"
+            [customErrorMessages]="errorMessages"
+          >
+          </input-field>
+        </div>
+
+        <div 
+          class="w-full mb-4"
+        >
+          <input-field
+            [id]="'location'"
+            #location
+            [name]="'location'"
+            [placeholder]="'Enter location'"
+            [type]="'text'"
+            [value]="''"
+          >
+          </input-field>
+
+        <div 
+          class="row {{ locationError() ? 'text-red-400 mb-3 text-[14px] font-bolder mt-2' : 'text-red-400 mb-3 text-[14px] font-bolder mt-2' }}"
+          style="font-weight: bold;"
+        >          
+          {{ locationError() ? locationError() : '' }} 
+        </div>
         </div>
 
 
@@ -63,7 +111,7 @@
             class="flex flex-col space-y-1 text-gray-200"
          >
            <app-text-area  
-              placeholder="Leave description"
+              placeholder="Details abou the work"
               [rows]="rows"
               [cols]="cols"
               formControlName="jobInformation"
@@ -77,14 +125,14 @@
          >
             <app-botin
               (sendData)="closeModal()"
-              class="bg-black p-2 rounded-md text-gray-200 hover:bg-gray-700"
+              class="bg-black rounded-md text-gray-200 hover:bg-gray-700"
             >
               <h3>Cancel </h3>
             </app-botin>
             <app-botin
               (ChangeOnButtonHoverIn)="ChangeOnButtonHoverIn()" 
               (ChangeOnButtonHoverOut)="ChangeOnButtonHoverOut()"
-              (sendData)="sendIt()"
+              (sendData)="write()"
               [style]="style"
             >
               <div

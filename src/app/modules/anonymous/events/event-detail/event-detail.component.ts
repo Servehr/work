@@ -39,7 +39,7 @@ export class EventDetailComponent implements OnInit {
    date = signal<string>('September 3, 2026')
 
    alt = signal<string>('')
-   // logo = signal<string>('')
+   logo = signal<string>('../../../../../logo/milo-logo-png_seeklogo-326243.png')
    event = input<{logo: string, alt: string, title: string, location: string, date: string, time: string}>({ logo: '', alt: '', title: '', location: '', date: '', time: '' })
 
    style: any = {

@@ -1,0 +1,18 @@
+<app-page-tittle
+  [title]="title()"
+>
+</app-page-tittle>
+
+
+<button 
+  type="button" 
+  class="btn" 
+  [disabled]="isLoading()" 
+  (click)="onSubmit()">
+  @if (isLoading()) {
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Saving...</span>
+  } @else {
+    <span>Save Changes</span>
+  }
+</button>

@@ -1,0 +1,45 @@
+@if(hasRole() === undefined)
+{
+  <div 
+    class="flex justify-center items-center"
+  >
+    <span 
+      class="px-4 py-2 rounded-lg bg-red-400 hover:bg-red-600 text-[10px] text-white font-bold"
+      (click)="authorize()"
+    >
+      Assign
+    </span>
+  </div>
+} @else {  
+  @if(hasRole() === 'default')
+  {
+    <div 
+      class="flex justify-center items-center"
+    >
+      <span 
+        class="px-4 py-2 rounded-lg bg-yellow-400 hover:bg-yellow-600 text-[10px] text-white font-bold"
+        (click)="authorize()"
+      >
+        Change
+      </span>
+    </div>
+  }
+   @else {
+    <div 
+      class="flex justify-center items-center gap-1"
+    >
+     <span 
+       class="px-4 py-2 rounded-lg bg-yellow-400 hover:bg-yellow-600 text-[10px] text-white font-bold"
+       (click)="authorize()"
+     >
+       Withdraw
+     </span>
+     <span 
+      class="px-4 py-2 rounded-lg bg-green-400 hover:bg-green-600 text-[10px] text-white font-bold"
+      (click)="authorize()"
+     >
+      Change
+     </span>
+    </div>
+  }
+}       

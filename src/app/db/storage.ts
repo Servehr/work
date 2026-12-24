@@ -7,7 +7,9 @@ export interface IUser
   userId: string
   firstname: string
   surname: string
-  token?: string
+  token: string
+  uType: string
+  passport: string
 }
 
 export interface ILocation
@@ -17,17 +19,24 @@ export interface ILocation
    latitude: string
 }
 
+export interface IArtisan
+{
+  workers: any
+}
+
 export class StorageDB extends Dexie 
 {
   user!: Table<IUser, number>;  
   location!: Table<ILocation, number>;  
+  artisans!: Table<IArtisan, number>; 
 
   constructor() {
     super('technicians-work')
     this.version(1000).stores(
       {
-        user: '++id, userId, firstname, surname, token',
-        location: '++id, longitude, latitude'
+        user: '++id, userId, firstname, surname, token, uType, passport',
+        location: '++id, longitude, latitude',
+        artisans: '++id, workers'
       }
     );
   }

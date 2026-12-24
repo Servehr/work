@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, inject, input, Input, Output, signal } from '@angular/core';
 import { Router } from "@angular/router";
 import { LogoComponent } from '../../../components/logo/logo.component';
 import { PlacardComponent } from '../../../components/placard/placard.component';
 import { NgIcon } from '@ng-icons/core';
 import { NgClass, NgStyle } from '@angular/common';
 import { bootstrapXLg } from '@ng-icons/bootstrap-icons';
+import { DatabaseService } from '../../../service/db/database.service';
+import { AuthService } from '../../../service/auth.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -15,6 +17,8 @@ import { bootstrapXLg } from '@ng-icons/bootstrap-icons';
 })
 export class SidebarComponent {
 
+  dbService = inject(DatabaseService)
+  authService = inject(AuthService)
   
   imageStyle: any = {
     'border-radius' : '20%'
@@ -94,15 +98,30 @@ export class SidebarComponent {
       //            ]
       // },
       { name: "Settings", route: '/settings', icon: "", hasSubMenu: false  },
+      { name: "User Type", route: '/management/user-type', icon: "", hasSubMenu: false  },
   ]
 
   sideBarSubMenu: HTMLCollection | undefined
 
-  constructor(private router: Router){}
+  user = signal({ firstname: '', surname: '', passport: '', userType: '' })
+
+  constructor(private router: Router)
+  {
+    this.userInfo()
+  }
+
+  showText = input<boolean>(true)  
+
+  userInfo = async () => 
+  {
+    const userInfo = await this.authService.userInfo()
+    this.user.set(userInfo)
+  }
 
   ngOninit()
   {
-  }
+     this.userInfo()
+  }  
 
   ngAfterViewInit()
   {   

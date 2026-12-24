@@ -6,7 +6,7 @@ import { Store } from '@ngrx/store';
 import AppState from '../../state/app.state';
 import { SERARCH_USER } from '../../state/actions/user.actions';
 import { getResponseMessage, getSpinnerStatus } from '../../state/selectors/spinner.selector';
-import { getProfile } from '../../state/selectors/admin/user.action';
+import { getProfile } from '../../state/selectors/admin/user.selector';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { sleepWait } from '../../util/sleep';
 
@@ -59,8 +59,8 @@ export class SearchComponent implements OnInit {
       this.store.select(getProfile).subscribe((data) => 
         {
            if(data?.profile?.length > 0)
-           {            
-              this.results = data?.profile
+           {
+              this.results = data?.user
               this.status = 200
            }
            if(data?.profile?.length === 0)

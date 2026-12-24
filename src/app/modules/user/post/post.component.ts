@@ -18,10 +18,23 @@ import { START_SUGGESTION } from '../../../state/actions/suggestion.actions';
 import { getSearchSugesstions } from '../../../state/selectors/suggestion.selector';
 import { CheckComponent } from '../../../components/controls/check/check.component';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
+import { DatabaseService } from '../../../service/db/database.service';
+
+
+
+export const jobCategoryRequired = (control: AbstractControl): ValidationErrors | null => 
+{
+   return control.value?.length === 0 || control.value === null ? { jobCategoryRequired : 'jobCategoryRequired' } :  null
+}
 
 export const jobNameRequired = (control: AbstractControl): ValidationErrors | null => 
 {
    return control.value?.length === 0 || control.value === null ? { jobNameRequired : 'jobNameRequired' } :  null
+}
+
+export const jobAmountRequired = (control: AbstractControl): ValidationErrors | null => 
+{
+   return control.value?.length === 0 || control.value === null ? { jobAmountRequired : 'jobAmountRequired' } :  null
 }
 
 export const jobDescriptionRequired = (control: AbstractControl): ValidationErrors | null => 
@@ -42,6 +55,7 @@ export const jobDescriptionRequired = (control: AbstractControl): ValidationErro
 export class PostComponent implements OnInit, OnChanges {
 
    private store = inject(Store<AppState>)
+   dbService = inject(DatabaseService)
 
    @Input() title: string = ''
    @Input() buttonName: string = ''
@@ -51,7 +65,12 @@ export class PostComponent implements OnInit, OnChanges {
    enable = signal<boolean>(true)
    result = signal<any>([])
    division = signal<any>([])
-    
+   job = signal<string>("")
+   location = signal<string>("")
+   locationError = signal<string>('')
+   postingJobError = signal<string>('')
+   selectDivisionError = signal<string>('')
+       
    pageTitle: string = ''
    isLoading: boolean = false
    message: string = ''
@@ -73,7 +92,8 @@ export class PostComponent implements OnInit, OnChanges {
   
    errorMessages = 
    { 
-      jobNameRequired: 'Enter job name', 
+      jobCategory: 'Select work', 
+      jobAmountRequired: 'Enter job amount',
       jobDescriptionRequired: 'Give necessary info about the job'
    } 
 
@@ -85,16 +105,18 @@ export class PostComponent implements OnInit, OnChanges {
    {
       this.postJob = this.fb.group(
         {
+          // jobCategory: new FormControl('', [jobCategoryRequired]),
           options: this.fb.array([]), // Initialize empty array
+          amount: new FormControl('', [jobAmountRequired]),          
           jobInformation: new FormControl('', [jobDescriptionRequired]),
         }
       );
 
-      this.store.select(getSearchSugesstions).subscribe((data: any) => 
-        {
-          this.result.set(data)
-        }
-      )
+      // this.store.select(getSearchSugesstions).subscribe((data: any) => 
+      //   {
+      //     this.result.set(data)
+      //   }
+      // )
    }
 
    get options(): FormArray 
@@ -103,32 +125,34 @@ export class PostComponent implements OnInit, OnChanges {
    }
 
    // Add/Remove methods
-   addSkill() 
-   { 
-      // for (let index = 0; index < array.length; index++) 
-      // {
-      //   const element = array[index];
-        
-      // }
-   }
-
+  addSkill() 
+  { 
+    // for (let index = 0; index < array.length; index++) 
+    // {
+    //   const element = array[index];
+      
+    // }
+ }
   //  addSkill() { this.options.push(this.fb.control('')); }
 
   // addSkill() { this.options.push() }
 
   divisions = (data: any) => 
   {
-     this.options.clear()
-     this.selectedOption.set([])
-     this.selectedCategory = data?.id
-     if(data.divisions.length > 0)
-     {
-       for (let index = 0; index < data.divisions.length; index++) 
-       {
-         let content = data?.divisions[index]
-         this.options.push(this.fb.control(content))      
-       }
-     }
+    this.job.set(data?.id)
+    this.options.clear()
+    this.postingJobError.set("")
+    this.selectedOption.set([])
+    this.selectedCategory = data?.id
+    if(data.divisions.length > 0)
+    {
+      for (let index = 0; index < data.divisions.length; index++) 
+      {
+        let content = data?.divisions[index]
+        this.options.push(this.fb.control(content))      
+      }
+    }
+    console.log(this.job())
   }
 
   closeModal()
@@ -139,51 +163,74 @@ export class PostComponent implements OnInit, OnChanges {
   removeSkill(i: number) { this.options.removeAt(i); }
 
   ngOnChanges(changes: SimpleChanges)
-   {
-     if(changes['posting'])
-     {
-        const url: string = 'category'
-        this.store.dispatch(START_SUGGESTION({ url }))
-     }
+  {
+    if(changes['posting'])
+    {
+      const url: string = 'artisan'
+      // this.store.dispatch(START_SUGGESTION({ url }))
+      this.artisans()
+    }
+  }
+
+  artisans = async () => 
+  {
+    const workers = await this.dbService.getStoredArtisan()
+    this.result.set(workers[0])
   }
 
   ChangeOnButtonHoverIn()
-   {
-      this.style = {
-        'background-color' : '#776005',
-        'color': 'white',
-        'padding': '20px'         
-      }
+  {
+    this.style = {
+     'background-color' : '#776005',
+     'color': 'white',
+     'padding': '20px'         
+    }
   }
 
   ChangeOnButtonHoverOut()
+  {
+    this.style = 
     {
-       this.style = {
-          'background-color' : '#be9d18',
-          'color': 'black',
-          'padding': '20px'        
-       } 
+      'background-color' : '#be9d18',
+      'color': 'black',
+      'padding': '20px'        
+    } 
   }
        
   write = async () => 
+  {    
+    if(this.job() === "" || this.job() === null)
     {
-      this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
-      if(this.postJob.valid)
+      this.postingJobError.set("Select a job to post")      
+    } else {
+      if(this.selectedOption()?.length === 0 && this.job() !== "")
       {
-        of(this.postJob.value)
-        .pipe(delay(1000))
-        .subscribe(categ => 
-          {
-            const categoryName = categ['categoryName']!
-            const categoryDescription = categ['categoryDescription']!      
-            // this.store.dispatch(START_LOGIN({ categoryName, categoryDescription }))
-          }
-        )
-      } else {
-         this.postJob.markAllAsTouched()
-         this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
-         this.message = "Attend to all fields"
-         this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "authenticate-user"  }))
+        this.selectDivisionError.set("Select at least a division")
+      }
+    }
+    if(this.location() === "" || this.location() === null)
+    {
+      this.locationError.set("Give location where work will be done")
+    }
+    this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
+    if(this.postJob.valid)
+    {
+      of(this.postJob.value)
+      .pipe(delay(1000))
+      .subscribe(jobPosting => 
+       {
+         const jobOptions = jobPosting['options']!
+         const jobAmount = jobPosting['amount']!
+         const jobInfo = jobPosting['jobInformation']!  
+         console.log(jobOptions, jobAmount, jobInfo)
+         // this.store.dispatch(START_LOGIN({ categoryName, categoryDescription }))
+       }
+      )
+    } else {
+        this.postJob.markAllAsTouched()
+        this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
+        this.message = "Attend to all fields"
+        this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "authenticate-user"  }))
       }     
   }
 
@@ -197,10 +244,16 @@ export class PostComponent implements OnInit, OnChanges {
     if(this.selectedOption().includes(option))
     {
       this.selectedOption.update(current => current.filter(str => str !== option))
-      console.log(`${option} is removed`)
     } else {
       this.selectedOption().push(option)
-      console.log(`${option} is added`)
+    }
+    if(this.selectedOption()?.length === 0 && this.job() !== "")
+    {
+      this.postingJobError.set("")
+      this.selectDivisionError.set("Select at least a division")
+    } else {
+      this.postingJobError.set("")
+      this.selectDivisionError.set("")      
     }
   }
 

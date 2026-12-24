@@ -3,7 +3,6 @@ import { sleepWait } from '../../../../../util/sleep';
 import AppState from '../../../../../state/app.state';
 import { Store } from '@ngrx/store';
 import { getSpinnerStatus } from '../../../../../state/selectors/spinner.selector';
-import { REMOVE_CATEGORY } from '../../../../../state/actions/management/category.actions';
 import { BotinComponent } from '../../../../../components/controls/botin/botin.component';
 import { REMOVE_ABOUT } from '../../../../../state/actions/cms/about.actions';
 

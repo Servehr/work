@@ -5,9 +5,10 @@
   {
     
      <div 
-        class="sticky cursor-pointer top-0 bg-[#3e4095] hover:bg-gray-600 px-2 py-3 text-white w-full border border-b-1"
+        class="sticky cursor-pointer top-0 shadow-md hover:bg-[#3e4095] px-2 py-2.5 text-gray-500 hover:text-white w-full border border-b-1"
         (click)="goTo(item.path)"
      >
+       <!-- #3e4095 bg-[#525375] -->
        <a 
          [routerLink]="item.path" 
          routerLinkActive="active"
@@ -19,9 +20,9 @@
            {{ item.icon }}
          </span>
          <span 
-           class="label"
+           class="label text-[14px]"
          >
-           {{ item.label }}
+           {{ item.label.charAt(0).toUpperCase() + item.label.slice(1).toLowerCase() }}
          </span>
         </a> 
      </div>

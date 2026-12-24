@@ -28,7 +28,7 @@ export class InputFileValueAcessorDirective<T> implements ControlValueAccessor, 
 
   constructor(@Inject(Injector) private injector: Injector)
   {
-     console.log("Did i get here")
+    //  console.log("Did i get here")
   }
 
   setFormControl()
@@ -40,12 +40,12 @@ export class InputFileValueAcessorDirective<T> implements ControlValueAccessor, 
       switch(formControl.constructor)
       {
         case FormControlName:
-         console.log("InBetween")
+        //  console.log("InBetween")
          this.control = this.injector.get(FormGroupDirective).getControl(formControl as FormControlName)
-         console.log(this.control)
+        //  console.log(this.control)
          break;
         default:                  
-         console.log("Default")
+        //  console.log("Default")
          this.control = (formControl as FormControlDirective).form as FormControl
          break;
       } 
@@ -65,23 +65,20 @@ export class InputFileValueAcessorDirective<T> implements ControlValueAccessor, 
    //   }
 
   writeValue(value: File | string | null): void 
-  {console.log("rrrrrrrrrrrrrrrrrrrrr")
-    console.log(value)
+  {
     if (!value) 
     {
       this.previewUrl = null;
       return;
     }
     if (typeof value === 'string') 
-    {console.log("Hellooo")
-      console.log(this.control)
+    {
       this.onChange(null);
       this.previewUrl = value;
     } 
      else if (value instanceof File) 
-    {console.log("WhatsUp")
+    {
       this.createPreview(value);
-      console.log(this.control)
     }
   }
 
@@ -102,8 +99,6 @@ export class InputFileValueAcessorDirective<T> implements ControlValueAccessor, 
      const selectedFile: File = event.target.files[0];
      this.onTouched();
          
-     console.log(selectedFile)
-
      if (!selectedFile) 
      {
         this.file = null;

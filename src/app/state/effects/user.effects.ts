@@ -6,9 +6,9 @@ import { Router } from "@angular/router";
 import { Store } from "@ngrx/store";
 import { SetErrorMessage, SetLoadingStatus } from "../actions/spinner.action";
 import AppState from "../app.state";
-import { FastForm, PROFILE_SUCCESS, SEARCH_SUCCESS, SERARCH_USER, START_PROFILE, SUBSCRIBE } from "../actions/user.actions";
+import { FastForm, PROFILE_SUCCESS, RETRIEVED_STAFFS, SEARCH_SUCCESS, SERARCH_USER, STAFF_CREATION, STAFF_CREATION_SUCCESS, STAFFS, START_PROFILE, SUBSCRIBE } from "../actions/user.actions";
 import { UserService } from "../../service/user.service";
-import { USER_PROFILE_SUCCESS, USER_SEARCH_START } from "../constants/user";
+import { STAFF_SUCCESS, USER_PROFILE_SUCCESS, USER_SEARCH_START } from "../constants/user";
 import { ToastrService } from "ngx-toastr";
 
 @Injectable({
@@ -148,6 +148,63 @@ export class UserEffect {
         )
       )
     }, { dispatch: false })
+
+
+    staffs$ = createEffect(() => {
+      return this.actions$.pipe(
+        ofType(STAFFS),
+          switchMap(() => 
+           {
+            return this.userService.staffs()
+             .pipe(
+                map((data) => 
+                {
+                  const transformedData = data?.data?.map((item: any) => ({
+                    ...item,
+                    assign: { user: item?._id, _id: item?.role?._id, name: item?.role?.name, passport: item?.passport },
+                    withdraw: { user: item?._id, _id: item?.role?._id, name: item?.role?.name },
+                    edit: { user: item?._id, firstname: item?.firstname, surname: item?.surname, phone: item?.phone, email: item?.email, department: item?.department?._id  },
+                    act: { user: item?._id }
+                  }))
+                  this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "user-profile"  }))
+                  this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200, page: 'staffs'  } }))
+                  return RETRIEVED_STAFFS({ user: transformedData });
+              }),
+              catchError((errMsg: any) => 
+                {
+                  this.store.dispatch(SetErrorMessage({ msg: errMsg?.error?.message?.message, statusCode: errMsg?.error?.message?.statusCode, operation: "user-profile"  }))
+                  this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400  } }))
+                  return of();
+                }
+              )
+            )
+          })
+      )
+    })
+    
+    createStaff$ = createEffect(() => {
+      return this.actions$.pipe(
+          ofType(STAFF_CREATION),
+          exhaustMap((action) => {
+            return this.userService.createStaff(action?.user)
+               .pipe(
+                  map((data) => 
+                  {
+                    this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "register-user"  }))
+                    this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'create-staff' }}))
+                    return STAFFS()
+                  }),
+                  catchError((err: any) => 
+                    {
+                      this.store.dispatch(SetErrorMessage({ msg: err.error?.message, statusCode: err.error?.statusCode, operation: "register-user"  }))
+                      this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
+                      return of();
+                    }
+                  )
+              )
+           })
+          )
+      })   
 
 
 }

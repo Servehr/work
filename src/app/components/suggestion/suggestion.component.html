@@ -14,27 +14,27 @@
             placeholder="Search ..."
             formControlName="searchKey"
             [value]="userWord()"
-            (click)="openUp()"
-            (blur)="closeList()"
+            (click)="openUp()"   
+            (onmouseout)="closeList()"       
         />
     </form>
-    
-    @if(showSuggestion() === true)
+     
+    @if(results()?.length > 0 && showSuggestion())
     {
        <div 
          class="bg-white absolute w-full z-50 h-fit max-h-[300px] flex flex-col shadow-md border-r-2 border-l-2 
          overflow-y-auto overflow-y-scroll drop-shadow-xl scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-red-400 hover:scrollbar-thumb-blue-400"
        >   
-         @for(search of results(); track search._id)
+         @for(wrk of results(); track wrk._id)
          {
            <div 
              class="py-3 px-2 border-b-2 border-gray-200 text-black hover:text-white bg-yellow-50 hover:bg-[#3e4095] cursor-pointer"
-             (click)="select(search)"
+             (click)="chooseArtisan(wrk)"
            >
              <p 
                class=""
              >
-               {{ search.name?.charAt(0).toUpperCase() + search.name?.slice(1).toLowerCase() }}
+               {{ wrk.name?.charAt(0).toUpperCase() + wrk.name?.slice(1).toLowerCase() }}
              </p>
            </div>
          }

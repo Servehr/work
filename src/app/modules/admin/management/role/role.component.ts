@@ -23,8 +23,8 @@ import { PaginationComponent } from '../../../../components/pagination/paginatio
 import { getAllRole } from '../../../../state/selectors/admin/management/role.selector';
 import { RemoveRoleComponent } from './remove-role/remove-role.component';
 import { ArrowRightComponent } from '../../../../util/icons/arrow-right/arrow-right.component';
+import { BotinContentComponent } from '../../../../util/icons/botin-content/botin-content.component';
 import { BoteenComponent } from '../../../../util/icons/boteen/boteen.component';
-import { AddRemoveComponent } from '../../../../util/icons/add-remove/add-remove.component';
 import { RoleResourceComponent } from './role-resource/role-resource.component';
 import { RoleResourceLinkingComponent } from './role-resource-linking/role-resource-linking.component';
 
@@ -149,9 +149,11 @@ export class RoleComponent {
         })
 
         return flexRenderComponent(
-           AddRemoveComponent, {
+           BotinContentComponent, 
+           {
              inputs: {
-               value: context.getValue<{ count: number, data: any, roleName: string }>(),
+               value: context.getValue<{ count: number, data: any, text: string }>(),
+               labelName: 'Add/Remove'
              },
              outputs: {
                clickEvent: (value) => this.connectResourceToRole(value, rexources, resourceIds)
@@ -215,7 +217,7 @@ export class RoleComponent {
          return flexRenderComponent(
             DeleteComponent, {
               inputs: {
-                value: context.getValue<string>()
+                value: context.getValue<string>(),
               },
               outputs: {
                 clickEvent: (value) => this.remove(value)
@@ -280,10 +282,10 @@ export class RoleComponent {
     this.store.dispatch(START_ROLE({ page: Number(this.currentPage()), limit: Number(this.perPage()) }))
   }
 
-  connectResourceToRole(role: { count: number, data: any, roleName: string }, rexources: any, resourceIds: string[]): void
+  connectResourceToRole(role: { count: number, data: any, text: string }, rexources: any, resourceIds: string[]): void
   {
     this.roleId.set(role?.data)
-    const theTitle: string = `All selected rescoure(s) will be associated with ${role?.roleName}`
+    const theTitle: string = `All selected rescoure(s) will be associated with ${role?.text}`
     this.roleResourceTitle.set(theTitle)
     this.theRoleResources.set(resourceIds)
     this.openLinkRoleResource.set(true)

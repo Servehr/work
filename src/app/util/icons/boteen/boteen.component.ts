@@ -16,7 +16,7 @@ export class BoteenComponent implements OnInit {
   readonly clickEvent = output<any>()
   actonLength = input<any>()
   boteenStyle = input.required<any>()
-  readonly boteeName = input.required()
+  readonly content = input.required()
   boteenCssClass = input.required<any>()
   icon: any
 
@@ -30,7 +30,7 @@ export class BoteenComponent implements OnInit {
   }
 
   onClick(): void 
-  {console.log(this.value())
+  {
     if(this.value()?.page)
     {
        const data = { page: this.value()?.page, data: this.value()?.data }

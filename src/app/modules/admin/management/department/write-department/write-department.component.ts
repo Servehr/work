@@ -93,8 +93,7 @@ export class WriteDepartmentComponent implements OnInit {
             this.departmentForm.get('departmentName')?.setValue("")
             this.departmentForm.get('departmentDescription')?.setValue("")
          }
-      }, { allowSignalWrites: true })      
-
+      }, { allowSignalWrites: true })  
    }
 
    ngOnInit(): void 
@@ -112,71 +111,71 @@ export class WriteDepartmentComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges)
   {
-    if(!changes['dataToUpdate'])
-    {
-      this.name.set(this.dataToUpdate()?.data?.name)
-    }
-  }     
-
-   ChangeOnButtonHoverIn()
+   if(!changes['dataToUpdate'])
    {
-      this.style = {
-        'background-color' : '#776005',
-        'color': 'white',
-        'padding': '20px'         
-      }
-    }
+     this.name.set(this.dataToUpdate()?.data?.name)
+   }
+ }     
 
-    ChangeOnButtonHoverOut()
-    {
-       this.style = {
-          'background-color' : '#be9d18',
-          'color': 'black',
-          'padding': '20px'        
-       } 
+ ChangeOnButtonHoverIn()
+ {
+    this.style = {
+      'background-color' : '#776005',
+      'color': 'white',
+      'padding': '20px'         
     }
+ }
 
-    writeDepartment()
-    {
+ ChangeOnButtonHoverOut()
+ {
+    this.style = {
+      'background-color' : '#be9d18',
+      'color': 'black',
+      'padding': '20px'        
+    } 
+ }
 
-    }
+ writeDepartment()
+ {
 
-    closeModal()
-    {
-      this.departmentForm.reset()
-      this.departmentForm.get('departmentName')?.setValue("")
-      this.departmentForm.get('departmentDescription')?.setValue("")
-      this.close.emit()
-    }
+ }
+
+ closeModal()
+ {
+    this.departmentForm.reset()
+    this.departmentForm.get('departmentName')?.setValue("")
+    this.departmentForm.get('departmentDescription')?.setValue("")
+    this.close.emit()
+ }
     
-    write = async () => 
+ write = async () => 
+ {
+    this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
+    if(this.departmentForm.valid === true)
     {
-      this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
-      if(this.departmentForm.valid === true)
-      {
-        of(this.departmentForm.value)
-        .pipe(delay(1000))
-        .subscribe(dept => 
-          {
-            if(this.dataToUpdate().id !== "")
-            {                
-               const departmentName = dept['departmentName']!
-               const departmentDescription = dept['departmentDescription']!
-               this.store.dispatch(UPDATE_DEPARTMENT({ department: this.dataToUpdate().id, name: departmentName, description: departmentDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) }))
-            } else {              
-               const departmentName = dept['departmentName']!
-               const departmentDescription = dept['departmentDescription']!
-               this.store.dispatch(CREATE_DEPARTMENT({ name: departmentName, description: departmentDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) }))
-            }
+       of(this.departmentForm.value)
+       .pipe(delay(1000))
+       .subscribe(dept => 
+        {
+          if(this.dataToUpdate().id !== "")
+          {                
+            const departmentName = dept['departmentName']!
+            const departmentDescription = dept['departmentDescription']!
+            this.store.dispatch(UPDATE_DEPARTMENT({ department: this.dataToUpdate().id, name: departmentName, description: departmentDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) }))
+          } else {              
+             const departmentName = dept['departmentName']!
+             const departmentDescription = dept['departmentDescription']!
+             this.store.dispatch(CREATE_DEPARTMENT({ name: departmentName, description: departmentDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) }))
           }
-        )
-      } else {
-         this.departmentForm.markAllAsTouched()
-         this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
-         this.message = "Attend to all fields"
-         this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "write-department"  }))
-      }     
-    }
+        }
+      )
+    } else {
+       this.departmentForm.markAllAsTouched()
+       this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
+       this.message = "Attend to all fields"
+       this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "write-department"  }))
+    }     
+  }
 
 
 
