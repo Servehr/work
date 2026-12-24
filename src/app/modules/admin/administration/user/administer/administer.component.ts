@@ -1,4 +1,4 @@
-import { Component, computed, EventEmitter, inject, input, Input, OnInit, Output, signal, SimpleChanges, TemplateRef } from '@angular/core';
+import { Component, computed, DestroyRef, EventEmitter, inject, input, Input, OnInit, Output, signal, SimpleChanges, TemplateRef } from '@angular/core';
 import {
   createAngularTable,
   getCoreRowModel,
@@ -12,7 +12,7 @@ import { DeleteComponent } from '../../../../../util/icons/delete/delete.compone
 import { EditComponent } from '../../../../../util/icons/edit/edit.component';
 import { bootstrapPlusCircleFill } from '@ng-icons/bootstrap-icons';
 import { NgIcon } from '@ng-icons/core';
-import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormControl, ReactiveFormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
 import { getResponseMessage, getSpinnerStatus } from '../../../../../state/selectors/spinner.selector';
 import { artisanNameRequired, artisanDescriptionRequired } from '../../../management/artisan/write-artisan/write-artisan.component';
 import { Store } from '@ngrx/store';
@@ -25,6 +25,18 @@ import { TakeActionOnStaffComponent } from '../../../../../shared/take-action-on
 import { ImageComponent } from '../../../../../components/controls/image/image.component';
 import { NgClass } from '@angular/common';
 import { SelectComponent } from '../../../../../components/controls/select/select.component';
+import { LoaderComponent } from '../../../../../components/loader/loader.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { delay, of } from 'rxjs';
+import { getAllRole } from '../../../../../state/selectors/admin/management/role.selector';
+import { START_ROLE } from '../../../../../state/actions/management/role.actions';
+import { SetErrorMessage, SetLoadingStatus } from '../../../../../state/actions/spinner.action';
+
+
+export const RoleRequired = (control: AbstractControl): ValidationErrors | null => 
+{
+   return control.value?.length === 0 || control.value === '-1' ? { roleRequired : 'roleRequired' } :  null
+}
 
 // 1. Define your data structure
 type Person = { firstName: string; lastName: string; role: string, department: string }
@@ -35,7 +47,7 @@ const columnHelper = createColumnHelper<any>();
   selector: 'app-administer',
   standalone: true,
   imports: [
-              FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, NgClass, 
+              FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, NgClass, LoaderComponent, 
               InputFieldComponent, ImageComponent, BotinComponent, RemoveComponent, WriteStaffComponent, TakeActionOnStaffComponent, SelectComponent
            ],
   templateUrl: './administer.component.html',
@@ -44,6 +56,7 @@ const columnHelper = createColumnHelper<any>();
 export class AdministerComponentmponent  implements OnInit {
 
   private store = inject(Store<AppState>)
+  private destroyRef = inject(DestroyRef);
 
   imageStyle: any = {
     'border-radius' : '20%'
@@ -69,6 +82,7 @@ export class AdministerComponentmponent  implements OnInit {
 
   isModalOpen: boolean = false
   isLoading: boolean = false
+  fetchingData = signal<boolean>(false)
   message: string = ''
   value: string = ''
   statusCode!: number
@@ -81,22 +95,14 @@ export class AdministerComponentmponent  implements OnInit {
    'color': 'black',
    'padding': '20px'
   }
+  data = signal<any>(null)
 
   authority = input<{ user: string, roleId: string, roleName: string, passport: string }>({ user: '', roleId: '', roleName: '', passport: '' })
   
   errorMessages = 
   { 
-    artisanNameRequired: 'Enter category name', 
-    artisanDescriptionRequired: 'Write a note about category to be created'
-  }   
-    
-  departments:{ _id: string, name: string }[] = 
-  [
-    { _id: 'Human Resource', name:'HR' },
-    { _id: 'Sales', name: 'Sales' },
-    { _id: 'Finance', name:'Finance' },
-    { _id: 'agent', name:'Agent' },
-  ]
+    roleRequired: 'Select role'
+  } 
 
   administerForm: FormGroup
 
@@ -104,7 +110,7 @@ export class AdministerComponentmponent  implements OnInit {
   {
     this.administerForm = new FormGroup(
      {
-       role: new FormControl('-1', [artisanDescriptionRequired])
+       role: new FormControl('-1', [RoleRequired])
       }
     ) 
     this.store.select(getResponseMessage).subscribe((data) => 
@@ -117,10 +123,29 @@ export class AdministerComponentmponent  implements OnInit {
   
   ngOnInit(): void 
   {
-    console.log(this.authority())
-    this.store.select(getSpinnerStatus).subscribe((data: any) => {
-      // this.isLoading = status
-    })
+    this.store.select(getSpinnerStatus)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((data: any) => 
+      {
+        if(data?.loader?.page)
+        {
+          this.closeModal()
+          this.isLoading = data?.loader?.loading;
+        }
+      });
+  
+    this.store.select(getAllRole)
+      .pipe(delay(500), takeUntilDestroyed(this.destroyRef))
+      .subscribe((data: any) => 
+      {
+        if(data) 
+        {
+          this.data.set(data?.roles)
+          this.fetchingData.set(false);
+        }
+      });
+
+    this.store.dispatch(START_ROLE({ page: Number(1), limit: Number(100) }))
   }  
 
   closeModal()
@@ -130,6 +155,24 @@ export class AdministerComponentmponent  implements OnInit {
 
   write()
   {
+    this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
+    if(this.administerForm.valid)
+    {
+  
+      of(this.administerForm.value)
+      .pipe(delay(1000))
+      .subscribe(administerPosition => 
+        {   
+           const role = administerPosition['role']
+           console.log(role, this.authority()?.user)
+        }
+      )
+    } else {
+      this.administerForm.markAllAsTouched()
+      this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
+      this.message = "Attend to all fields"
+      this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "user-onboarding"  }))
+   } 
 
   }
 
@@ -142,6 +185,12 @@ export class AdministerComponentmponent  implements OnInit {
   {
     if(changes['authority'])
     {
+      if(this.authority()?.roleName)
+      {
+        this.value = this.authority()?.roleId
+      } else {
+        this.value = '-1'
+      }
       console.log(this.authority()?.roleName)
     }
   }

@@ -294,6 +294,7 @@ export class StaffComponent implements OnInit {
 
   authorize(data: any)
   {
+    console.log(data)
     this.authority.set(data)
     this.administring = true
   }

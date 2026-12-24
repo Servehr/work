@@ -309,7 +309,7 @@ export class RegisterComponent
        } 
     }
 
-    register = async () =>
+   register = async () =>
    {
      this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
      if(this.registerForm.valid)
