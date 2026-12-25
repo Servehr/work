@@ -56,7 +56,12 @@
             >
                 @if(isLoading)
                 {
-                   <p class="font-bold text-white"> ... requesting </p>
+                   <div 
+                    class="font-bold text-white flex"
+                  > 
+                    <app-data-loader [size]="18"></app-data-loader> 
+                    <span> ... requesting </span>
+                  </div>
                 }
                 @if(!isLoading)
                 {

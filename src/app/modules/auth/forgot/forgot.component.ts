@@ -15,6 +15,7 @@ import { AUTH_FORGOT_START } from '../../../state/constants/auth';
 import { START_FORGOT } from '../../../state/actions/auth.actions';
 import { getResponseMessage, getSpinnerStatus } from '../../../state/selectors/spinner.selector';
 import { AlertComponent } from '../../../components/alert/alert.component';
+import { DataLoaderComponent } from '../../../shared/data-loader/data-loader.component';
 
 
 @Component({
@@ -23,7 +24,7 @@ import { AlertComponent } from '../../../components/alert/alert.component';
   imports: [
                RouterModule, HeaderComponent, InputFieldValidationComponent, 
                FooterComponent, ReactiveFormsModule, InputFieldComponent,
-               BotinComponent, NgStyle, AlertComponent
+               BotinComponent, NgStyle, AlertComponent, DataLoaderComponent
            ],
   templateUrl: './forgot.component.html',
   styleUrl: './forgot.component.scss'
