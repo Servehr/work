@@ -1,5 +1,5 @@
 import { NgClass, NgIf } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SidebarComponent } from '../../shared/admin/sidebar/sidebar.component';
 import { HeaderComponent } from '../../shared/admin/header/header.component';
@@ -16,13 +16,25 @@ import { NgIcon } from '@ng-icons/core';
 })
 export class AdminComponent {
 
+  //  listenToMessage = inject(BroadcastChannel)
    
 
    openMobileNav : boolean = false;
     
    @Input() toggleSideBar: boolean = true
 
-   constructor(){}
+   constructor()
+   {
+    
+      // this.listenToMessage.onmessage = () => 
+      // {
+      //   alert("Fine")
+      // }
+   }
+
+   ngOnInit()
+   {
+   }
 
    OpenSideBar(status: any)
    {

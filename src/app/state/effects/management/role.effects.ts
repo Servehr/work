@@ -54,7 +54,6 @@ export class RoleEffect {
                     hasNextPage: data?.data?.hasNextPage,
                     hasPrevPage: data?.data?.hasPrevPage
                   }
-                  console.log(transformed)
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "all-category"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200 }}))
                   return ROLE_SUCCESS({ role: transformed });
@@ -76,7 +75,7 @@ export class RoleEffect {
       return this.actions$.pipe(
         ofType(ROLE_SUCCESS),
           tap((action) => {
-            this.router.navigate([window.location.pathname])
+            // this.router.navigate([window.location.pathname])
           })
         )
     }, { dispatch: false }) 

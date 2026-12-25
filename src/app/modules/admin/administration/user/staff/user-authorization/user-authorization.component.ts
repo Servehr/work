@@ -18,9 +18,19 @@ export class UserAuthorizationComponent implements OnInit {
     this.clickEvent.emit({ user: this.value()?.user, roleId: this.value()?._id, roleName: this.value()?.name, passport: this.value()?.passport })
   }
 
+  Withdraw(): void
+  {
+    this.clickEvent.emit({ user: this.value()?.user, roleId: 'withdraw', roleName: this.value()?.name, passport: this.value()?.passport })    
+  }
+
   async ngOnInit() 
   {
     this.hasRole.set(this.value().name)
+  }
+
+  ngDoCheck()
+  {
+    console.log("Fineee")
   }
 
 }

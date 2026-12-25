@@ -11,11 +11,12 @@ import { ModalComponent } from '../../../../../../components/modal/modal.compone
 import { WriteDivisionComponent } from '../write-division/write-division.component';
 import { sleepWait } from '../../../../../../util/sleep';
 import { RemoveDivisionComponent } from '../remove-division/remove-division.component';
+import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-loader.component';
 
 @Component({
   selector: 'app-division',
   standalone: true,
-  imports: [LoaderComponent, NgIcon, ModalComponent, WriteDivisionComponent, RemoveDivisionComponent],
+  imports: [LoaderComponent, NgIcon, ModalComponent, WriteDivisionComponent, DataLoaderComponent, RemoveDivisionComponent],
   templateUrl: './division.component.html',
   styleUrl: './division.component.scss'
 })

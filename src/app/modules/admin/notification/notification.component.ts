@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-notification',
@@ -9,9 +9,8 @@ import { Component } from '@angular/core';
 })
 export class NotificationComponent {
 
-  PateTitle: string = 'Notifications'
+   PageTitle = signal<string>('Notifications')
 
-  
 }
 
 

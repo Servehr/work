@@ -22,15 +22,14 @@ const _userType = createReducer(InitialState,
     on(START_USER_TYPE, (state:any, action: any) => {
         
         return {
-            ...state,
-            user_type: action
+            ...state
         }
     }),
-    on(USER_TYPE_SUCCESS, (state: any, action: any) => 
+    on(USER_TYPE_SUCCESS, (state: any, { user_type }) => 
     {
         return {
             ...state,
-            user_type: action?.user_type
+            user_type
         }
     }) 
 )

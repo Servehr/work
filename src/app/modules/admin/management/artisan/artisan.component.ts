@@ -28,6 +28,7 @@ import { PaginationComponent } from '../../../../components/pagination/paginatio
 import { WriteArtisanComponent } from './write-artisan/write-artisan.component';
 import { RemoveArtisanComponent } from './remove-artisan/remove-artisan.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DataLoaderComponent } from '../../../../shared/data-loader/data-loader.component';
 
 // 1. Define your data structure
 // type Person = { firstName: string; lastName: string; age: number, gender: string }
@@ -39,7 +40,7 @@ const columnHelper = createColumnHelper<any>();
   standalone: true,
   imports: [
               FlexRenderDirective, NgIcon, 
-              PaginationComponent, DivisionComponent, WriteArtisanComponent, RemoveArtisanComponent, ModalComponent, ModalComponent, LoaderComponent,
+              PaginationComponent, DivisionComponent, WriteArtisanComponent, RemoveArtisanComponent, ModalComponent, ModalComponent, DataLoaderComponent, LoaderComponent,
            ],
   templateUrl: './artisan.component.html',
   styleUrl: './artisan.component.scss'
@@ -101,7 +102,7 @@ export class ArtisanComponent {
   {
     this.isLoading.set(true)    
     this.buttonName = 'Save'
-    await sleepWait(500)
+
     this.store.select(getSpinnerStatus)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((data: any) => 

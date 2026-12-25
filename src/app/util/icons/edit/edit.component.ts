@@ -15,7 +15,7 @@ export class EditComponent {
   editIcon: any = bootstrapCrosshair2
   size = input<string>('16')
   color = input<string>('black')
-  readonly value = input<string>()
+  readonly value = input<any>()
   readonly data = input<any>()
   readonly clickEvent = output<{ id: string, data: any }>()
   editColor: string = 'blue'

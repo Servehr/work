@@ -34,21 +34,40 @@ export class ArtisanEffect {
             return this.artisanService.artisans(action?.page, action?.limit)
              .pipe(
                 map((data) => 
-                {             
-                  const transformed = data?.data?.data?.map((item: any) => ({
-                    ...item,
-                    divisions: { count: item?.divisions?.length, data: item?.divisions },
-                    change: item?._id,
-                    remove: item?._id
-                  }))
-                  transformed.pagination = 
-                  {
-                    currentPage: data?.data?.currentPage,
-                    totalPages: data?.data?.totalPages,
-                    totalDocs: data?.data?.totalDocs,
-                    hasNextPage: data?.data?.hasNextPage,
-                    hasPrevPage: data?.data?.hasPrevPage
-                  }
+                {                          
+                  const list = (data?.data?.data ?? []).map((item: any) => (
+                    {
+                      ...item,
+                      divisions: { count: item?.divisions?.length, data: item?.divisions },
+                      change: item?._id,
+                      remove: item?._id,
+                    }
+                  ));
+
+                  const transformed = Object.assign(list, {
+                    pagination: {
+                      currentPage: data?.data?.currentPage,
+                      totalPages: data?.data?.totalPages,
+                      totalDocs: data?.data?.totalDocs,
+                      hasNextPage: data?.data?.hasNextPage,
+                      hasPrevPage: data?.data?.hasPrevPage,
+                    },
+                  });
+
+                  // const transformed = data?.data?.data?.map((item: any) => ({
+                  //   ...item,
+                  //   divisions: { count: item?.divisions?.length, data: item?.divisions },
+                  //   change: item?._id,
+                  //   remove: item?._id
+                  // }))
+                  // let pagination = 
+                  // {
+                  //   currentPage: data?.data?.currentPage,
+                  //   totalPages: data?.data?.totalPages,
+                  //   totalDocs: data?.data?.totalDocs,
+                  //   hasNextPage: data?.data?.hasNextPage,
+                  //   hasPrevPage: data?.data?.hasPrevPage
+                  // }
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "all-category"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200 }}))
                   return ARTISAN_SUCCESS({ artisan: transformed });
@@ -70,7 +89,7 @@ export class ArtisanEffect {
       return this.actions$.pipe(
         ofType(ARTISAN_SUCCESS),
           tap((action) => {
-            this.router.navigate([window.location.pathname])
+            // this.router.navigate([window.location.pathname])
           })
         )
     }, { dispatch: false }) 

@@ -3,7 +3,7 @@
     <div 
       class="h-[400px] box-shadow w-full flex justify-center items-center"
     >
-        <app-loader></app-loader>
+        <app-data-loader></app-data-loader>
     </div>
 }
 
@@ -41,7 +41,7 @@
                 class="w-2/2 md:w-full mb-4 flex justify-center items-center border-2 mx-auto"
               >
                 <app-image
-                    [src]="''"
+                    [src]="authority().passport"
                     [alt]="alt"
                     [height]="height"
                     [width]="width"
@@ -120,27 +120,7 @@
                     }
                   </div>
                 </app-botin>    
-              } @else {    
-              <app-botin
-                (ChangeOnButtonHoverIn)="ChangeOnButtonHoverIn()" 
-                (ChangeOnButtonHoverOut)="ChangeOnButtonHoverOut()"
-                (sendData)="writeCategory()"
-                [style]="style"
-                (click)="write()"
-              >
-                <div
-                  class="flex flex-col space-y-1 items-center justify-between px-7"
-                >
-                  @if(isLoading)
-                  {
-                    <p class="font-bold text-white"> ... saving </p>
-                  }
-                  @if(!isLoading)
-                  {
-                    <h3>Withdraw</h3>
-                  }
-                </div>
-              </app-botin>
+              } @else {
 
               <app-botin
                 (ChangeOnButtonHoverIn)="ChangeOnButtonHoverIn()" 

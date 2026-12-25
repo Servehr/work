@@ -69,7 +69,7 @@ export class DepartmentEffect {
       return this.actions$.pipe(
         ofType(DEPARTMENT_SUCCESS),
           tap((action) => {
-            this.router.navigate([window.location.pathname])
+            // this.router.navigate([window.location.pathname])
           })
         )
     }, { dispatch: false }) 

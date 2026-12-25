@@ -15,13 +15,13 @@ import { PASS_THE_TOKEN } from '../../../state/actions/auth.actions';
 import { BroadcastService } from '../../../service/util/broadcast.service';
 import { ModalComponent } from '../../../components/modal/modal.component';
 import { PostComponent } from '../../../modules/user/post/post.component';
+import { DataLoaderComponent } from '../../data-loader/data-loader.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
   imports: [
-              CommonModule, NgIcon, RouterModule, NgIf, RouterLink,
-              LogoComponent, LoaderComponent, ModalComponent, PostComponent
+              CommonModule, NgIcon, RouterModule, NgIf, RouterLink, DataLoaderComponent, LogoComponent, LoaderComponent, ModalComponent, PostComponent
            ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
@@ -53,9 +53,9 @@ export class HeaderComponent implements OnInit {
       { page: 'home', route: '/' },
       { page: 'about', route: '/about' },
       { page: 'Event & Seminars', route: '/events' },
-      { page: 'certification/Training', route: '/training' },
+      { page: 'certification/Training', route: '/#' },
       { page: 'Partners', route: '/partner' },
-      { page: 'Market Place', route: '/market-place' },
+      { page: 'Market Place', route: '/#' },
       { page: 'jobs', route: '/jobs' },
       { page: 'community', route: '/community' },
       { page: 'plan', route: '/plan' },

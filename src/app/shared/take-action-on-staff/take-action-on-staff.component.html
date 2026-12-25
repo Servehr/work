@@ -46,11 +46,11 @@
             >
               <app-select 
                 #department
-                [id]="'actions'"  
-                [name]="'actions'"  
-                [title]="'- Select actions -'"
+                [id]="'action'"  
+                [name]="'action'"  
+                [title]="'- Select action -'"
                 [options]="actions"
-                formControlName="actions" 
+                formControlName="action" 
                 [value]="value"
                 [customErrorMessages]="errorMessages"
               >         
@@ -70,7 +70,7 @@
             <app-botin
               (ChangeOnButtonHoverIn)="ChangeOnButtonHoverIn()" 
               (ChangeOnButtonHoverOut)="ChangeOnButtonHoverOut()"
-              (sendData)="wrteCategory()"
+              (sendData)="writeCategory()"
               [style]="style"
               (click)="write()"
             >

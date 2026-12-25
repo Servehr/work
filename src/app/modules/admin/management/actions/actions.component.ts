@@ -14,11 +14,12 @@ import { LoaderComponent } from '../../../../components/loader/loader.component'
 import { Subscription } from 'rxjs';
 import { AdministrationService } from '../../../../notifications/administration';
 import { ROLE_RESOURCES, START_REXOURCE_PAGES_ACTIONS } from '../../../../state/actions/management/rexource.actions';
+import { DataLoaderComponent } from '../../../../shared/data-loader/data-loader.component';
 
 @Component({
   selector: 'app-actions',
   standalone: true,
-  imports: [NgClass, ReactiveFormsModule, SettingsControlComponent, SelectComponent, LoaderComponent],
+  imports: [NgClass, ReactiveFormsModule, SettingsControlComponent, SelectComponent, DataLoaderComponent, DataLoaderComponent, LoaderComponent],
   templateUrl: './actions.component.html',
   styleUrl: './actions.component.scss'
 })

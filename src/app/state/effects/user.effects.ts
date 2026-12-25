@@ -6,9 +6,9 @@ import { Router } from "@angular/router";
 import { Store } from "@ngrx/store";
 import { SetErrorMessage, SetLoadingStatus } from "../actions/spinner.action";
 import AppState from "../app.state";
-import { FastForm, PROFILE_SUCCESS, RETRIEVED_STAFFS, SEARCH_SUCCESS, SERARCH_USER, STAFF_CREATION, STAFF_CREATION_SUCCESS, STAFFS, START_PROFILE, SUBSCRIBE } from "../actions/user.actions";
+import { ADMINSITER_USER, ASSIGNED_RESTRICTION, DASH_BOARD, FastForm, OVER_VIEW, PROFILE_SUCCESS, RETRIEVED_STAFFS, SEARCH_SUCCESS, SERARCH_USER, STAFF_CREATION, STAFF_CREATION_SUCCESS, STAFFS, START_PROFILE, SUBSCRIBE, UPDATE_USER, USER_ADMINISTRATION, USER_RESTRICTION, WITHDRAW_USER } from "../actions/user.actions";
 import { UserService } from "../../service/user.service";
-import { STAFF_SUCCESS, USER_PROFILE_SUCCESS, USER_SEARCH_START } from "../constants/user";
+import { STAFF_SUCCESS, USER_PROFILE_SUCCESS, USER_SEARCH_START } from "../constants/user.constant";
 import { ToastrService } from "ngx-toastr";
 
 @Injectable({
@@ -55,7 +55,7 @@ export class UserEffect {
       return this.actions$.pipe(
         ofType(USER_PROFILE_SUCCESS),
           tap((action) => {
-            this.router.navigate([window.location.pathname])
+            // this.router.navigate([window.location.pathname])
           })
         )
     }, { dispatch: false })
@@ -104,7 +104,7 @@ export class UserEffect {
                       this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400, page: 'letter-for-user'  } }))
                     },
                     complete: () => { 
-                        this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200 } })) 
+                        this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 200, page: 'letter-for-user' } })) 
                     }
                   }
                 )
@@ -204,7 +204,127 @@ export class UserEffect {
               )
            })
           )
-      })   
+    })
+    
+    updateStaff$ = createEffect(() => {
+      return this.actions$.pipe(
+          ofType(UPDATE_USER),
+          exhaustMap((action) => {
+            return this.userService.updateStaff(action?.user)
+               .pipe(
+                  map((data) => 
+                  {
+                    this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "register-user"  }))
+                    this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'create-staff' }}))
+                    return STAFFS()
+                  }),
+                  catchError((err: any) => 
+                    {
+                      this.store.dispatch(SetErrorMessage({ msg: err.error?.message, statusCode: err.error?.statusCode, operation: "register-user"  }))
+                      this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
+                      return of();
+                    }
+                  )
+              )
+           })
+          )
+    })
+    
+    administerStaff$ = createEffect(() => {
+      return this.actions$.pipe(
+          ofType(ADMINSITER_USER),
+          exhaustMap((action) => {
+            return this.userService.adminster(action?.user, action?.role)
+               .pipe(
+                  map((data) => 
+                  {
+                    this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "administer-user"  }))
+                    this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'user-administration' }}))
+                    return STAFFS()
+                  }),
+                  catchError((err: any) => 
+                    {
+                      this.store.dispatch(SetErrorMessage({ msg: err.error?.message, statusCode: err.error?.statusCode, operation: "administer-user"  }))
+                      this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'user-administration' }}))
+                      return of();
+                    }
+                  )
+              )
+           })
+          )
+    }) 
+
+    withdraw$ = createEffect(() => {
+      return this.actions$.pipe(
+          ofType(WITHDRAW_USER),
+          exhaustMap((action) => {
+            return this.userService.withdraw(action?.user)
+               .pipe(
+                  map((data) => 
+                  {
+                    this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "administer-user"  }))
+                    this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'user-administration' }}))
+                    return STAFFS()
+                  }),
+                  catchError((err: any) => 
+                    {
+                      this.store.dispatch(SetErrorMessage({ msg: err.error?.message, statusCode: err.error?.statusCode, operation: "administer-user"  }))
+                      this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'user-administration' }}))
+                      return of();
+                    }
+                  )
+              )
+           })
+          )
+    })     
+    
+    restrictUsertaff$ = createEffect(() => {
+      return this.actions$.pipe(
+          ofType(USER_RESTRICTION),
+          exhaustMap((action) => {
+            return this.userService.restrict(action?.user, action?.status)
+               .pipe(
+                  map((data) => 
+                  {
+                    this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "administer-user"  }))
+                    this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'user-administration' }}))
+                    return STAFFS()
+                  }),
+                  catchError((err: any) => 
+                    {
+                      this.store.dispatch(SetErrorMessage({ msg: err.error?.message, statusCode: err.error?.statusCode, operation: "administer-user"  }))
+                      this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'user-administration' }}))
+                      return of();
+                    }
+                  )
+              )
+           })
+          )
+    })    
+    
+    dashboard$ = createEffect(() => {
+      return this.actions$.pipe(
+          ofType(DASH_BOARD),
+          exhaustMap(() => {
+            return this.userService.dashboard()
+               .pipe(
+                  map((data) => 
+                  {
+                    this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "overview"  }))
+                    this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'dashboard' }}))
+                    return OVER_VIEW({ overview: data })
+                  }),
+                  catchError((err: any) => 
+                    {
+                      this.store.dispatch(SetErrorMessage({ msg: err.error?.message, statusCode: err.error?.statusCode, operation: "overview"  }))
+                      this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'dashboard' }}))
+                      return of();
+                    }
+                  )
+              )
+           })
+          )
+    })     
 
 
 }

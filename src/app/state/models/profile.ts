@@ -10,5 +10,6 @@ export interface Profile
         surname: string
         role: string
         department: string
-    }
+    },
+    dashboard: any
 }

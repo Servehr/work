@@ -7,30 +7,32 @@ import {
   createColumnHelper,
   flexRenderComponent
 } from '@tanstack/angular-table';
-import { ModalComponent } from '../../../../../components/modal/modal.component';
-import { DeleteComponent } from '../../../../../util/icons/delete/delete.component';
-import { EditComponent } from '../../../../../util/icons/edit/edit.component';
+import { ModalComponent } from '../../../../../../components/modal/modal.component';
+import { DeleteComponent } from '../../../../../../util/icons/delete/delete.component';
+import { EditComponent } from '../../../../../../util/icons/edit/edit.component';
 import { bootstrapPlusCircleFill } from '@ng-icons/bootstrap-icons';
 import { NgIcon } from '@ng-icons/core';
 import { FormGroup, FormControl, ReactiveFormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
-import { getResponseMessage, getSpinnerStatus } from '../../../../../state/selectors/spinner.selector';
-import { artisanNameRequired, artisanDescriptionRequired } from '../../../management/artisan/write-artisan/write-artisan.component';
+import { getResponseMessage, getSpinnerStatus } from '../../../../../../state/selectors/spinner.selector';
+import { artisanNameRequired, artisanDescriptionRequired } from '../../../../management/artisan/write-artisan/write-artisan.component';
 import { Store } from '@ngrx/store';
-import AppState from '../../../../../state/app.state';
-import { InputFieldComponent } from '../../../../../components/controls/input-field/input-field.component';
-import { BotinComponent } from '../../../../../components/controls/botin/botin.component';
-import { RemoveComponent } from '../../../../../shared/remove/remove.component';
-import { WriteStaffComponent } from '../write-staff/write-staff.component';
-import { TakeActionOnStaffComponent } from '../../../../../shared/take-action-on-staff/take-action-on-staff.component';
-import { ImageComponent } from '../../../../../components/controls/image/image.component';
+import AppState from '../../../../../../state/app.state';
+import { InputFieldComponent } from '../../../../../../components/controls/input-field/input-field.component';
+import { BotinComponent } from '../../../../../../components/controls/botin/botin.component';
+import { RemoveComponent } from '../../../../../../shared/remove/remove.component';
+import { WriteStaffComponent } from '../../write-staff/write-staff.component';
+import { TakeActionOnStaffComponent } from '../../../../../../shared/take-action-on-staff/take-action-on-staff.component';
+import { ImageComponent } from '../../../../../../components/controls/image/image.component';
 import { NgClass } from '@angular/common';
-import { SelectComponent } from '../../../../../components/controls/select/select.component';
-import { LoaderComponent } from '../../../../../components/loader/loader.component';
+import { SelectComponent } from '../../../../../../components/controls/select/select.component';
+import { LoaderComponent } from '../../../../../../components/loader/loader.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { delay, of } from 'rxjs';
-import { getAllRole } from '../../../../../state/selectors/admin/management/role.selector';
-import { START_ROLE } from '../../../../../state/actions/management/role.actions';
-import { SetErrorMessage, SetLoadingStatus } from '../../../../../state/actions/spinner.action';
+import { getAllRole } from '../../../../../../state/selectors/admin/management/role.selector';
+import { START_ROLE } from '../../../../../../state/actions/management/role.actions';
+import { SetErrorMessage, SetLoadingStatus } from '../../../../../../state/actions/spinner.action';
+import { ADMINSITER_USER } from '../../../../../../state/actions/user.actions';
+import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-loader.component';
 
 
 export const RoleRequired = (control: AbstractControl): ValidationErrors | null => 
@@ -47,7 +49,7 @@ const columnHelper = createColumnHelper<any>();
   selector: 'app-administer',
   standalone: true,
   imports: [
-              FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, NgClass, LoaderComponent, 
+              FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, NgClass, LoaderComponent, DataLoaderComponent, 
               InputFieldComponent, ImageComponent, BotinComponent, RemoveComponent, WriteStaffComponent, TakeActionOnStaffComponent, SelectComponent
            ],
   templateUrl: './administer.component.html',
@@ -153,8 +155,14 @@ export class AdministerComponentmponent  implements OnInit {
     this.close.emit()    
   }
 
+  writeCategory()
+  {
+
+  }
+
   write()
   {
+    this.isLoading = true
     this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
     if(this.administerForm.valid)
     {
@@ -163,22 +171,16 @@ export class AdministerComponentmponent  implements OnInit {
       .pipe(delay(1000))
       .subscribe(administerPosition => 
         {   
-           const role = administerPosition['role']
-           console.log(role, this.authority()?.user)
+          const role = administerPosition['role']
+          this.store.dispatch(ADMINSITER_USER({ user: this.authority()?.user, role: role }))
         }
       )
     } else {
       this.administerForm.markAllAsTouched()
       this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
-      this.message = "Attend to all fields"
+      this.isLoading = false
       this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "user-onboarding"  }))
-   } 
-
-  }
-
-  writeCategory()
-  {
-
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void 
@@ -191,7 +193,6 @@ export class AdministerComponentmponent  implements OnInit {
       } else {
         this.value = '-1'
       }
-      console.log(this.authority()?.roleName)
     }
   }
 

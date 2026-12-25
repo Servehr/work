@@ -9,8 +9,11 @@ import { Component, input, output } from '@angular/core';
 })
 export class BotinContentComponent {
   
-  readonly value = input.required<{ count: number, data: any, text: string }>()
-  readonly clickEvent = output<{ count: number, data: any, text: string }>()
+  // readonly value = input.required<{ count?: number, data?: any, text?: string }>()
+  // readonly clickEvent = output<{ count?: number, data?: any, text?: string }>()
+  
+  readonly value = input.required<any>()
+  readonly clickEvent = output<any>()
   labelName = input<string>()
   editColor: string = 'blue'
 
@@ -21,7 +24,7 @@ export class BotinContentComponent {
 
   onClick(): void 
   {
-    this.clickEvent.emit(this.value())
+    this.clickEvent.emit(this.value()!)
   }
 
   ChangeOnButtonHoverIn()

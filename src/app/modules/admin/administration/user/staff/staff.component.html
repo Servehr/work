@@ -3,7 +3,7 @@
     <div 
       class="h-[400px] box-shadow w-full flex justify-center items-center"
     >
-        <app-loader></app-loader>
+        <app-data-loader></app-data-loader>
     </div>
 }
 
@@ -113,6 +113,7 @@
     [buttonName]="buttonName" 
     (close)="closeWriteStff()"
     [openWriteStaff]="writeStaff()"
+    [dataToUpdate]="dataToUpdate()"
   >
   </app-write-staff>
 </app-modal>
@@ -160,6 +161,22 @@
     [title]="title" 
     [buttonName]="buttonName" 
     (close)="takeActionOnStaff = false"
+    [userToActOn]="userToActOn()"
   >
   </app-take-action-on-staff>
+</app-modal>
+
+
+<app-modal 
+  [isOpen]="withdrawRoleFromUser" 
+  title="title" 
+  [modalWidth]="'w-[650px]'"
+  (closeModal)="withdrawRoleFromUser = false"
+  (confirmAction)="onConfirm()"
+>
+  <app-withdraw-role
+    (close)="withdrawRoleFromUser = false"
+    [withdrawUser]="withdrawUser()"
+  >
+  </app-withdraw-role>
 </app-modal>
