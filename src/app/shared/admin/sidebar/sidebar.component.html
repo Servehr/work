@@ -1,5 +1,5 @@
 <div 
-    class="px-5 py-5 flex bg-white justify-between md:justify-center items-center -ml-1"
+    class="px-5 pt-5 flex bg-white justify-between md:justify-center items-center -ml-1"
 >    
     <app-logo></app-logo>
 
@@ -27,7 +27,7 @@
 </app-placard>
 
 <div 
-    class="-mt-2 static pt-1"
+    class="-mt-4 static pt-1"
 >
     <ul 
         class="w-full mt-2" id="aside"
@@ -213,7 +213,7 @@
                 <span class="w-4/5">{{ 'Finance' }}</span>                  
             </a>
         </li>
-        <li 
+        <!-- <li 
             class="border-b border-gray-600 hover:bg-[#ffca0a] hover:text-black shadow-md py-1 cursor-pointer" 
         >
             <a 
@@ -227,7 +227,7 @@
                 </svg>                
                 <span class="w-4/5">{{ 'Request' }}</span>                  
             </a>
-        </li>
+        </li> -->
         <li 
             class="border-b border-gray-600 hover:bg-[#ffca0a] hover:text-black shadow-md py-1 cursor-pointer" 
         >
@@ -263,8 +263,8 @@
         >
             <a 
                routerLinkActive="active-link"  
-               routerLink="/notifications" 
-               (click)="goTo('/notifications')"
+               routerLink="/admin/notifications" 
+               (click)="goTo('/admin/notifications')"
                class="w-5/5 relative justify-center items-end flex px-3 py-2 text-sm hover:text-black hover:font-bold pl-5 text-gray-300"
             >                            
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-3">

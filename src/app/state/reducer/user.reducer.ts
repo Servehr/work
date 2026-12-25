@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from "@ngrx/store"
 import { UserProfileInitialState } from "../initials/initial.user.state"
-import { PROFILE_SUCCESS, RETRIEVED_STAFFS, SEARCH_SUCCESS, SERARCH_USER, START_PROFILE } from "../actions/user.actions"
+import { OVER_VIEW, PROFILE_SUCCESS, RETRIEVED_STAFFS, SEARCH_SUCCESS, SERARCH_USER, START_PROFILE } from "../actions/user.actions"
 
 
 const _userReducer = createReducer(UserProfileInitialState, 
@@ -33,6 +33,22 @@ const _userReducer = createReducer(UserProfileInitialState,
             ...state,
             staff: action.user
         }  
+    }
+   ),
+   on(RETRIEVED_STAFFS, (state: any, action: any) => 
+    {
+        return {
+            ...state,
+            staff: action.user
+        }  
+    }
+   ),
+   on(OVER_VIEW, (state: any, action: any) => 
+    {
+        return {
+            ...state,
+            dashboard: action.overview
+        }     
     }
    )
 )

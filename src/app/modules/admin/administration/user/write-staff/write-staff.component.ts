@@ -1,4 +1,4 @@
-import { Component, DestroyRef, EventEmitter, inject, input, Input, OnInit, Output, signal, SimpleChanges } from '@angular/core';
+import { Component, DestroyRef, effect, EventEmitter, inject, input, Input, OnInit, Output, signal, SimpleChanges } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { of, delay } from 'rxjs';
@@ -16,7 +16,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { getAllDepartment, getDeptRoles } from '../../../../../state/selectors/admin/management/department.selector';
 import { DEPARTMENTS_ROLES, START_DEPARTMENT } from '../../../../../state/actions/management/department.actions';
 import { LoaderComponent } from '../../../../../components/loader/loader.component';
-import { STAFF_CREATION } from '../../../../../state/actions/user.actions';
+import { STAFF_CREATION, UPDATE_USER } from '../../../../../state/actions/user.actions';
 
 @Component({
   selector: 'app-write-staff',
@@ -38,6 +38,7 @@ export class WriteStaffComponent implements OnInit {
     
    pageTitle: string = ''
    writeStaff: boolean = false
+   dataToUpdate = input<any>(null)
    openWriteStaff = input<boolean>(false)
    fetchingData = signal<boolean>(false)
    value: string = '-1'
@@ -54,7 +55,7 @@ export class WriteStaffComponent implements OnInit {
    { 
       firstNameRequired: 'Enter firstname', 
       surnameRequired: 'Enter surname', 
-      phoneNumberRequired: 'Enter phone number',
+      phoneRequired: 'Enter phone number',
       passwordLength: 'Minimum password length is 8',
       required: 'Enter email',
       email: 'Enter a valid email'
@@ -68,7 +69,7 @@ export class WriteStaffComponent implements OnInit {
         {
           firstname: new FormControl('', [FirstnameRequired]),
           surname: new FormControl('', [SurnameRequired]),
-          phoneNumber: new FormControl('', [PhoneRequired]),
+          phone: new FormControl('', [PhoneRequired]),
           email: new FormControl('', [Validators.required]),
           department: new FormControl('-1', [MakeSelection]),
         }
@@ -79,7 +80,25 @@ export class WriteStaffComponent implements OnInit {
          this.message = msg
          this.statusCode = statusCode
       })
-
+      
+      
+      effect(() => 
+      {
+        if(this.dataToUpdate())
+        {
+          this.staffForm.get('firstname')?.setValue(this.dataToUpdate()?.firstname)
+          this.staffForm.get('surname')?.setValue(this.dataToUpdate()?.surname)
+          this.staffForm.get('phone')?.setValue(this.dataToUpdate()?.phone)
+          this.staffForm.get('email')?.setValue(this.dataToUpdate()?.email)
+          this.staffForm.get('department')?.setValue(this.dataToUpdate()?.department)
+        } else {
+           this.staffForm.get('firstname')?.setValue("")
+           this.staffForm.get('surname')?.setValue("")
+           this.staffForm.get('phone')?.setValue("")
+           this.staffForm.get('email')?.setValue("")
+           this.staffForm.get('department')?.setValue("")
+        }
+      }, { allowSignalWrites: true })  
    }
 
    ngOnInit(): void 
@@ -113,7 +132,7 @@ export class WriteStaffComponent implements OnInit {
      if(changes['openWriteStaff'] && changes['openWriteStaff']['currentValue'] === true)
      {
        this.store.dispatch(START_DEPARTMENT({ page: 1, limit: 100 }))
-     }
+     }    
    }
 
    ChangeOnButtonHoverIn()
@@ -134,7 +153,7 @@ export class WriteStaffComponent implements OnInit {
        } 
     }
 
-    wrteCategory()
+    writeCategory()
     {
 
     }
@@ -156,15 +175,25 @@ export class WriteStaffComponent implements OnInit {
           {
             const firstname = staff['firstname']!
             const surname = staff['surname']!   
-            const phone = staff['phoneNumber']!
+            const phone = staff['phone']!
             const email = staff['email']!
             const department = staff['department']!
 
-            let user = {
-               firstname, surname, phone, email, department
+            if(this.dataToUpdate() === null)
+            {   
+               let user = 
+               {
+                 firstname, surname, phone, email, department
+               } 
+               this.store.dispatch(STAFF_CREATION({ user: user }))
+            } else {   
+               const toUpdate = this.dataToUpdate()?.user
+               let user = 
+               {
+                 user: toUpdate, firstname, surname, phone, email, department
+               }                              
+               this.store.dispatch(UPDATE_USER({ user: user }))
             }
-            this.isLoading.set(false)
-            this.store.dispatch(STAFF_CREATION({ user: user }))
           }
         )
       } else {

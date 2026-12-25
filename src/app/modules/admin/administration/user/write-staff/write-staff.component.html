@@ -48,7 +48,7 @@
                   [name]="'firstname'"
                   [placeholder]="'Enter firstname Name'"
                   [type]="'firstname'"
-                  [value]="''"
+                  [value]="dataToUpdate()?.firstname"
                   formControlName="firstname"
                   [customErrorMessages]="errorMessages"
                 >
@@ -63,7 +63,7 @@
                   [name]="'surname'"
                   [placeholder]="'Enter surname'"
                   [type]="'surname'"
-                  [value]="''"
+                  [value]="dataToUpdate()?.surname"
                   formControlName="surname"
                   [customErrorMessages]="errorMessages"
                 >
@@ -78,13 +78,13 @@
                 class="w-2/2 md:w-1/2"
               >
                 <input-field
-                  [id]="'phoneNumber'"
-                  #phoneNumber
-                  [name]="'phoneNumber'"
+                  [id]="'phone'"
+                  #phone
+                  [name]="'phone'"
                   [placeholder]="'Enter Phone Number'"
-                  [type]="'phoneNumber'"
-                  [value]="''"
-                  formControlName="phoneNumber"
+                  [type]="'phone'"
+                  [value]="dataToUpdate()?.phone"
+                  formControlName="phone"
                   [customErrorMessages]="errorMessages"
                 >
                 </input-field>
@@ -98,7 +98,7 @@
                   [name]="'email'"
                   [placeholder]="'Enter email'"
                   [type]="'email'"
-                  [value]="''"
+                  [value]="dataToUpdate()?.email"
                   formControlName="email"
                   [customErrorMessages]="errorMessages"
                 >
@@ -119,7 +119,7 @@
                   [title]="'- Select department -'"
                   [options]="departments"
                   formControlName="department" 
-                  [value]="value"
+                  [value]="dataToUpdate()?.department"
                   [customErrorMessages]="errorMessages"
                 >         
                 </app-select>
@@ -139,7 +139,7 @@
               <app-botin
                 (ChangeOnButtonHoverIn)="ChangeOnButtonHoverIn()" 
                 (ChangeOnButtonHoverOut)="ChangeOnButtonHoverOut()"
-                (sendData)="wrteCategory()"
+                (sendData)="writeCategory()"
                 [style]="style"
                 (click)="write()"
               >

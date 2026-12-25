@@ -69,7 +69,7 @@ export class DivisionEffect {
       return this.actions$.pipe(
         ofType(DIVISION_SUCCESS),
           tap((action) => {
-            this.router.navigate([window.location.pathname])
+            // this.router.navigate([window.location.pathname])
           })
         )
     }, { dispatch: false }) 

@@ -56,6 +56,12 @@ import { SettingComponent } from './modules/user/setting/setting.component';
 import { PortfolioComponent } from './modules/user/portfolio/portfolio.component';
 import { BusinessDetailComponent } from './modules/user/business-detail/business-detail.component';
 import { OffersComponent } from './modules/admin/offers/offers.component'
+import { TvetComponent } from './modules/admin/tvet/tvet.component';
+import { EmployerComponent } from './modules/admin/employer/employer.component';
+import { PromotionComponent } from './modules/admin/promotion/promotion.component'
+import { AgentComponent } from './modules/admin/agent/agent.component'
+import { FinanceComponent } from './modules/admin/finance/finance.component'
+import { AdsComponent } from './modules/admin/ads/ads.component'
 
 
 export const routes: Routes = [
@@ -119,8 +125,14 @@ export const routes: Routes = [
         { path: 'administration', component: StaffComponent  },
         { path: 'offers', component: OffersComponent  },
         { path: 'technicians', component: TechniciansComponent  },
-        { path: 'vendors', component: VendorsComponent  },
+        { path: 'tvet', component: TvetComponent  },
+        { path: 'technicians', component: TechniciansComponent  },
+        { path: 'employers', component: EmployerComponent  },
         { path: 'partners', component: PartnersComponent  },
+        { path: 'advert', component: AdsComponent  },        
+        { path: 'promotions', component: PromotionComponent  },
+        { path: 'agent', component: AgentComponent  },
+        { path: 'finance', component: FinanceComponent  },
         { path: 'cms', component: CmsComponent  },
         { path: 'plans', component: PlansComponent  },
         { path: 'settings', component: SettingsComponent  },

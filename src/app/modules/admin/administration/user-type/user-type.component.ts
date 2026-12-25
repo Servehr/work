@@ -22,12 +22,13 @@ import { START_USER_TYPE } from '../../../../state/actions/administration/user-t
 import { sleepWait } from '../../../../util/sleep';
 import { getSpinnerStatus } from '../../../../state/selectors/spinner.selector';
 import { getAllSetOfUser } from '../../../../state/selectors/admin/administrator/user-type.selector';
+import { DataLoaderComponent } from '../../../../shared/data-loader/data-loader.component';
 
 @Component({
   selector: 'app-user-type',
   standalone: true,
   imports: [
-              FlexRenderDirective, ModalComponent, NgIcon, 
+              FlexRenderDirective, ModalComponent, NgIcon, DataLoaderComponent, 
               WriteUserTypeComponent, RemoveUserTypeComponent, PaginationComponent,
               LoaderComponent
             ],  

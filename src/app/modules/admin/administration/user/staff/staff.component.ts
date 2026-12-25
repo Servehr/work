@@ -20,7 +20,7 @@ import { BotinComponent } from '../../../../../components/controls/botin/botin.c
 import { RemoveComponent } from '../../../../../shared/remove/remove.component';
 import { WriteStaffComponent } from '../write-staff/write-staff.component';
 import { TakeActionOnStaffComponent } from '../../../../../shared/take-action-on-staff/take-action-on-staff.component';
-import { AdministerComponentmponent } from '../administer/administer.component';
+import { AdministerComponentmponent } from './administer/administer.component';
 import { BoteenComponent } from '../../../../../util/icons/boteen/boteen.component';
 import { BotinContentComponent } from '../../../../../util/icons/botin-content/botin-content.component';
 import { delay, take } from 'rxjs';
@@ -29,6 +29,8 @@ import { getStaffs } from '../../../../../state/selectors/admin/user.selector';
 import { STAFFS } from '../../../../../state/actions/user.actions';
 import { LoaderComponent } from '../../../../../components/loader/loader.component';
 import { UserAuthorizationComponent } from './user-authorization/user-authorization.component';
+import { WithdrawRoleComponent } from './withdraw-role/withdraw-role.component';
+import { DataLoaderComponent } from '../../../../../shared/data-loader/data-loader.component';
 
 // 1. Define your data structure
 type Person = { firstName: string; lastName: string; role: string, department: string }
@@ -39,7 +41,7 @@ const columnHelper = createColumnHelper<any>();
   selector: 'app-staff',
   standalone: true,
   imports: [
-              FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, LoaderComponent, 
+              FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, LoaderComponent, WithdrawRoleComponent, DataLoaderComponent,
               InputFieldComponent, BotinComponent, RemoveComponent, WriteStaffComponent, TakeActionOnStaffComponent, AdministerComponentmponent
            ],
   templateUrl: './staff.component.html',
@@ -63,8 +65,10 @@ export class StaffComponent implements OnInit {
   writeStaff = signal<boolean>(false)
   administring: boolean = false
   takeActionOnStaff: boolean = false
+  withdrawRoleFromUser: boolean = false
   modalWidth: string = 'w-[750px]'
   addIcon: any = bootstrapPlusCircleFill
+  dataToUpdate = signal<any>(null)
   style: any = {
    'background-color' : '#be9d18',
    'color': 'black',
@@ -82,6 +86,8 @@ export class StaffComponent implements OnInit {
   lableName = signal<string>('Act')
 
   data = signal<any>([])  
+  userToActOn = signal<string>("")
+  withdrawUser = signal<{ user: string, roleId: string, roleName: string, passport: string }>({ user: '', roleId: '', roleName: '', passport: '' })
   fetchingData = signal<boolean>(false)
   authority = signal<{ user: string, roleId: string, roleName: string, passport: string }>({ user: '', roleId: '', roleName: '', passport: '' })
   
@@ -194,21 +200,22 @@ export class StaffComponent implements OnInit {
        }        
     },
     {
-      accessorKey: 'takeAction',
+      accessorKey: 'act',
       header: 'Take Action',
-      cell: (context) => {
-      return flexRenderComponent(
+      cell: (context) => 
+      {
+        return flexRenderComponent(
            BotinContentComponent, 
            {
              inputs: {
-               value: context.getValue<{ count: number, data: any, text: string }>(),
+               value: context.cell.renderValue(),
                labelName: this.lableName()
              },
              outputs: {
-               clickEvent: (value) => this.actOnUser(1)
+               clickEvent: (data) => this.actOnUser(data)
              }
            }
-         )
+        )
        }       
     }
   ]
@@ -219,26 +226,6 @@ export class StaffComponent implements OnInit {
     columns: this.columns,
     getCoreRowModel: getCoreRowModel(),
   }))
-
-  callOut = () => 
-  {
-    
-  }
-
-  closeModal()
-  {
-    
-  }
-
-  write()
-  {
-
-  }
-
-  ToggleWithTitle(data: string)
-  {
-
-  }
 
   ChangeOnButtonHoverIn()
   {
@@ -282,21 +269,30 @@ export class StaffComponent implements OnInit {
     this.isModalOpen = true
   } 
 
-  change(value: any): void 
+  change(data: any): void 
   {
-     this.isModalOpen = true
+    this.buttonName = 'Update'
+    this.dataToUpdate.set(data?.id)
+    console.log(this.dataToUpdate())
+    this.writeStaff.set(true)
   }  
 
-  actOnUser(value: number): void 
+  actOnUser(data: any): void 
   {
-     this.takeActionOnStaff = true
+    this.userToActOn.set(data?.user)
+    this.takeActionOnStaff = true
   }
 
   authorize(data: any)
   {
-    console.log(data)
-    this.authority.set(data)
-    this.administring = true
+    if(data?.roleId === 'withdraw')
+    {
+       this.withdrawUser.set(data)
+       this.withdrawRoleFromUser = true
+    } else {
+       this.authority.set(data)
+       this.administring = true
+    }
   }
 
 

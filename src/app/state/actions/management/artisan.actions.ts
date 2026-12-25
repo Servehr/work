@@ -10,7 +10,7 @@ interface IArtisan
 }
 
 export const START_ARTISAN = createAction(ARTISAN_START, props<{page: number, limit: number}>())
-export const ARTISAN_SUCCESS = createAction(ARTISAN_CREATION_SUCCESS, props<{ artisan: any}>())
+export const ARTISAN_SUCCESS = createAction(ARTISAN_CREATION_SUCCESS, props<{ artisan: any }>())
 
 export const REMOVE = createAction(ARTISAN_REMOVE, props<{ data: any }>())
 export const REMOVE_ARTISAN = createAction(ARTISAN_REMOVE, props<{artisan: string, page: number, limit: number}>())

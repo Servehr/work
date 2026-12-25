@@ -40,6 +40,31 @@ export class UserService {
     createStaff(user: any): Observable<any>
     {
       return this._http.post<any>(`${environment.url}user/create-staff`, { user: user })
+    } 
+
+    updateStaff(user: any): Observable<any>
+    {
+      return this._http.put<any>(`${environment.url}user/update-staff`, { user: user })
+    }
+
+    adminster(user: string, role: string): Observable<any>
+    {
+      return this._http.put<any>(`${environment.url}user/administer`, { user: user, role: role })
+    }
+
+    withdraw(user: string): Observable<any>
+    {
+      return this._http.put<any>(`${environment.url}user/withdraw`, { user: user })
+    }
+
+    restrict(user: string, status: string): Observable<any>
+    {
+      return this._http.put<any>(`${environment.url}user/act`, { user: user, status: status })
+    }
+
+    dashboard(): Observable<any>
+    {
+      return this._http.get<any>(`${environment.url}user/dashboard`)
     }
 
 }

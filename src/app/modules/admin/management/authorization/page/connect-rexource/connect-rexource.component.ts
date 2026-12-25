@@ -10,11 +10,12 @@ import { START_REXOURCE } from '../../../../../../state/actions/management/rexou
 import { getAllRexource } from '../../../../../../state/selectors/admin/management/rexource.selector';
 import { CONNECT_PAGE_TO_RESOURCE, DISCONNECT_PAGE_FROM_RESOURCE } from '../../../../../../state/actions/management/page.actions';
 import { NgClass } from '@angular/common';
+import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-loader.component';
 
 @Component({
   selector: 'app-connect-rexource',
   standalone: true,
-  imports: [NgClass, BotinComponent, LabelComponent, LoaderComponent],
+  imports: [NgClass, BotinComponent, LabelComponent, LoaderComponent, DataLoaderComponent],
   templateUrl: './connect-rexource.component.html',
   styleUrl: './connect-rexource.component.scss'
 })

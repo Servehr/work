@@ -136,7 +136,7 @@ export class LoginComponent
        } else {
           this.loginForm.markAllAsTouched()
           this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'login' }}))
-          this.message = "Attend to all fields"
+         //  this.message = "Attend to all fields"
           this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "authenticate-user"  }))
        }     
    }

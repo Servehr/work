@@ -31,13 +31,14 @@ import { getAllPage } from '../../../../../../state/selectors/admin/management/p
 import { LoaderComponent } from '../../../../../../components/loader/loader.component';
 import { PaginationComponent } from '../../../../../../components/pagination/pagination.component';
 import { RemovePageComponent } from '../remove-page/remove-page.component';
+import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-loader.component';
 
 
 @Component({
   selector: 'app-pages',
   standalone: true,
   imports: [ 
-              FlexRenderDirective, ModalComponent, NgIcon, LoaderComponent, PaginationComponent,
+              FlexRenderDirective, ModalComponent, NgIcon, LoaderComponent, PaginationComponent, DataLoaderComponent,
               WriteActionComponent, WritePageComponent, LabelComponent, RemovePageComponent, ConnectRexourceComponent, DisconnectRexourceComponent, ActionComponent
            ],
   templateUrl: './pages.component.html',

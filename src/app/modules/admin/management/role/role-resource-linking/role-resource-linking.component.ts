@@ -6,11 +6,12 @@ import { sleepWait } from '../../../../../util/sleep';
 import { getSpinnerStatus } from '../../../../../state/selectors/spinner.selector';
 import { getAllRexource } from '../../../../../state/selectors/admin/management/rexource.selector';
 import { LoaderComponent } from '../../../../../components/loader/loader.component';
+import { DataLoaderComponent } from '../../../../../shared/data-loader/data-loader.component';
 
 @Component({
   selector: 'app-role-resource-linking',
   standalone: true,
-  imports: [LoaderComponent],
+  imports: [LoaderComponent, DataLoaderComponent],
   templateUrl: './role-resource-linking.component.html',
   styleUrl: './role-resource-linking.component.scss'
 })

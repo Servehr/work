@@ -77,7 +77,7 @@ export class RexourceEffect {
       return this.actions$.pipe(
         ofType(REXOURCE_SUCCESS),
           tap((action) => {
-            this.router.navigate([window.location.pathname])
+            // this.router.navigate([window.location.pathname])
           })
         )
     }, { dispatch: false }) 

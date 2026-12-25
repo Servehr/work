@@ -7,7 +7,7 @@ import { Store } from "@ngrx/store";
 import { SetErrorMessage, SetLoadingStatus } from "../actions/spinner.action";
 import AppState from "../app.state";
 import { PROFILE_SUCCESS, SERARCH_USER, START_PROFILE } from "../actions/user.actions";
-import { USER_PROFILE_SUCCESS, USER_SEARCH_START } from "../constants/user";
+import { USER_PROFILE_SUCCESS, USER_SEARCH_START } from "../constants/user.constant";
 import { JobService } from "../../service/job.service";
 import { RETRIEVE_CATEGORY } from "../actions/job.actions";
 import { START_SUGGESTION, SUGGESTION_SUCCESS } from "../actions/suggestion.actions";
@@ -55,7 +55,7 @@ export class JobEffect {
       return this.actions$.pipe(
         ofType(USER_PROFILE_SUCCESS),
           tap((action) => {
-            this.router.navigate([window.location.pathname])
+            // this.router.navigate([window.location.pathname])
           })
         )
     }, { dispatch: false })

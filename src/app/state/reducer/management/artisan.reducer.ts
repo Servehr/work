@@ -22,15 +22,14 @@ const _artisan = createReducer(InitialState,
     on(START_ARTISAN, (state:any, action: any) => {
         
         return {
-            ...state,
-            artisan: action
+            ...state
         }
     }),
-    on(ARTISAN_SUCCESS, (state: any, action: any) => 
+    on(ARTISAN_SUCCESS, (state: any, { artisan }) => 
     {
         return {
             ...state,
-            artisan: action?.artisan
+            artisan
         }
     }) 
 )

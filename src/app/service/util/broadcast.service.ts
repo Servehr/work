@@ -13,7 +13,8 @@ export class BroadcastService {
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) 
   {
-    if (isPlatformBrowser(this.platformId) && 'BroadcastChannel' in window) {
+    if(isPlatformBrowser(this.platformId) && 'BroadcastChannel' in window) 
+    {
       this.channel = new BroadcastChannel('clear-session')
 
       this.channel.onmessage = (event) => {
@@ -22,16 +23,20 @@ export class BroadcastService {
     }
   }
 
-  publish(message: any): void {
-    if (this.channel) {
+  publish(message: any): void 
+  {
+    if(this.channel) 
+    {
       this.channel.postMessage(message); // Send message to other tabs
     } else {
       console.warn('BroadcastChannel not supported or not in a browser environment');
     }
   }
 
-  close(): void {
-    if (this.channel) {
+  close(): void 
+  {
+    if(this.channel) 
+    {
       this.channel.close(); // Close the channel when needed
     }
   }

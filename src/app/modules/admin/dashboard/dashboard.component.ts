@@ -1,36 +1,32 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit, signal } from '@angular/core';
 import { PulsateComponent } from '../../../components/pulsate/pulsate.component';
+import { LoaderComponent } from '../../../components/loader/loader.component';
+import { Store } from '@ngrx/store';
+import AppState from '../../../state/app.state';
+import { getSpinnerStatus } from '../../../state/selectors/spinner.selector';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { delay } from 'rxjs';
+import { getOverview } from '../../../state/selectors/admin/user.selector';
+import { DASH_BOARD } from '../../../state/actions/user.actions';
+import { DataLoaderComponent } from '../../../shared/data-loader/data-loader.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [PulsateComponent],
+  imports: [PulsateComponent, LoaderComponent, DataLoaderComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements OnInit {
 
+   private store = inject(Store<AppState>)
+   private destroyRef = inject(DestroyRef);   
+
    title: string = "Overview"
    users = ["first", "second", "third", "fourth", "fifth", "six", "seven", "eight"]
 
-   @Input() summaries: { 'text': string, 'nos': number, updated: number | string }[] = [
-      { 'text': 'Super Admin', 'nos': 1, updated: 2019 },
-      { 'text': 'Categories', 'nos': 2, updated: 2014 },
-      { 'text': 'Roles', 'nos': 25, updated: 2000 },
-      { 'text': 'Users', 'nos': 5, updated: 1999 },
-      { 'text': 'Pending Approval', 'nos': 148, updated: 2026 },
-      { 'text': 'Branch(es)', 'nos': 4, updated: 2022 },
-      { 'text': 'Department', 'nos': 3, updated: 2019 },
-      { 'text': 'Technicians', 'nos': 59, updated: 2015 },
-      { 'text': 'Vendors', 'nos': 148, updated: 2019 },
-      { 'text': 'Partners', 'nos': 11, updated: 2019 },
-      { 'text': 'Apprentice', 'nos': 34, updated: 2019 },
-      { 'text': 'Student', 'nos': 549, updated: 2019 },
-      { 'text': 'Notifications', 'nos': 1, updated: 2019 },
-      { 'text': 'Blog', 'nos': 24, updated: 2025 },
-      { 'text': 'Blog Comment', 'nos': 1034, updated: 2026 },
-      { 'text': 'Plans', 'nos': 3, updated: 2026 }
-   ]
+   summaries = signal<any>([])
+   fetchingData = signal<boolean>(false)
 
    @Input() Action: boolean = false
    @Input() ViewAction: boolean = false
@@ -38,11 +34,29 @@ export class DashboardComponent implements OnInit {
    
    constructor(){}
 
-   ngOnInit(): void {
-      // this.store.select(isAuthenticated).subscribe((data) => {
-      //   console.log(data.auth.user)
-      // })
+   ngOnInit(): void 
+   {
+      this.fetchingData.set(true)
+
+      this.store.select(getSpinnerStatus)
+         .pipe(takeUntilDestroyed(this.destroyRef))
+         .subscribe((data: any) => 
+         {
+            if(data?.loader?.page === 'dashboard')
+            {
+              this.fetchingData.set(data?.loader?.loading);
+            }
+         });
+
+      this.store.select(getOverview)
+         .pipe(takeUntilDestroyed(this.destroyRef))
+         .subscribe((data: any) => 
+         {
+            this.summaries.set(data?.data)
+            this.fetchingData.set(false);
+         }); 
       
+      this.store.dispatch(DASH_BOARD())
    }
 
 }

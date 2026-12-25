@@ -82,7 +82,7 @@ export class NewsletterComponent {
       this.store.select(getSpinnerStatus).subscribe((data: any) => 
       {
          if(data?.loader?.page === 'letter-for-user')
-         {console.log("Fine")
+         {
             this.isLoading.set(data?.loader?.loading)
             this.statusCode.set(data?.loader?.statusCode)
          }

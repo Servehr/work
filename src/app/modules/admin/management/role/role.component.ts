@@ -27,6 +27,7 @@ import { BotinContentComponent } from '../../../../util/icons/botin-content/boti
 import { BoteenComponent } from '../../../../util/icons/boteen/boteen.component';
 import { RoleResourceComponent } from './role-resource/role-resource.component';
 import { RoleResourceLinkingComponent } from './role-resource-linking/role-resource-linking.component';
+import { DataLoaderComponent } from '../../../../shared/data-loader/data-loader.component';
 
 // 1. Define your data structure
 type Person = { name: string; description: string; };
@@ -37,8 +38,7 @@ const columnHelper = createColumnHelper<any>();
   selector: 'app-role',
   standalone: true,
   imports: [
-             FlexRenderDirective, NgIcon, 
-             ModalComponent, 
+             FlexRenderDirective, NgIcon, ModalComponent, DataLoaderComponent,
              WriteRoleComponent, RemoveRoleComponent, LoaderComponent, PaginationComponent, RoleResourceComponent, RoleResourceLinkingComponent
            ],
   templateUrl: './role.component.html',
@@ -156,7 +156,7 @@ export class RoleComponent {
                labelName: 'Add/Remove'
              },
              outputs: {
-               clickEvent: (value) => this.connectResourceToRole(value, rexources, resourceIds)
+               clickEvent: (value: any) => this.connectResourceToRole(value, rexources, resourceIds)
              }
            }
          )
@@ -263,7 +263,6 @@ export class RoleComponent {
     this.title.set('Update Category')
     this.buttonName = 'Update'
     // this.writeCategory.set(true)
-    console.log(cellData)
     this.dataToUpdate.set(cellData)
      this.writeRole = true
   } 

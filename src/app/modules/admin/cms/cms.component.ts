@@ -21,7 +21,8 @@ export class CmsComponent {
 
     title: string = 'Content Management System'
 
-    TabPages: string[] = ["About", "Blog", "Certification", "Community", "Contact", "Events", "FAQ", "Jobs", "Partners"]
+    // TabPages: string[] = ["About", "Blog", "Certification", "Community", "Contact", "Events", "FAQ", "Jobs", "Partners"]
+    TabPages: string[] = ["About", "Blog", "Community", "Events", "FAQ", "Jobs" ]
     page: number = 0
 
     @Input() fieldId: string = 'search-merchant'

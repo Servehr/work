@@ -13,7 +13,8 @@ export const UserInitialState: Profile =
        surname: "",
        role: "",
        department: "",
-    }
+    },
+    dashboard: []
 }
 
 export const UserProfileInitialState: Profile = {
@@ -27,7 +28,8 @@ export const UserProfileInitialState: Profile = {
         surname: "",
         role: "",
         department: ""
-    }
+    },
+    dashboard: []
 }
 
 // export const UserInitialState: UserResponse = 

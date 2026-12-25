@@ -22,6 +22,7 @@ import { getAllDepartment } from '../../../../state/selectors/admin/management/d
 import { LoaderComponent } from '../../../../components/loader/loader.component';
 import { RemoveDepartmentComponent } from './remove-department/remove-department.component';
 import { PaginationComponent } from '../../../../components/pagination/pagination.component';
+import { DataLoaderComponent } from '../../../../shared/data-loader/data-loader.component';
 
 
 const columnHelper = createColumnHelper<any>();
@@ -30,7 +31,7 @@ const columnHelper = createColumnHelper<any>();
   selector: 'app-department',
   standalone: true,
   imports: [
-              FlexRenderDirective, ModalComponent, NgIcon, 
+              FlexRenderDirective, ModalComponent, NgIcon, DataLoaderComponent, 
               WriteDepartmentComponent, RemoveDepartmentComponent, PaginationComponent,
               LoaderComponent
             ],

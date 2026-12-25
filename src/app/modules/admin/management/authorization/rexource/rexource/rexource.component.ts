@@ -24,6 +24,7 @@ import { LoaderComponent } from '../../../../../../components/loader/loader.comp
 import { PaginationComponent } from '../../../../../../components/pagination/pagination.component';
 import { BoteenComponent } from '../../../../../../util/icons/boteen/boteen.component';
 import { RexourcePagesComponent } from '../rexource-pages/rexource-pages.component';
+import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-loader.component';
 
 type Person = { name: string; description: string; pages: number }
 
@@ -31,8 +32,7 @@ type Person = { name: string; description: string; pages: number }
   selector: 'app-rexource',
   standalone: true,
   imports: [
-              FlexRenderDirective, NgIcon,
-              ModalComponent, LoaderComponent, PaginationComponent,
+              FlexRenderDirective, NgIcon, DataLoaderComponent, ModalComponent, LoaderComponent, PaginationComponent,
               WriteRexourceComponent, RemoveRexourceComponent, RexourcePagesComponent
            ],
   templateUrl: './rexource.component.html',

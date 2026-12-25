@@ -69,7 +69,7 @@ export class WriteRoleComponent implements OnInit {
    roleForm: FormGroup
 
    constructor()
-   {console.log(this.dataToUpdate())
+   {
       this.roleForm = new FormGroup(
         {
           roleName: new FormControl('', [roleNameRequired]),
@@ -85,7 +85,7 @@ export class WriteRoleComponent implements OnInit {
 
 
       effect(() => 
-      {console.log(this.dataToUpdate())
+      {
          if(this.dataToUpdate())
          {
             this.name.set(this.dataToUpdate()?.data?.name)
@@ -113,11 +113,11 @@ export class WriteRoleComponent implements OnInit {
    }
 
   ngOnChanges(changes: SimpleChanges)
-   {
-     if(!changes['dataToUpdate'])
-     {
-         this.name.set(this.dataToUpdate()?.data?.name)
-     }
+  {
+    if(!changes['dataToUpdate'])
+    {
+      this.name.set(this.dataToUpdate()?.data?.name)
+    }
   }    
 
    ChangeOnButtonHoverIn()
@@ -140,7 +140,7 @@ export class WriteRoleComponent implements OnInit {
 
     writeDepartment()
     {
-
+      
     }
 
     closeModal()
