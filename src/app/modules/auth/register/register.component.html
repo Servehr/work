@@ -3,7 +3,7 @@
   <div 
     class="h-[700px] box-shadow w-full flex justify-center items-center"
   >
-    <app-loader></app-loader>
+    <app-data-loader></app-data-loader>
   </div>
 }
 
@@ -13,7 +13,7 @@
   <div 
     class="h-[700px] box-shadow w-full flex justify-center items-center"
   >
-    <app-loader></app-loader>
+    <app-data-loader></app-data-loader>
   </div>
 }
 
@@ -249,8 +249,14 @@
                 >
                   @if(isLoading())
                   {
+                    <div 
+                      class="font-bold text-white flex"
+                    > 
+                      <app-data-loader [size]="18"></app-data-loader> 
+                      <span> </span>
+                    </div>
                     <!-- <p class="font-bold text-white"> ... registering </p> -->
-                    <app-loader [height]="loaderHeight()" [width]="loaderWidth()"></app-loader>
+                    <!-- <app-loader [height]="loaderHeight()" [width]="loaderWidth()"></app-loader> -->
                   }
                   @if(!isLoading())
                   {

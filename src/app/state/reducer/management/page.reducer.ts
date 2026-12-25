@@ -22,8 +22,7 @@ const _page = createReducer(InitialState,
     on(START_PAGE, (state:any, action: any) => 
     {
        return {
-         ...state,
-         pages: action
+         ...state
        }
     }),
     on(PAGE_SUCCESS, (state: any, action: any) => 

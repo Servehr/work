@@ -10,11 +10,11 @@ const _suggestionReducer = createReducer(InitialState,
             results: action
         }
      }),
-     on(SUGGESTION_SUCCESS, (state: any, action: any) => 
+     on(SUGGESTION_SUCCESS, (state: any, { results }) => 
      {
         return {
             ...state,
-            results: action.results
+            results
         }
      })
     )

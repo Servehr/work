@@ -7,16 +7,15 @@ const _userReducer = createReducer(UserProfileInitialState,
    on(START_PROFILE, (state: any, action: any) => 
     {
         return {
-            ...state,
-            user: action.profile
+            ...state
         }
     }
    ),
-   on(PROFILE_SUCCESS, (state: any, action: any) => 
+   on(PROFILE_SUCCESS, (state: any, { user }) => 
     {
         return {
             ...state,
-            user: action.user
+            user
         }  
     }
    ),

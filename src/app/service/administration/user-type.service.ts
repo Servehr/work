@@ -11,7 +11,7 @@ export class UserTypeService {
     constructor(private _http: HttpClient){}
 
     userTypes(pagee: number, limit: number) : Observable<any> 
-    {
+    {console.log("Service UserType")
       return this._http.get<any>(`${environment.url}user-type?page=${pagee}&limit=${limit}`);
     }
     

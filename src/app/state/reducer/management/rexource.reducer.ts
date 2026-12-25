@@ -22,8 +22,7 @@ const _rexource = createReducer(InitialState,
     on(START_REXOURCE, (state:any, action: any) => 
     {
         return {
-          ...state,
-          rexources: action
+          ...state
         }
     }),
     on(REXOURCE_SUCCESS, (state: any, action: any) => 

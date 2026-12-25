@@ -22,8 +22,7 @@ const _divisions = createReducer(InitialState,
     on(LOAD_DIVISIONS, (state:any, action: any) => 
     {
         return {
-            ...state,
-            divisions: action
+            ...state
         }
     }),
     on(DIVISION_SUCCESS, (state: any, action: any) => 

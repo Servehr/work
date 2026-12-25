@@ -16,15 +16,14 @@ const _aboutus = createReducer(InitialState,
     on(START_ABOUT, (state:any, action: any) => 
     {
         return {
-          ...state,
-          aboutus: action
+          ...state
         }
     }),
-    on(ABOUT_SUCCESS, (state: any, action: any) => 
+    on(ABOUT_SUCCESS, (state: any, { aboutus }) => 
     {
        return {
           ...state,
-          aboutus: action
+          aboutus
        }
     }) 
 )
