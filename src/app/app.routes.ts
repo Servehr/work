@@ -62,6 +62,7 @@ import { PromotionComponent } from './modules/admin/promotion/promotion.componen
 import { AgentComponent } from './modules/admin/agent/agent.component'
 import { FinanceComponent } from './modules/admin/finance/finance.component'
 import { AdsComponent } from './modules/admin/ads/ads.component'
+import { EngagementsComponent } from './modules/admin/engagements/engagements.component';
 
 
 export const routes: Routes = [
@@ -96,7 +97,7 @@ export const routes: Routes = [
    { 
       path: 'unauthorize', 
       component: LandingComponent,
-      canActivateChild: [unauthenticateGuard],
+      // canActivateChild: [unauthenticateGuard],
       children: [ { path: '',  component: UnauthorizeComponent } ] 
    },
    { 
@@ -115,7 +116,7 @@ export const routes: Routes = [
    { 
       path: 'admin', 
       component: AdminComponent,
-      canActivateChild: [AuthorizationGuard],
+      // canActivateChild: [AuthorizationGuard],
       children: 
       [
         { path: '', component: DashboardComponent  },
@@ -124,6 +125,7 @@ export const routes: Routes = [
         { path: 'management', component: ManagementComponent  },
         { path: 'administration', component: StaffComponent  },
         { path: 'offers', component: OffersComponent  },
+        { path: 'engagements', component: EngagementsComponent  },
         { path: 'technicians', component: TechniciansComponent  },
         { path: 'tvet', component: TvetComponent  },
         { path: 'technicians', component: TechniciansComponent  },
@@ -145,7 +147,7 @@ export const routes: Routes = [
    { 
       path: 'user',
       component: UserComponent, 
-      canActivateChild: [AuthorizationGuard],
+      // canActivateChild: [AuthorizationGuard],
       children: 
       [
          { path: '', component: InfoComponent  },

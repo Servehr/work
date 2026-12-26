@@ -90,19 +90,14 @@ export class StaffComponent implements OnInit {
   withdrawUser = signal<{ user: string, roleId: string, roleName: string, passport: string }>({ user: '', roleId: '', roleName: '', passport: '' })
   fetchingData = signal<boolean>(false)
   authority = signal<{ user: string, roleId: string, roleName: string, passport: string }>({ user: '', roleId: '', roleName: '', passport: '' })
-  
-  errorMessages = 
-  { 
-    artisanNameRequired: 'Enter category name', 
-    artisanDescriptionRequired: 'Write a note about category to be created'
-  } 
+ 
   
   async ngOnInit()
   {
     this.fetchingData.set(true)
 
     this.store.select(getStaffs)
-      .pipe(delay(1000), takeUntilDestroyed(this.destroyRef))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((data: any) => 
       {
         if(data) 
@@ -163,7 +158,7 @@ export class StaffComponent implements OnInit {
           return flexRenderComponent(
             UserAuthorizationComponent, {
               inputs: {
-                value: context.getValue<any>(),
+                value: context.cell.getValue<any>(),
               },
               outputs: {
                 clickEvent: (cellData) => {
@@ -178,16 +173,11 @@ export class StaffComponent implements OnInit {
        accessorKey: 'edit',
        header: 'Edit',
        cell: (context) => {
-        
-        //  const name: string = context.row.getValue('name')
-        //  const description: string = context.row.getValue('description')
-         const rowData: any =  { name: '', description: '' }
 
          return flexRenderComponent(
             EditComponent, {
               inputs: {
                 value: context.getValue<string>(),
-                data: rowData
               },
               outputs: {
                 clickEvent: (cellData) => 

@@ -87,7 +87,7 @@ export class AuthEffect {
                 map((data) => {
                   this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "register-user"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
-                  return REGISTER_SUCCESS({ data: data?.data })
+                  return REGISTER_SUCCESS()
                 }),
                 catchError((err: any) => 
                   {

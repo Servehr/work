@@ -1,4 +1,4 @@
-import { Component, input, Input, signal } from '@angular/core'
+import { Component, DestroyRef, inject, input, Input, signal } from '@angular/core'
 import {
   createAngularTable,
   getCoreRowModel,
@@ -32,6 +32,7 @@ import { LoaderComponent } from '../../../../../../components/loader/loader.comp
 import { PaginationComponent } from '../../../../../../components/pagination/pagination.component';
 import { RemovePageComponent } from '../remove-page/remove-page.component';
 import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-loader.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
 @Component({
@@ -46,6 +47,8 @@ import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-l
 })
 export class PagesComponent 
 {
+  private destroyRef = inject(DestroyRef)
+  
   PageTitle: string = 'Pages'
   isLoading = signal<boolean>(false)
   buttonName = signal<string>('')
@@ -100,7 +103,9 @@ export class PagesComponent
       }
     }) 
 
-    this.store.select(getAllPage).subscribe((pg: any) => 
+    this.store.select(getAllPage)
+    .pipe(takeUntilDestroyed(this.destroyRef))
+    .subscribe((pg: any) => 
     {
       // this.isLoading.set(false)
       // if(pg?.loader?.page === 'all-page')

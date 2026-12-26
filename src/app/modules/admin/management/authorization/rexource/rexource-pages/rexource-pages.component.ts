@@ -9,6 +9,6 @@ import { Component, input, output } from '@angular/core';
 })
 export class RexourcePagesComponent {
 
-    rexourcePages = input<any>([])
+   rexourcePages = input<any>([])
 
 }

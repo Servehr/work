@@ -1,4 +1,4 @@
-import { Component, Input, output, signal } from '@angular/core'
+import { Component, DestroyRef, inject, Input, output, signal } from '@angular/core'
 import {
   createAngularTable,
   getCoreRowModel,
@@ -25,6 +25,7 @@ import { PaginationComponent } from '../../../../../../components/pagination/pag
 import { BoteenComponent } from '../../../../../../util/icons/boteen/boteen.component';
 import { RexourcePagesComponent } from '../rexource-pages/rexource-pages.component';
 import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-loader.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 type Person = { name: string; description: string; pages: number }
 
@@ -40,6 +41,8 @@ type Person = { name: string; description: string; pages: number }
 })
 export class RexourceComponent 
 {
+  private destroyRef = inject(DestroyRef)
+
   PageTitle: string = 'Resources'
   @Input() buttonName: string = ''
   writeRexource: boolean = false
@@ -91,7 +94,9 @@ export class RexourceComponent
       }
     }) 
 
-    this.store.select(getAllRexource).subscribe((rexrc: any) => 
+    this.store.select(getAllRexource)
+    .pipe(takeUntilDestroyed(this.destroyRef))
+    .subscribe((rexrc: any) => 
     {
       this.data.set(rexrc?.rexources)
       this.currentPage.set(rexrc?.rexources?.pagination?.currentPage)

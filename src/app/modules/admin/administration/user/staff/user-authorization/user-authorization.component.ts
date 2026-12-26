@@ -30,7 +30,7 @@ export class UserAuthorizationComponent implements OnInit {
 
   ngDoCheck()
   {
-    console.log("Fineee")
+    this.hasRole.set(this.value().name)
   }
 
 }

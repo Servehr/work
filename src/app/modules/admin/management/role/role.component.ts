@@ -1,4 +1,4 @@
-import { Component, computed, effect, signal, TemplateRef } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, signal, TemplateRef } from '@angular/core';
 import {
   createAngularTable,
   getCoreRowModel,
@@ -28,6 +28,7 @@ import { BoteenComponent } from '../../../../util/icons/boteen/boteen.component'
 import { RoleResourceComponent } from './role-resource/role-resource.component';
 import { RoleResourceLinkingComponent } from './role-resource-linking/role-resource-linking.component';
 import { DataLoaderComponent } from '../../../../shared/data-loader/data-loader.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 // 1. Define your data structure
 type Person = { name: string; description: string; };
@@ -45,6 +46,8 @@ const columnHelper = createColumnHelper<any>();
   styleUrl: './role.component.scss'
 })
 export class RoleComponent {
+
+  private destroyRef = inject(DestroyRef)
 
   PageTitle: string = 'Roles'
   buttonName: string = ''
@@ -111,7 +114,9 @@ export class RoleComponent {
       }
     }) 
 
-    this.store.select(getAllRole).subscribe((role: any) => 
+    this.store.select(getAllRole)
+    .pipe(takeUntilDestroyed(this.destroyRef))
+    .subscribe((role: any) => 
     {
       this.isLoading.set(false)
       this.data.set(role?.roles)

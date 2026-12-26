@@ -26,6 +26,7 @@ export class UserComponent {
   sidebarData = [
     { label: 'dashbord', path: '/user/dashboard', icon: '' },
     { label: 'offers', path: '/user/offers', icon: '' },
+    { label: 'engagement', path: '/user/engagement', icon: '' },
     { label: 'wallet', path: '/user/wallet', icon: '' },
     { label: 'post', path: '/user/post', icon: '' },
     { label: 'events', path: '/user/events', icon: '' },

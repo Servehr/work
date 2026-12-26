@@ -1,4 +1,4 @@
-import { Component, computed, effect, signal, TemplateRef } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, signal, TemplateRef } from '@angular/core';
 import {
   createAngularTable,
   getCoreRowModel,
@@ -23,6 +23,7 @@ import { LoaderComponent } from '../../../../components/loader/loader.component'
 import { RemoveDepartmentComponent } from './remove-department/remove-department.component';
 import { PaginationComponent } from '../../../../components/pagination/pagination.component';
 import { DataLoaderComponent } from '../../../../shared/data-loader/data-loader.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
 const columnHelper = createColumnHelper<any>();
@@ -39,6 +40,8 @@ const columnHelper = createColumnHelper<any>();
   styleUrl: './department.component.scss'
 })
 export class DepartmentComponent {
+
+  private destroyRef = inject(DestroyRef)
 
   PageTitle: string = 'Departments'
   buttonName: string = ''
@@ -80,7 +83,9 @@ export class DepartmentComponent {
       }
     }) 
 
-    this.store.select(getAllDepartment).subscribe((dept: any) => 
+    this.store.select(getAllDepartment)    
+    .pipe(takeUntilDestroyed(this.destroyRef))
+    .subscribe((dept: any) => 
     {
       this.isLoading.set(false)
       this.data.set(dept?.departments)

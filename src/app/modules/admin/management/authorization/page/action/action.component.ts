@@ -1,4 +1,4 @@
-import { Component, EventEmitter, input, Input, model, OnInit, Output, signal, SimpleChanges } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, input, Input, model, OnInit, Output, signal, SimpleChanges } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import AppState from '../../../../../../state/app.state';
@@ -9,6 +9,7 @@ import { RemoveComponent } from '../../../../../../shared/remove/remove.componen
 import { getAllAktions } from '../../../../../../state/selectors/admin/management/aktion.selector';
 import { START_PAGE_AKTION } from '../../../../../../state/actions/management/page.actions';
 import { RemoveActionComponent } from '../remove-action/remove-action.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-action',
@@ -19,6 +20,8 @@ import { RemoveActionComponent } from '../remove-action/remove-action.component'
 })
 export class ActionComponent implements OnInit {
 
+  private destroyRef = inject(DestroyRef)
+  
   title: string = 'Create Action'
   isLoading = signal<boolean>(false)
   @Input() buttonName: string = ''
@@ -66,7 +69,9 @@ export class ActionComponent implements OnInit {
 
    ngOnInit(): void 
    {
-      this.store.select(getAllAktions).subscribe((data: any) => 
+      this.store.select(getAllAktions)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((data: any) => 
       {
         if(data?.fromPlace?.location === 'pageAction')
         {
@@ -85,7 +90,7 @@ export class ActionComponent implements OnInit {
   }    
 
   showActions = (page: string) => 
-  {console.log("I dispatched")
+  {
     this.store.dispatch(START_PAGE_AKTION({ page: page }))
   }  
 
@@ -114,7 +119,6 @@ export class ActionComponent implements OnInit {
 
   close = () => 
   {
-    console.log("8*****************8")
     this.pageActionDelete = false
     this.toRemove.set(null)
     this.showActions(this.theCurrentPage())

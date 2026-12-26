@@ -36,27 +36,52 @@ export class PageEffect {
             return this.pageService.pages(action?.page, action?.limit)
              .pipe(
                 map((data) => 
-                {
-                  const transformed = data?.data?.data?.map((item: any) => ({
-                    ...item,
-                    rexource: item?.rexource?._id,
-                    rexourceName: item?.rexource?.name,
-                    connect: item?._id,
-                    disconnect: item?._id,
-                    action: item?._id,
-                    modify: { page: item?._id, count: item?.aktions?.length, data: item?.aktions },
-                    change: item?._id,
-                    remove: item?._id
-                  }))
-                  transformed.pagination = 
-                  {
-                    currentPage: data?.data?.currentPage,
-                    totalPages: data?.data?.totalPages,
-                    totalDocs: data?.data?.totalDocs,
-                    hasNextPage: data?.data?.hasNextPage,
-                    hasPrevPage: data?.data?.hasPrevPage
-                  }
-                  console.log(transformed)
+                {   
+                  const list = (data?.data?.data ?? []).map((item: any) => (
+                    {
+                      ...item,
+                      rexource: item?.rexource?._id,
+                      rexourceName: item?.rexource?.name,
+                      connect: item?._id,
+                      disconnect: item?._id,
+                      action: item?._id,
+                      modify: { page: item?._id, count: item?.aktions?.length, data: item?.aktions },
+                      change: item?._id,
+                      remove: item?._id
+                    }
+                  ));
+                  
+                  const transformed = Object.assign(list, {
+                    pagination: 
+                    {
+                      currentPage: data?.data?.currentPage,
+                      totalPages: data?.data?.totalPages,
+                      totalDocs: data?.data?.totalDocs,
+                      hasNextPage: data?.data?.hasNextPage,
+                      hasPrevPage: data?.data?.hasPrevPage,
+                    }
+                  });
+
+                  // const transformed = data?.data?.data?.map((item: any) => ({
+                  //   ...item,
+                  //   rexource: item?.rexource?._id,
+                  //   rexourceName: item?.rexource?.name,
+                  //   connect: item?._id,
+                  //   disconnect: item?._id,
+                  //   action: item?._id,
+                  //   modify: { page: item?._id, count: item?.aktions?.length, data: item?.aktions },
+                  //   change: item?._id,
+                  //   remove: item?._id
+                  // }))
+                  // transformed.pagination = 
+                  // {
+                  //   currentPage: data?.data?.currentPage,
+                  //   totalPages: data?.data?.totalPages,
+                  //   totalDocs: data?.data?.totalDocs,
+                  //   hasNextPage: data?.data?.hasNextPage,
+                  //   hasPrevPage: data?.data?.hasPrevPage
+                  // }
+                  // console.log(transformed)
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "all-page"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200, page: 'all-page' }}))
                   return PAGE_SUCCESS({ pages: transformed });

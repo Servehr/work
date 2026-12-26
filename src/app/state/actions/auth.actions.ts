@@ -18,7 +18,7 @@ export interface IRegister
 }
 
 export const START_REGISTER = createAction(AUTH_REGISTER_START, props<{ firstname: string, surname: string, phone: string, email: string, category: string, password: string, cPassword: string, ninImage: string, passportImage: string }>())
-export const REGISTER_SUCCESS = createAction(AUTH_REGISTER_SUCCESS, props<{ data: any }>())
+export const REGISTER_SUCCESS = createAction(AUTH_REGISTER_SUCCESS)
 
 // export const LOGOUT = createAction(FORGOT_LOGIN_START, props<{email: string}>())
 // export const LOGOUT_SUCCESS = createAction(FORGOT_LOGIN_START, props<{email: string}>())
