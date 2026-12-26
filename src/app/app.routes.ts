@@ -97,7 +97,7 @@ export const routes: Routes = [
    { 
       path: 'unauthorize', 
       component: LandingComponent,
-      // canActivateChild: [unauthenticateGuard],
+      canActivateChild: [unauthenticateGuard],
       children: [ { path: '',  component: UnauthorizeComponent } ] 
    },
    { 
@@ -116,7 +116,7 @@ export const routes: Routes = [
    { 
       path: 'admin', 
       component: AdminComponent,
-      // canActivateChild: [AuthorizationGuard],
+      canActivateChild: [AuthorizationGuard],
       children: 
       [
         { path: '', component: DashboardComponent  },
@@ -147,7 +147,7 @@ export const routes: Routes = [
    { 
       path: 'user',
       component: UserComponent, 
-      // canActivateChild: [AuthorizationGuard],
+      canActivateChild: [AuthorizationGuard],
       children: 
       [
          { path: '', component: InfoComponent  },
