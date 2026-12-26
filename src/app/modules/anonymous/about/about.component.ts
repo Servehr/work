@@ -8,11 +8,12 @@ import { getAboutUs } from '../../../state/selectors/admin/cms/about.selector';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { LoaderComponent } from '../../../components/loader/loader.component';
+import { DataLoaderComponent } from '../../../shared/data-loader/data-loader.component';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [LoaderComponent],
+  imports: [LoaderComponent, DataLoaderComponent],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss'
 })
@@ -35,8 +36,7 @@ export class AboutComponent {
     this.store.select(getAboutUs).subscribe((data: any) => 
     {
       this.isLoading.set(data?.loader?.loading)
-      console.log(data?.aboutus?.about)
-      this.content.set(data?.aboutus?.about)
+      this.content.set(data?.aboutus)
     })    
   }   
 

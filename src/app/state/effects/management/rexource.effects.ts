@@ -38,24 +38,44 @@ export class RexourceEffect {
             return this.rexorceService.rexources(action?.page, action?.limit)
              .pipe(
                 map((data) => 
-                {
-                  const transformed = data?.data?.data?.map((item: any) => ({
-                    ...item,
-                    rexourcePages: { count: item?.pages?.length, data: null },
-                    change: item?._id,
-                    remove: item?._id,
-                    connect: item?._id
-                  }))
-                  transformed.pagination = 
-                  {
-                    currentPage: data?.data?.currentPage,
-                    totalPages: data?.data?.totalPages,
-                    totalDocs: data?.data?.totalDocs,
-                    hasNextPage: data?.data?.hasNextPage,
-                    hasPrevPage: data?.data?.hasPrevPage
-                  }
-                  console.log(transformed)
-                  console.log("Bravery")
+                {      
+                  const list = (data?.data?.data ?? []).map((item: any) => (
+                    {
+                      ...item,
+                      rexourcePages: { count: item?.pages?.length, data: null },
+                      change: item?._id,
+                      remove: item?._id,
+                      connect: item?._id
+                    }
+                  ));
+                  
+                  const transformed = Object.assign(list, {
+                    pagination: 
+                    {
+                      currentPage: data?.data?.currentPage,
+                      totalPages: data?.data?.totalPages,
+                      totalDocs: data?.data?.totalDocs,
+                      hasNextPage: data?.data?.hasNextPage,
+                      hasPrevPage: data?.data?.hasPrevPage,
+                    }
+                  });
+
+                  // const transformed = data?.data?.data?.map((item: any) => ({
+                  //   ...item,
+                  //   rexourcePages: { count: item?.pages?.length, data: null },
+                  //   change: item?._id,
+                  //   remove: item?._id,
+                  //   connect: item?._id
+                  // }))
+                  // transformed.pagination = 
+                  // {
+                  //   currentPage: data?.data?.currentPage,
+                  //   totalPages: data?.data?.totalPages,
+                  //   totalDocs: data?.data?.totalDocs,
+                  //   hasNextPage: data?.data?.hasNextPage,
+                  //   hasPrevPage: data?.data?.hasPrevPage
+                  // }
+                  
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "all-resource"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200, page: 'rexource' }}))
                   return REXOURCE_SUCCESS({ rexources: transformed });

@@ -6,8 +6,7 @@ import { InitialState } from "../initials/initial.msg.state";
 const _message = createReducer(InitialState,    
     on(SetErrorMessage, (state:any, action: any) => {
         return {
-            ...state,
-            response: action
+            ...state
         }
     }),
     on(SetClearErrorMessage, (state:any, action: any) => {

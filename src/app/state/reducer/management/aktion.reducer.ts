@@ -23,12 +23,11 @@ const _aktion = createReducer(InitialState,
     on(START_AKTION, (state:any, action: any) => 
     {
        return {
-         ...state,
-         aktions: action
+         ...state
        }
     }),
     on(PAGE_AKTION_SUCCESS, (state: any, action: any) => 
-    {console.log(action)
+    {
        return {
          ...state,
          aktions: action?.pages

@@ -15,6 +15,7 @@ import { delay, of } from 'rxjs';
 import { START_RESET_PASSWORD } from '../../../state/actions/auth.actions';
 import { getResponseMessage, getSpinnerStatus } from '../../../state/selectors/spinner.selector';
 import { AlertComponent } from '../../../components/alert/alert.component';
+import { DataLoaderComponent } from '../../../shared/data-loader/data-loader.component';
 
 
 export const PasswordRequiredAndLength = (control: AbstractControl): ValidationErrors | null => {
@@ -30,7 +31,7 @@ export const PasswordRequiredAndLength = (control: AbstractControl): ValidationE
   imports: [
                RouterModule, HeaderComponent, InputFieldValidationComponent, 
                FooterComponent, ReactiveFormsModule, InputFieldComponent,
-               BotinComponent, NgStyle, SelectComponent, AlertComponent
+               BotinComponent, NgStyle, SelectComponent, AlertComponent, DataLoaderComponent
            ],
   templateUrl: './new-password.component.html',
   styleUrl: './new-password.component.scss'

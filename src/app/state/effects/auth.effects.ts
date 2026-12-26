@@ -80,13 +80,14 @@ export class AuthEffect {
     register$ = createEffect(() => {
        return this.actions$.pipe(
           ofType(START_REGISTER),
-          exhaustMap((action) => {
+          exhaustMap((action) => 
+            {console.log("Register Effect")
              return this.authService.register(action?.firstname, action?.surname, action?.phone, action?.email, action?.category, action?.password, action?.cPassword, action?.ninImage, action?.passportImage)
              .pipe(
                 map((data) => {
                   this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "register-user"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0 }}))
-                  return REGISTER_SUCCESS({ data: data?.data })
+                  return REGISTER_SUCCESS()
                 }),
                 catchError((err: any) => 
                   {

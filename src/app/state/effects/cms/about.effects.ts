@@ -37,7 +37,7 @@ export class AboutUsEffect {
                 {
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200, page: 'write-about' }}))
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "write-about"  }))
-                  return ABOUT_SUCCESS({ about: data?.data })
+                  return ABOUT_SUCCESS({ aboutus: data?.data })
                 }
               ),
               catchError((errMsg: any) => 

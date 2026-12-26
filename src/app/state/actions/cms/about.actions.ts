@@ -4,7 +4,7 @@ import { ABOUT_CREATION, ABOUT_CREATION_SUCCESS, ABOUT_REMOVE, ABOUT_START, ABOU
 
 
 export const START_ABOUT = createAction(ABOUT_START)
-export const ABOUT_SUCCESS = createAction(ABOUT_CREATION_SUCCESS, props<{ about: any }>())
+export const ABOUT_SUCCESS = createAction(ABOUT_CREATION_SUCCESS, props<{ aboutus: any }>())
 
 export const REMOVE = createAction(ABOUT_REMOVE, props<{ data: any }>())
 export const REMOVE_ABOUT = createAction(ABOUT_REMOVE, props<{ about: string }>())

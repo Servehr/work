@@ -18,6 +18,7 @@ import { AlertComponent } from '../../../components/alert/alert.component';
 import { NgIcon } from '@ng-icons/core';
 import { MultipleImageUploadComponent } from '../../../components/multiple-image-upload/multiple-image-upload.component';
 import { sleepWait } from '../../../util/sleep';
+import { DataLoaderComponent } from '../../../shared/data-loader/data-loader.component';
 
 
 export const PasswordRequiredAndLength = (control: AbstractControl): ValidationErrors | null => {
@@ -32,7 +33,7 @@ export const PasswordRequiredAndLength = (control: AbstractControl): ValidationE
   standalone: true,
   imports: [
                RouterModule, HeaderComponent, InputFieldValidationComponent, 
-               FooterComponent, ReactiveFormsModule, InputFieldComponent,
+               FooterComponent, ReactiveFormsModule, InputFieldComponent, DataLoaderComponent,
                BotinComponent, NgStyle, SelectComponent, AlertComponent, NgIcon, MultipleImageUploadComponent
            ],
   templateUrl: './login.component.html',

@@ -34,11 +34,13 @@ export class UserEffect {
            {
             return this.userService.profile(action.user)
              .pipe(
-                map((data) => {
-                this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "user-profile"  }))
-                this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400  } }))
-                return PROFILE_SUCCESS({ user: data?.user });
-              }),
+                map((data) => 
+                {
+                  this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "user-profile"  }))
+                  this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 400  } }))
+                  return PROFILE_SUCCESS({ user: data?.user });
+                }
+              ),
               catchError((errMsg: any) => 
                 {
                   this.store.dispatch(SetErrorMessage({ msg: errMsg?.error?.message?.message, statusCode: errMsg?.error?.message?.statusCode, operation: "user-profile"  }))

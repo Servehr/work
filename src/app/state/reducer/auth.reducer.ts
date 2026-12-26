@@ -12,14 +12,13 @@ const _authReducer = createReducer(AuthInitialState,
    }),
    on(REGISTER_SUCCESS, (state: any, action: any) => {
      return {
-       ...state,
-       auth: action.data
+       ...state
      }
    }),
-   on(TOKEN_IS_PASSED, (state: any, action: any) => {
+   on(TOKEN_IS_PASSED, (state: any, { token }) => {
      return {
        ...state,
-       auth: { ...state, token: action?.token }
+       auth: { ...state, token: token }
      }
    })
 )

@@ -1,4 +1,4 @@
-import { Component, effect, EventEmitter, inject, input, Input, model, OnInit, Output, signal } from '@angular/core';
+import { Component, DestroyRef, effect, EventEmitter, inject, input, Input, model, OnInit, Output, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import AppState from '../../../../../../state/app.state';
 import { getResponseMessage, getSpinnerStatus } from '../../../../../../state/selectors/spinner.selector';
@@ -12,6 +12,7 @@ import { delay, of } from 'rxjs';
 import { TextAreaComponent } from '../../../../../../components/controls/text-area/text-area.component';
 import { CREATE_AKTION, UPDATE_AKTION } from '../../../../../../state/actions/management/aktion.actions';
 import { sleepWait } from '../../../../../../util/sleep';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 export const actionNameRequired = (control: AbstractControl): ValidationErrors | null => 
 {
@@ -33,6 +34,7 @@ export const actionDescriptionRequired = (control: AbstractControl): ValidationE
 export class WriteActionComponent implements OnInit {
 
    private store = inject(Store<AppState>)
+   private destroyRef = inject(DestroyRef)
 
    @Input() title: string = ''
    buttonName = model<string>('Save')
@@ -102,7 +104,9 @@ export class WriteActionComponent implements OnInit {
 
    ngOnInit(): void 
    {
-     this.store.select(getSpinnerStatus).subscribe((data: any) => 
+     this.store.select(getSpinnerStatus)
+     .pipe(takeUntilDestroyed(this.destroyRef))
+     .subscribe((data: any) => 
      {
         if(data?.loader?.page === 'new-action' || data?.loader?.page === 'updated-action')
         {

@@ -34,7 +34,7 @@ export class UserTypeEffect {
             return this.userTypeService.userTypes(action?.page, action?.limit)
              .pipe(
                 map((data) => 
-                {                          
+                {                     console.log("Inside Artisan Effect")     
                   const list = (data?.data?.data ?? []).map((item: any) => (
                   {
                     ...item,

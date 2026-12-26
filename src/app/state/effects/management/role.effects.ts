@@ -37,23 +37,45 @@ export class RoleEffect {
             return this.roleService.roles(action?.page, action?.limit)
              .pipe(
                 map((data) => 
-                {
-                  const transformed = data?.data?.data?.map((item: any) => ({
-                    ...item,
-                    change: item?._id,
-                    remove: item?._id,
-                    rexources: item?.rexources,
-                    role: { count: item?.rexources?.length === undefined ? 0 : item?.rexources?.length, data: item?._id, roleName: item?.name },
-                    resources: { count: item?.rexources?.length === undefined ? 0 : item?.rexources?.length, data: item?._id, roleName: item?.name },
-                  }))
-                  transformed.pagination = 
-                  {
-                    currentPage: data?.data?.currentPage,
-                    totalPages: data?.data?.totalPages,
-                    totalDocs: data?.data?.totalDocs,
-                    hasNextPage: data?.data?.hasNextPage,
-                    hasPrevPage: data?.data?.hasPrevPage
-                  }
+                {      
+                  const list = (data?.data?.data ?? []).map((item: any) => (
+                    {
+                      ...item,
+                      change: item?._id,
+                      remove: item?._id,
+                      rexources: item?.rexources,
+                      role: { count: item?.rexources?.length === undefined ? 0 : item?.rexources?.length, data: item?._id, roleName: item?.name },
+                      resources: { count: item?.rexources?.length === undefined ? 0 : item?.rexources?.length, data: item?._id, roleName: item?.name },
+                    }
+                  ));
+                  
+                  const transformed = Object.assign(list, {
+                    pagination: 
+                    {
+                      currentPage: data?.data?.currentPage,
+                      totalPages: data?.data?.totalPages,
+                      totalDocs: data?.data?.totalDocs,
+                      hasNextPage: data?.data?.hasNextPage,
+                      hasPrevPage: data?.data?.hasPrevPage,
+                    }
+                  });
+
+                  // const transformed = data?.data?.data?.map((item: any) => ({
+                  //   ...item,
+                  //   change: item?._id,
+                  //   remove: item?._id,
+                  //   rexources: item?.rexources,
+                  //   role: { count: item?.rexources?.length === undefined ? 0 : item?.rexources?.length, data: item?._id, roleName: item?.name },
+                  //   resources: { count: item?.rexources?.length === undefined ? 0 : item?.rexources?.length, data: item?._id, roleName: item?.name },
+                  // }))
+                  // transformed.pagination = 
+                  // {
+                  //   currentPage: data?.data?.currentPage,
+                  //   totalPages: data?.data?.totalPages,
+                  //   totalDocs: data?.data?.totalDocs,
+                  //   hasNextPage: data?.data?.hasNextPage,
+                  //   hasPrevPage: data?.data?.hasPrevPage
+                  // }
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "all-category"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200 }}))
                   return ROLE_SUCCESS({ role: transformed });

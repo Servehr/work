@@ -22,8 +22,7 @@ const _roles = createReducer(InitialState,
     on(START_ROLE, (state:any, action: any) => 
     {
         return {
-            ...state,
-            roles: action
+            ...state
         }
     }),
     on(ROLE_SUCCESS, (state: any, action: any) => 

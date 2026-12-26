@@ -18,7 +18,8 @@ const InitialState: IUserType =
 }
 
 
-const _userType = createReducer(InitialState,    
+const _userType = createReducer
+    (InitialState,    
     on(START_USER_TYPE, (state:any, action: any) => {
         
         return {

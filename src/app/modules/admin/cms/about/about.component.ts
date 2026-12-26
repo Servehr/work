@@ -14,12 +14,13 @@ import { RemoveAboutComponent } from './remove-about/remove-about.component';
 import { WriteAboutComponent } from './write-about/write-about.component';
 import { EditComponent } from '../../../../util/icons/edit/edit.component';
 import { DeleteComponent } from '../../../../util/icons/delete/delete.component';
+import { DataLoaderComponent } from '../../../../shared/data-loader/data-loader.component';
 
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [AddComponent, RemoveAboutComponent, DeleteComponent, EditComponent, DeleteComponent, WriteAboutComponent, WysiwygComponent, BotinComponent, LoaderComponent, ModalComponent],
+  imports: [AddComponent, RemoveAboutComponent, DeleteComponent, EditComponent, DeleteComponent, WriteAboutComponent, DataLoaderComponent, WysiwygComponent, BotinComponent, LoaderComponent, ModalComponent],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss'
 })
@@ -92,11 +93,9 @@ export class AboutComponent {
 
     this.store.select(getAboutUs).subscribe((data: any) => 
     {
-      this.isLoading.set(data?.loader?.loading)
       this.buttonName.set('Update')
-      this.about.set(data?.aboutus?.about)
-      console.log(data?.aboutus?.about)
-      // this.content.set(data?.aboutus?.aboutus)
+      this.isLoading.set(data?.loader?.loading)
+      this.about.set(data?.aboutus)
     })    
   }
 

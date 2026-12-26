@@ -28,6 +28,7 @@ import { sleepWait } from '../../../util/sleep';
 import { getAllSetOfUser } from '../../../state/selectors/admin/administrator/user-type.selector';
 import { LoaderComponent } from '../../../components/loader/loader.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DataLoaderComponent } from '../../../shared/data-loader/data-loader.component';
 
 
 export const FirstnameRequired = (control: AbstractControl): ValidationErrors | null => 
@@ -154,7 +155,7 @@ export function fileValidator(location: string, maxSizeInBytes: number, allowedE
   standalone: true,
   imports: [
              RouterModule, LoaderComponent, InputFieldValidationComponent, InputFileValidationComponent, ReactiveFormsModule, InputFieldComponent, InputFileComponent,
-             BotinComponent, NgStyle, SelectComponent, DragDropDirective, ImageComponent, NgIcon, AlertComponent, ImageUploadComponent
+             BotinComponent, NgStyle, SelectComponent, DragDropDirective, ImageComponent, NgIcon, AlertComponent, ImageUploadComponent, DataLoaderComponent
            ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
@@ -311,6 +312,7 @@ export class RegisterComponent
 
    register = async () =>
    {
+     this.isLoading.set(true)
      this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
      if(this.registerForm.valid)
      {

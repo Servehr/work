@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, input, Input, Output, signal } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, input, Input, Output, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import AppState from '../../../../../../state/app.state';
 import { getSpinnerStatus } from '../../../../../../state/selectors/spinner.selector';
@@ -11,6 +11,7 @@ import { getAllRexource } from '../../../../../../state/selectors/admin/manageme
 import { CONNECT_PAGE_TO_RESOURCE, DISCONNECT_PAGE_FROM_RESOURCE } from '../../../../../../state/actions/management/page.actions';
 import { NgClass } from '@angular/common';
 import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-loader.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-connect-rexource',
@@ -22,6 +23,7 @@ import { DataLoaderComponent } from '../../../../../../shared/data-loader/data-l
 export class ConnectRexourceComponent {
 
   private store = inject(Store<AppState>)
+  private destroyRef = inject(DestroyRef)
   
   @Input() title: string = ''
   @Input() buttonName: string = ''
@@ -76,7 +78,9 @@ export class ConnectRexourceComponent {
       }
     }) 
 
-    this.store.select(getAllRexource).subscribe((rexrc: any) => 
+    this.store.select(getAllRexource)
+    .pipe(takeUntilDestroyed(this.destroyRef))
+    .subscribe((rexrc: any) => 
     {
       if(rexrc?.rexources?.length > 0)
       {

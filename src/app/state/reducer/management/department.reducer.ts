@@ -22,8 +22,7 @@ const _department = createReducer(InitialState,
     on(START_DEPARTMENT, (state:any, action: any) => 
     {
         return {
-            ...state,
-            departments: action
+            ...state
         }
     }),
     on(DEPARTMENT_SUCCESS, (state: any, action: any) => 

@@ -39,28 +39,49 @@ export class AktionEffect {
              return this.aktionService.actions(action?.pagee, action?.limit)
              .pipe(
                 map((data) => 
-                {
-                  console.log(data)
-                  const transformed = data?.data?.data?.map((item: any) => ({
+                {   
+                  const list = (data?.data?.data ?? []).map((item: any) => (
+                  {
                     ...item,
                     pageName: item?.page?.name,
                     modify: { count: 0, data: item?.aktions },
                     change: item?._id,
                     remove: item?._id
-                  }))
-                  transformed.pagination = 
+                  }
+                ));
+                
+                const transformed = Object.assign(list, {
+                  pagination: 
                   {
                     currentPage: data?.data?.currentPage,
                     totalPages: data?.data?.totalPages,
                     totalDocs: data?.data?.totalDocs,
                     hasNextPage: data?.data?.hasNextPage,
-                    hasPrevPage: data?.data?.hasPrevPage
+                    hasPrevPage: data?.data?.hasPrevPage,
                   }
-                  transformed.fromPlace = 
-                  {
-                    location: 'Aktion'
-                  }
-                  console.log(transformed)
+                });
+
+
+                // const transformed = data?.data?.data?.map((item: any) => ({
+                //     ...item,
+                //     pageName: item?.page?.name,
+                //     modify: { count: 0, data: item?.aktions },
+                //     change: item?._id,
+                //     remove: item?._id
+                //   }))
+                //   transformed.pagination = 
+                //   {
+                //     currentPage: data?.data?.currentPage,
+                //     totalPages: data?.data?.totalPages,
+                //     totalDocs: data?.data?.totalDocs,
+                //     hasNextPage: data?.data?.hasNextPage,
+                //     hasPrevPage: data?.data?.hasPrevPage
+                //   }
+                //   transformed.fromPlace = 
+                //   {
+                //     location: 'Aktion'
+                //   }
+                //   console.log(transformed)
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "all-action"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200, page: 'all-action' }}))
                   return AKTION_START_SUCCESS({ page_actions: transformed });
