@@ -63,6 +63,7 @@ import { AgentComponent } from './modules/admin/agent/agent.component'
 import { FinanceComponent } from './modules/admin/finance/finance.component'
 import { AdsComponent } from './modules/admin/ads/ads.component'
 import { EngagementsComponent } from './modules/admin/engagements/engagements.component';
+import { OfferReviewComponent } from './modules/admin/offer-review/offer-review.component'
 
 
 export const routes: Routes = [
@@ -121,10 +122,11 @@ export const routes: Routes = [
       [
         { path: '', component: DashboardComponent  },
         { path: 'dashboard', component: DashboardComponent  },
-        { path: 'profile', component: ProfileComponent  },
+        { path: 'profile/:user', component: ProfileComponent  },
         { path: 'management', component: ManagementComponent  },
         { path: 'administration', component: StaffComponent  },
         { path: 'offers', component: OffersComponent  },
+        { path: 'offer/:review', component: OfferReviewComponent  },
         { path: 'engagements', component: EngagementsComponent  },
         { path: 'technicians', component: TechniciansComponent  },
         { path: 'tvet', component: TvetComponent  },

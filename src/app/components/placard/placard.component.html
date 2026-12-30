@@ -19,23 +19,47 @@
 
    @if(showText())
    {
-    <div class="w-full flex-col">
+    <div 
+      class="w-full flex-col"
+    >      
       <div 
-        class="flex w-full pl-1"
+        class="d-flex w-full pl-1"
       >
-        <p 
-          class="col text-md {{fullNameText()}}"
+        <div 
+          class="col text-md w-100 {{fullNameText()}}"
         >
           {{ user().firstname.charAt(0).toUpperCase() + user().firstname.slice(1).toLowerCase() }} {{ user().surname.charAt(0).toUpperCase() + user().surname.slice(1).toLowerCase() }}
-        </p>                
+        </div>
+        <div 
+          class="w-full mt-2"
+        >
+         @if(IsInSession && !logOut())
+         {
+          <ng-icon 
+            [svg]="logout" 
+            [size]="authIconSize" 
+            [color]="logoutColor" 
+            [ngClass]="'cursor-pointer'" 
+            (mouseover)="logoutBehaviour('over')" 
+            (mouseout)="logoutBehaviour('out')"
+            (click)="logOutUser()"
+          >
+          </ng-icon>
+         }
+         @if(IsInSession && logOut())
+         {
+           <app-data-loader [size]="30"></app-data-loader>
+         }    
+        </div>             
       </div>
 
       <div 
         class="w-2/12 text-black hover:text-yellow-400 cursor-pointer mt-2"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="''" class="size-7 hover:border-white {{logoutColor()}} hover:stroke-red-600 fill-none transition-colors duration-200">
+        <!-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="''" class="size-7 hover:border-white {{logoutColor()}} hover:stroke-red-600 fill-none transition-colors duration-200">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1 0 12.728 0M12 3v9" />
-        </svg>
+        </svg> -->
+       
       </div>
     </div> 
   }

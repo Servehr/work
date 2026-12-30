@@ -10,7 +10,7 @@
         <p 
           class="font-bold text-md text-gray-500 mb-3"
         >
-          {{ PageTitle() }} - {{ category() }}
+          {{ PageTitle() }}
         </p>
 
         <div 
@@ -111,7 +111,7 @@
       [buttonName]="buttonName()" 
       (close)="closeModal()"
       class="-mt-40"
-      [category]="category()"
+      [artisan]="artisan()"
       [dataToUpdate]="dataToUpdate()"
       [currentPage]="currentPage()"
       [perPage]="perPage()"
@@ -131,7 +131,7 @@
   <app-remove-division
     (close)="close()"
     [removeData]="removeData()"
-    [category]="category()"
+    [artisan]="artisan()"
   >
     You are about to delete category
   </app-remove-division>

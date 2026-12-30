@@ -39,7 +39,7 @@ export class WriteDivisionComponent {
   currentPage = input<number>()
   perPage = input<number>()
   placeholder: string = ''
-  category = input<string>('')
+  artisan = input<string>('')
   refresh = output()
 
   id = signal<string>('')
@@ -125,12 +125,12 @@ export class WriteDivisionComponent {
           {                
             const divisionName = divs['divisionName']!
             const divisionDescription = divs['divisionDescription']!
-            console.log({ category: this.category(), division: this.dataToUpdate()._id, name: divisionName, description: divisionDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) })
-            this.store.dispatch(UPDATE_DIVISION({ category: this.category(), division: this.dataToUpdate()._id, name: divisionName, description: divisionDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) }))
+            console.log({ artisan: this.artisan(), division: this.dataToUpdate()._id, name: divisionName, description: divisionDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) })
+            this.store.dispatch(UPDATE_DIVISION({ artisan: this.artisan(), division: this.dataToUpdate()._id, name: divisionName, description: divisionDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) }))
           } else {              
              const divisionName = divs['divisionName']!
              const divisionDescription = divs['divisionDescription']!
-             this.store.dispatch(CREATE_DIVISION({ category: this.category(), name: divisionName, description: divisionDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) }))
+             this.store.dispatch(CREATE_DIVISION({ artisan: this.artisan(), name: divisionName, description: divisionDescription, page: Number(this.currentPage()), perPage: Number(this.perPage()) }))
           }
         }
       )

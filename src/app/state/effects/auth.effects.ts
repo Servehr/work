@@ -81,7 +81,7 @@ export class AuthEffect {
        return this.actions$.pipe(
           ofType(START_REGISTER),
           exhaustMap((action) => 
-            {console.log("Register Effect")
+            {
              return this.authService.register(action?.firstname, action?.surname, action?.phone, action?.email, action?.category, action?.password, action?.cPassword, action?.ninImage, action?.passportImage)
              .pipe(
                 map((data) => {

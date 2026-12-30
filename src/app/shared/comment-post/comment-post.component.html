@@ -1,0 +1,32 @@
+<div 
+  class="w-full shadow px-4 pb-2 pt-3"
+>
+ <div 
+   class="flex justify-between"
+ >
+   <div 
+     class="flex"
+   >
+     <app-image
+       [src]="post().passport"
+       [alt]="'alt'"
+       [height]="height"
+       [width]="width"
+       [ngClass]="imageClass"
+       [style]="imageStyle"
+       objectFit="fill"
+       [customClass]="customClass()"
+     >
+     </app-image>
+     <span class="ml-2 text-[16px]">{{ post().firstname }} {{ post().surname }}</span>
+   </div>
+   <span class="text-[12px] pr-2">{{ post().date }}</span>
+  </div>
+
+  <div 
+    class="w-full flex px-2 py-3 -mt-2"
+  >
+    {{ post().comment }}     
+  </div>
+
+</div>

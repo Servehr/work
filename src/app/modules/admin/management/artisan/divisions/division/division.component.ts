@@ -25,7 +25,7 @@ export class DivisionComponent {
   
   PageTitle = signal<string>('Divisions')
   buttonName = input<string>('')
-  category = input<string>("-1")
+  artisan = input<string>("-1")
   categoryDivision = signal<any>([])
   addIcon: any = bootstrapPlusCircleFill
   openDivision = signal<boolean>(false)
@@ -63,7 +63,7 @@ export class DivisionComponent {
     }) 
 
     this.store.select(getAllDivision).subscribe((divs: any) => 
-    {
+    {console.log(divs)
       if(divs?.divisions)
       {
         this.isLoading.set(false)
@@ -83,13 +83,12 @@ export class DivisionComponent {
 
   async ngOnChanges(changes: SimpleChanges)
   {
-    if(changes['category'])
+    if(changes['artisan'])
     {
       await sleepWait(500)
-      if(changes['category']['previousValue'] != this.category() && this.category() != "-1")
+      if(changes['artisan']['previousValue'] != this.artisan() && this.artisan() != "-1")
       {
-        console.log(this.currentPage())
-        this.store.dispatch(LOAD_DIVISIONS({ category: this.category(), page: Number(this.currentPage()), limit: Number(this.perPage()) }))
+        this.store.dispatch(LOAD_DIVISIONS({ artisan: this.artisan(), page: Number(this.currentPage()), limit: Number(this.perPage()) }))
       }
     }
   }
@@ -127,7 +126,7 @@ export class DivisionComponent {
 
   refershWindow = () => 
   {
-    this.store.dispatch(LOAD_DIVISIONS({ category: this.category(), page: Number(this.currentPage()), limit: Number(this.perPage()) }))
+    this.store.dispatch(LOAD_DIVISIONS({ artisan: this.artisan(), page: Number(this.currentPage()), limit: Number(this.perPage()) }))
   }
 
   close = () => 

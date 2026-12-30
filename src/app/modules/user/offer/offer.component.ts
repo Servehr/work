@@ -14,13 +14,14 @@ export class OfferComponent {
 
      isLoading = signal(false);
 
-  onSubmit() {
-    this.isLoading.set(true);
+  // onSubmit() 
+  // {
+  //   this.isLoading.set(true);
 
-    // Simulate an API call
-    setTimeout(() => {
-      this.isLoading.set(false);
-    }, 2000);
-  }   
+  //   // Simulate an API call
+  //   setTimeout(() => {
+  //     this.isLoading.set(false);
+  //   }, 2000);
+  // }   
 
 }
