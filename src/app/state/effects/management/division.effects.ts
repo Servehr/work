@@ -31,10 +31,10 @@ export class DivisionEffect {
         ofType(LOAD_DIVISIONS),
           switchMap((action) => 
            {
-            return this.divisionService.divisions(action?.category, action?.page, action?.limit)
+            return this.divisionService.divisions(action?.artisan, action?.page, action?.limit)
              .pipe(
                 map((data) => 
-                {    
+                {    console.log(data)
                   const list = (data?.data?.data ?? []).map((item: any) => (
                     {
                       ...item,
@@ -99,7 +99,7 @@ export class DivisionEffect {
         ofType(CREATE_DIVISION),
           switchMap((action) => 
            {
-            return this.divisionService.create(action.category, action.name, action.description)
+            return this.divisionService.create(action.artisan, action.name, action.description)
              .pipe(
                 tap(
                   {
@@ -108,7 +108,7 @@ export class DivisionEffect {
                       this.toastr.success(data?.message),                      
                       this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200 } })) 
                       // this.store.dispatch({ type: action.action })
-                      this.store.dispatch(LOAD_DIVISIONS({ category: action.category, page: Number(action.page), limit: Number(action.perPage) }))
+                      this.store.dispatch(LOAD_DIVISIONS({ artisan: action.artisan, page: Number(action.page), limit: Number(action.perPage) }))
                     },
                     error: (err) => { 
                       this.toastr.error( err?.error?.message, 'Error create new category'),
@@ -137,7 +137,7 @@ export class DivisionEffect {
                     { 
                       this.toastr.success(data?.message),                      
                       this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200 } })) 
-                      this.store.dispatch(LOAD_DIVISIONS({ category: action.category, page: Number(action.page), limit: Number(action.perPage) }))
+                      this.store.dispatch(LOAD_DIVISIONS({ artisan: action.artisan, page: Number(action.page), limit: Number(action.perPage) }))
                     },
                     error: (err) => { 
                       this.toastr.error( err?.error?.message, 'Error updating division'),
@@ -165,7 +165,7 @@ export class DivisionEffect {
                     next: (data) => { 
                       this.toastr.success(data?.message)
                       this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200  } }))
-                      this.store.dispatch(LOAD_DIVISIONS({ category: action.category, page: Number(action.page), limit: Number(action.limit) }))
+                      this.store.dispatch(LOAD_DIVISIONS({ artisan: action.artisan, page: Number(action.page), limit: Number(action.limit) }))
                     },
                     error: (err) => { 
                       this.toastr.error( err?.error?.message, 'Error deleting')

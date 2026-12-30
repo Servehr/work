@@ -56,7 +56,8 @@ export class AppComponent implements OnInit {
     this.artisans.artisans()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (data) => { 
+        next: (data) => 
+        { 
           this.saveArtisan(data?.data?.data)
         },
         error: (err) => console.error('Failed to load user', err)

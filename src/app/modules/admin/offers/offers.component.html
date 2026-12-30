@@ -1,14 +1,14 @@
-<!-- @if(fetchingData() === true)
-{ -->
-    <!-- <div 
+@if(fetchingData() === true)
+{
+    <div 
       class="h-[400px] box-shadow w-full flex justify-center items-center"
     >
-        <app-loader></app-loader>
-    </div> -->
-<!-- }
+        <app-data-loader></app-data-loader>
+    </div>
+}
 
 @if(fetchingData() === false)
-{  -->
+{ 
   <div 
     class="px-1 md:px-1"
   >
@@ -21,12 +21,77 @@
         <p 
           class="font-bold text-md text-gray-500 mb-3"
         >
-          {{ PageTitle() }}
+          {{ PageTitle }}
         </p>
-
+        
       </div>
     </div>
 
+    @if(data()?.length > 0)
+    {
+      <div 
+        class="flex md:block md:w-full px-3 bg-red-600 h-fit overflow-y-scroll shadow-md bg-white mt-1 pb-20"
+      >
+        <table>
+          <thead>
+            @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
+              <tr>
+                @for (header of headerGroup.headers; track header.id) {
+                  @if (!header.isPlaceholder) {
+                    <th>
+                      <ng-container
+                        *flexRender="
+                          header.column.columnDef.header;
+                          props: header.getContext();
+                          let header
+                        "
+                      >
+                        <div [innerHTML]="header"></div>
+                      </ng-container>
+                    </th>
+                  }
+                }
+              </tr>
+            }
+          </thead>
+          <tbody>
+            @for (row of table.getRowModel().rows; track row.id) {
+              <tr class="table-row-hover">
+                @for (cell of row.getVisibleCells(); track cell.id) {
+                  <td>
+                    <ng-container
+                      *flexRender="
+                        cell.column.columnDef.cell;
+                        props: cell.getContext();
+                        let cell
+                      "
+                    >
+                      <div [innerHTML]="cell"></div>
+                    </ng-container>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+
+    @if(data()?.length === 0)
+    {
+      <div
+        class="w-full h-[600px] flex justify-center items-center mx-auto border-2 border-gray-200"
+      >
+        No record for staff yet
+      </div>
+    }
+
   </div>
-<!-- } -->
+}
+
+
+
+
+
 

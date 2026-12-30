@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideZoneChangeDetection, isDevMode, APP_INITIALIZER, inject } from '@angular/core';
-import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideStore } from '@ngrx/store';
@@ -33,6 +33,7 @@ import { AktionEffect } from './state/effects/management/aktion.effects';
 import { ProfessionalsService } from './service/professions/professionals.service';
 import { ArtisanEffect } from './state/effects/management/artisan.effects';
 import { UserTypeEffect } from './state/effects/administration/user-type.effects';
+import { OfferEffect } from './state/effects/offer.effects';
 
 
 export function initializeLocation(locationService: LocationService) 
@@ -77,6 +78,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, 
+                  withComponentInputBinding(),
                   withRouterConfig({ onSameUrlNavigation: 'reload' }),
                   withInMemoryScrolling({
                     scrollPositionRestoration: 'top',
@@ -85,7 +87,7 @@ export const appConfig: ApplicationConfig = {
     provideStore(AppReducer),
     provideEffects(
         [
-          AuthEffect, UserEffect, AktionEffect, JobEffect, AboutUsEffect, UserTypeEffect,
+          AuthEffect, OfferEffect, UserEffect, AktionEffect, JobEffect, AboutUsEffect, UserTypeEffect, OfferEffect,
           ArtisanEffect, RemoveEffect, DivisionEffect, DepartmentEffect, RoleEffect, RexourceEffect, PageEffect
         ]
     ),

@@ -18,7 +18,7 @@ export class RemoveDivisionComponent {
   @Output() close: EventEmitter<void> = new EventEmitter()
   isLoading = signal<boolean>(false)
   removeData = input<any>(null)
-  category = input<string>('')
+  artisan = input<string>('')
 
 
 
@@ -67,6 +67,6 @@ export class RemoveDivisionComponent {
   {
     this.isLoading.set(true)
     await sleepWait(500)
-    this.store.dispatch(REMOVE_DIVISION({ category: this.category(), division: this.removeData().division, page: this.removeData().currentPage, limit: this.removeData().perPage }))
+    this.store.dispatch(REMOVE_DIVISION({ artisan: this.artisan(), division: this.removeData().division, page: this.removeData().currentPage, limit: this.removeData().perPage }))
   }
 }

@@ -9,6 +9,7 @@ export interface IUser
   surname: string
   token: string
   uType: string
+  firstTimer: boolean
   passport: string
 }
 
@@ -34,7 +35,7 @@ export class StorageDB extends Dexie
     super('technicians-work')
     this.version(1000).stores(
       {
-        user: '++id, userId, firstname, surname, token, uType, passport',
+        user: '++id, userId, firstname, surname, token, uType, firstTimer, passport',
         location: '++id, longitude, latitude',
         artisans: '++id, workers'
       }

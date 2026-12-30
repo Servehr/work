@@ -7,6 +7,7 @@ export class AuthResponse
       public message: string,
       public token: string,
       public uType: string, 
+      public firstTimer: boolean,
       public passport: string
     ){}
 }

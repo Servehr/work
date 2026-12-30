@@ -17,6 +17,7 @@ import { PageReducer } from "./reducer/management/page.reducer";
 import { AboutReducer } from "./reducer/cms/about.reducer";
 import { AktionReducer } from "./reducer/management/aktion.reducer";
 import { UserTypeReducer } from "./reducer/adminstrator/user-type.reducer";
+import { offerReducer } from "./reducer/offer.reducer";
 
 
 export default interface AppState 
@@ -55,5 +56,6 @@ export const AppReducer =
    pageState: PageReducer,
    aboutState: AboutReducer,
    aktionState: AktionReducer,
-   userTypeState: UserTypeReducer
+   userTypeState: UserTypeReducer,
+   offerState: offerReducer
 }

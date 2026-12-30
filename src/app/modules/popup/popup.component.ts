@@ -79,7 +79,7 @@ export class PopupComponent implements OnInit
 
     if (isPlatformBrowser(this.platformId)) 
     {
-      localStorage.setItem('newsletter_dismissed', '')
+      localStorage.setItem('newsletter_dismissed', 'true') 
       const hasSeenPopup = localStorage.getItem('newsletter_dismissed');
       
       if(!hasSeenPopup) 

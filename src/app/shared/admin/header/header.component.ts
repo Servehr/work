@@ -5,12 +5,14 @@ import { bootstrapHouseDoorFill, bootstrapList, bootstrapPersonBoundingBox } fro
 import { NgIcon } from '@ng-icons/core';
 import { NgClass } from '@angular/common';
 import { Router } from '@angular/router';
+import { ModalComponent } from '../../../components/modal/modal.component';
+import { PostComponent } from '../../post/post.component';
 
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [SearchComponent, NotificationComponent, NgIcon, NgClass],
+  imports: [SearchComponent, NotificationComponent, NgIcon, NgClass, ModalComponent, PostComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
@@ -22,6 +24,8 @@ export class HeaderComponent implements OnInit {
     openMobileNav : boolean = false
     hamburger: any = bootstrapList
     enableViewResults = signal<boolean>(false)
+    postJob = signal<boolean>(false)
+    modalWidth = signal<string>('w-[700px]')
 
     home: any = bootstrapHouseDoorFill
     style: any = {
@@ -75,6 +79,26 @@ export class HeaderComponent implements OnInit {
     goTo(page: string)
     {
       this.router.navigate([page])    
+    }
+
+    onConfirm(): void 
+    {
+
+    }  
+
+    closeModal()
+    {
+      this.postJob.update((toggle) => !toggle)
+    }
+
+    cancelModal()
+    {
+       this.postJob.set(false)
+    }
+
+    jobPost(): void 
+    {
+      this.postJob.update((toggle) => !toggle)
     }
     
 

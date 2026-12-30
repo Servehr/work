@@ -6,6 +6,7 @@ export const AuthInitialState: AuthResponse = {
     surname: "",
     token: "",
     uType: "",
+    firstTimer: false,
     passport: ""
 }
 

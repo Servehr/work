@@ -9,7 +9,7 @@ export class DatabaseService {
   constructor() { }
 
   // { userId: string, firstname: string, surname: string, token: string }
-  async newUser(user: { userId: string, firstname: string, surname: string, token: string, uType: string, passport: string }) 
+  async newUser(user: { userId: string, firstname: string, surname: string, token: string, uType: string, firstTimer: boolean, passport: string }) 
   {
     try 
     {

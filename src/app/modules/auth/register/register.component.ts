@@ -349,7 +349,7 @@ export class RegisterComponent
         //   setTimeout(() => {           
         //     this.store.dispatch(SetLoadingStatus({ loading: false }))
         //   }, 10000)
-        this.message = "Attend to all fields"
+      //   this.message = "Attend to all fields"
         this.store.dispatch(SetErrorMessage({ msg: this.message, statusCode: 400, operation: "user-onboarding"  }))
      }        
    }

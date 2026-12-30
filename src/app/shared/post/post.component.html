@@ -7,13 +7,29 @@
       <p 
         class="text-gray-500 font-bold mb-5 -pl-2"
       >
-        {{ title }}
+        {{ pageTitle }}
       </p> 
 
 
       <div  
         [formGroup]="postJob"
       >
+        <div 
+          class="w-full mb-4"
+        >
+          <input-field
+            [id]="'jobTitle'"
+            #jobTitle
+            [name]="'jobTitle'"
+            [placeholder]="'Enter job title'"
+            [type]="'text'"
+            [value]="''"
+            formControlName="jobTitle"
+            [customErrorMessages]="errorMessages"
+          >
+          </input-field>
+        </div> 
+
         <app-suggestion
           [suggest]="result()"
           (divisions)="divisions($event)"
@@ -70,19 +86,38 @@
         </div>
 
         <div 
-          class="w-full mb-4"
+          class="w-2/2 mb-4 flex gap-2"
         >
-          <input-field
-            [id]="'amount'"
-            #amount
-            [name]="'amount'"
-            [placeholder]="'Enter amount'"
-            [type]="'text'"
-            [value]="''"
-            formControlName="amount"
-            [customErrorMessages]="errorMessages"
-          >
-          </input-field>
+          <div class="w-1/2">
+            <input-field
+              [id]="'amount'"
+              #amount
+              [name]="'amount'"
+              [placeholder]="'Enter amount'"
+              [type]="'text'"
+              [value]="''"
+              formControlName="amount"
+              [customErrorMessages]="errorMessages"
+            >
+            </input-field>
+          </div>
+
+          <div 
+            class="w-1/2"
+          >                
+            <app-select 
+              #floor
+              [id]="'floor'"  
+              [name]="'floor'"  
+              [title]="'- Select floor -'"
+              [options]="floors"
+              formControlName="floor" 
+              [value]="option"
+              [customErrorMessages]="errorMessages"
+            >         
+           </app-select>
+          </div>
+
         </div>
 
         <div 
@@ -94,7 +129,8 @@
             [name]="'location'"
             [placeholder]="'Enter location'"
             [type]="'text'"
-            [value]="''"
+            [value]="value"
+            formControlName="location" 
           >
           </input-field>
 
@@ -111,7 +147,7 @@
             class="flex flex-col space-y-1 text-gray-200"
          >
            <app-text-area  
-              placeholder="Details abou the work"
+              placeholder="Details about the work"
               [rows]="rows"
               [cols]="cols"
               formControlName="jobInformation"
@@ -119,6 +155,15 @@
             >
            </app-text-area>
          </div>
+
+         @if(error())
+         {
+            <div 
+              class="w-full flex justify-center items-center text-white font-bold p-3 rounded-lg bg-red-700"
+            >
+              {{error()}}
+            </div>
+         }
          
          <div 
            class="flex justify-between mt-5"
@@ -140,7 +185,12 @@
               >
                 @if(isLoading)
                 {
-                  <p class="font-bold text-white"> ... saving </p>
+                   <div 
+                    class="font-bold text-white flex"
+                  > 
+                    <app-data-loader [size]="18"></app-data-loader> 
+                    <span> ... posting Offer </span>
+                  </div>
                 }
                 @if(!isLoading)
                 {

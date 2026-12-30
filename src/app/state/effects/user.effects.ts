@@ -166,7 +166,8 @@ export class UserEffect {
                     assign: { user: item?._id, _id: item?.role?._id, name: item?.role?.name, passport: item?.passport },
                     withdraw: { user: item?._id, _id: item?.role?._id, name: item?.role?.name },
                     edit: { user: item?._id, firstname: item?.firstname, surname: item?.surname, phone: item?.phone, email: item?.email, department: item?.department?._id  },
-                    act: { user: item?._id }
+                    act: { user: item?._id },
+                    view: item?._id
                   }))
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "user-profile"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200, page: 'staffs'  } }))

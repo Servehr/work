@@ -1,5 +1,4 @@
 import { Component, computed, EventEmitter, input, model, OnInit, Output, output, signal } from '@angular/core';
-import { LoaderComponent } from '../loader/loader.component';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, delay, distinctUntilChanged } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
@@ -9,6 +8,7 @@ import { getResponseMessage, getSpinnerStatus } from '../../state/selectors/spin
 import { getProfile } from '../../state/selectors/admin/user.selector';
 import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { sleepWait } from '../../util/sleep';
+import { DataLoaderComponent } from '../../shared/data-loader/data-loader.component';
 
 interface UserSearch 
 {
@@ -23,7 +23,7 @@ interface UserSearch
 @Component({
   selector: 'app-search',
   standalone: true,
-  imports: [LoaderComponent, ReactiveFormsModule, NgIf, NgFor, CommonModule],
+  imports: [DataLoaderComponent, ReactiveFormsModule, NgIf, NgFor, CommonModule],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss'
 })

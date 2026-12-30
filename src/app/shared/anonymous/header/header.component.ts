@@ -14,8 +14,9 @@ import { DatabaseService } from '../../../service/db/database.service';
 import { PASS_THE_TOKEN } from '../../../state/actions/auth.actions';
 import { BroadcastService } from '../../../service/util/broadcast.service';
 import { ModalComponent } from '../../../components/modal/modal.component';
-import { PostComponent } from '../../../modules/user/post/post.component';
+import { PostComponent } from '../../post/post.component';
 import { DataLoaderComponent } from '../../data-loader/data-loader.component';
+import { LogoutService } from '../../../service/logout.service';
 
 @Component({
   selector: 'app-header',
@@ -33,7 +34,10 @@ export class HeaderComponent implements OnInit {
     private subscription!: Subscription
     dbService = inject(DatabaseService)
     broadcastService = inject(BroadcastService)
+    endUserSession = inject(LogoutService)
+
     router = inject(Router)
+
     postJob = signal<boolean>(false)
     db = inject(DatabaseService)
 
@@ -84,22 +88,7 @@ export class HeaderComponent implements OnInit {
     openMobileNav : boolean = false;
 
     statusMessage = 'Waiting for messages...';
-
-    constructor()
-    {
-        from(this.authService.IsUserInSession())
-        .pipe(
-          switchMap((token) => 
-          {
-            if(token)
-            {
-              this.IsInSession = true
-            } 
-            return of()
-          })
-        )
-    }
-    
+   
     ngOnInit(): void 
     {
       this.subscription = this.broadcastService.messages$.subscribe(message => 
@@ -160,28 +149,14 @@ export class HeaderComponent implements OnInit {
     async logOutUser()
     {      
       this.logOut.update((currentValue: boolean) => !currentValue)
-      
-      await this.dbService.removeUser()
-      this.takeOut$.subscribe(() =>
-      {
-        this.store.dispatch(PASS_THE_TOKEN())
-        this.logOut.update((currentValue: boolean) => !currentValue)
-        this.sendMessage()
-        this.router.navigate(['auth/login'])
-      })
+      this.endUserSession.logUserOut()
     }
 
     wrteCategory()
     {
 
     }
-
-    sendMessage(): void 
-    {
-      const message = `User action at ${new Date().toLocaleTimeString()}`;
-      this.broadcastService.publish(message);
-    }
-
+    
     ngOnDestroy(): void 
     {
       this.subscription.unsubscribe();

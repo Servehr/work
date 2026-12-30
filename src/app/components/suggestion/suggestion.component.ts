@@ -14,7 +14,7 @@ import { getSearchSugesstions } from '../../state/selectors/suggestion.selector'
   templateUrl: './suggestion.component.html',
   styleUrls: ['./suggestion.component.scss']
 })
-export class    SuggestionComponent implements OnInit 
+export class SuggestionComponent implements OnInit 
 {
   searchControl = new FormControl('');
   suggestions$: Observable<string[]> = of([]);

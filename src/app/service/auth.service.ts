@@ -36,15 +36,15 @@ export class AuthService {
        return this._http.post<IAppResponse>(`${environment.url}auth/login`, { email, password })
     }
 
-    formatUserResponse(message: string, user: { _id: string, firstname: string, surname: string, token: string, uType: string, passport: string })
+    formatUserResponse(message: string, user: { _id: string, firstname: string, surname: string, token: string, uType: string, firstTimer: boolean, passport: string })
     {
-       const { _id, firstname, surname, token, uType, passport } = user
-       const InSession: { userId: string, firstname: string, surname: string, token: string, uType: string, passport: string } = { userId: _id, firstname: firstname, surname: surname, token: token, uType: uType, passport: passport }
+       const { _id, firstname, surname, token, uType, firstTimer, passport } = user
+       const InSession: { userId: string, firstname: string, surname: string, token: string, uType: string, firstTimer: boolean,  passport: string } = { userId: _id, firstname: firstname, surname: surname, token: token, uType: uType, firstTimer: firstTimer, passport: passport }
        this.persistUser(InSession)
-       return new AuthResponse(message, firstname, surname, token, uType, passport)
+       return new AuthResponse(message, firstname, surname, token, uType, firstTimer, passport)
     }
     
-    persistUser = async (InSession: { userId: string, firstname: string, surname: string, token: string, uType: string, passport: string }) =>
+    persistUser = async (InSession: { userId: string, firstname: string, surname: string, token: string, uType: string, firstTimer: boolean, passport: string }) =>
     {
        return await this.dbService.newUser(InSession)   
     }

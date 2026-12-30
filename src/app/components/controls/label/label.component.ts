@@ -1,5 +1,5 @@
 import { NgStyle } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 
 @Component({
   selector: 'app-label',
@@ -16,7 +16,8 @@ export class LabelComponent {
      'border-raidus' : '0%'
    }
 
-   @Input()
-   id: string = ""
+   title = input<string>('')
+   content = input<string>('')
+   noBorder = input<boolean>(false)
 
 }

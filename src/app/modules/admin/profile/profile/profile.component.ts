@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { SetLoadingStatus } from '../../../../state/actions/spinner.action';
 import AppState from '../../../../state/app.state';
@@ -16,7 +16,7 @@ import { getProfile } from '../../../../state/selectors/admin/user.selector';
 })
 export class ProfileComponent implements OnInit {
 
-  PageTitle: string = 'Profile'
+  PageTitle = signal<string>("Profile")
   message: string = ''
   statusCode!: number
 

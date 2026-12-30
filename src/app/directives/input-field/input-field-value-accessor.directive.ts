@@ -12,7 +12,7 @@ export class InputFieldValueAccessorDirective<T> implements ControlValueAccessor
     isRequired = false
     
     @Input()
-    value: string = 'saw'
+    value: string = ''
 
     private _isDisabled: Boolean = false
     private _isDestroyed$: any = new Subject<void>()

@@ -31,6 +31,8 @@ import { LoaderComponent } from '../../../../../components/loader/loader.compone
 import { UserAuthorizationComponent } from './user-authorization/user-authorization.component';
 import { WithdrawRoleComponent } from './withdraw-role/withdraw-role.component';
 import { DataLoaderComponent } from '../../../../../shared/data-loader/data-loader.component';
+import { HyperlinkNavigateToComponent } from '../../../../../util/icons/hyperlink-navigate-to/hyperlink-navigate-to.component';
+import { Router } from '@angular/router';
 
 // 1. Define your data structure
 type Person = { firstName: string; lastName: string; role: string, department: string }
@@ -51,6 +53,7 @@ export class StaffComponent implements OnInit {
 
   private store = inject(Store<AppState>)
   private destroyRef = inject(DestroyRef)
+  private router = inject(Router)
 
   @Input() title: string = ''
   @Input() buttonName: string = ''
@@ -118,15 +121,27 @@ export class StaffComponent implements OnInit {
   columns: ColumnDef<any>[] = [
     {
        accessorKey: 'firstname',
-       header: 'First Name'
+       header: 'First Name',
+       cell: (context) => 
+       {
+         return context?.row?.original?.firstname?.charAt(0).toUpperCase() + context?.row?.original?.firstname?.slice(1).toLowerCase()
+       }
     },
     {
        accessorKey: 'surname',
-       header: 'Last Name'
+       header: 'Last Name',
+       cell: (context) => 
+       {
+         return context?.row?.original?.surname?.charAt(0).toUpperCase() + context?.row?.original?.surname?.slice(1).toLowerCase()
+       }
     },
     {
        accessorKey: 'status',
-       header: 'Status'
+       header: 'Status',
+       cell: (context) => 
+       {
+         return context?.row?.original?.status?.charAt(0).toUpperCase() + context?.row?.original?.status?.slice(1).toLowerCase()
+       }
     },
     {
        accessorKey: 'phone',
@@ -140,14 +155,14 @@ export class StaffComponent implements OnInit {
        accessorKey: 'department',
        header: 'Department',
        cell: (context) => {
-          return context?.row?.original?.department?.name ? context?.row?.original?.department?.name : 'Pending'
+          return context?.row?.original?.department?.name ? context?.row?.original?.department?.name?.charAt(0).toUpperCase() + context?.row?.original?.department?.name?.slice(1).toLowerCase() : 'Pending'
        }
     },
     {
        accessorKey: 'role',
        header: 'Role',
        cell: (context) => {
-          return context?.row?.original?.role ?.name ? context?.row?.original?.role  ?.name : 'Pending'
+          return context?.row?.original?.role?.name ? context?.row?.original?.role?.name?.charAt(0).toUpperCase() + context?.row?.original?.role?.name?.slice(1).toLowerCase() : 'Pending'
        }
     },
     {
@@ -205,6 +220,30 @@ export class StaffComponent implements OnInit {
                clickEvent: (data) => this.actOnUser(data)
              }
            }
+        )
+       }       
+    },
+    {
+      accessorKey: 'view',
+      header: '...',
+      cell: (context) => 
+      {
+        const rowId: any = context.row.original?.view
+        const path: string = `/admin/profile/${rowId}`
+        const text: string = 'view user detail'
+
+        return flexRenderComponent (
+          HyperlinkNavigateToComponent, {
+            inputs: {
+              value: { path, text}
+            },
+            outputs: {
+              clickEvent: (path: string) => 
+              {
+                this.goTo(path)
+              }
+            }
+          }
         )
        }       
     }
@@ -283,6 +322,11 @@ export class StaffComponent implements OnInit {
        this.authority.set(data)
        this.administring = true
     }
+  }
+
+  goTo(path: string)
+  {
+    this.router.navigate([path])
   }
 
 

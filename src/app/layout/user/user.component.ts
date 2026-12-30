@@ -20,7 +20,7 @@ export class UserComponent {
   showText = input<boolean>(true)
 
   imageStyle: any = {
-    'border-radius' : '20%'
+    'border-radius' : '0%'
   }
 
   sidebarData = [

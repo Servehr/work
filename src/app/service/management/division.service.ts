@@ -10,9 +10,9 @@ export class DivisionService {
 
     constructor(private _http: HttpClient){}
 
-    divisions(category: string, page?: number, limit?: number) : Observable<any> 
+    divisions(artisan: string, page?: number, limit?: number) : Observable<any> 
     {
-      return this._http.get<any>(`${environment.url}division/category?category=${category}&page=${page}&limit=${limit}`);
+      return this._http.get<any>(`${environment.url}division/artisan?artisan=${artisan}&page=${page}&limit=${limit}`);
     }
     
     create(category: string, name: string, description: string) : Observable<any> 

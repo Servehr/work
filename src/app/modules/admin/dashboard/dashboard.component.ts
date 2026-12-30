@@ -23,16 +23,8 @@ export class DashboardComponent implements OnInit {
    private destroyRef = inject(DestroyRef);   
 
    title: string = "Overview"
-   users = ["first", "second", "third", "fourth", "fifth", "six", "seven", "eight"]
-
    summaries = signal<any>([])
    fetchingData = signal<boolean>(false)
-
-   @Input() Action: boolean = false
-   @Input() ViewAction: boolean = false
-   @Input() TableType: string = ''
-   
-   constructor(){}
 
    ngOnInit(): void 
    {
