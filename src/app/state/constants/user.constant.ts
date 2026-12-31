@@ -30,3 +30,5 @@ export const USER_ROLE_WITHDRAWN = '[user access restricted] default to least ro
 
 export const DASHBOARD = '[overview of application] short detail of operation'
 export const OVERVIEW = '[detail summary] short application summary'
+
+export const ACTION_ON_USER = '[perform action on user] act'

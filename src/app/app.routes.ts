@@ -64,6 +64,7 @@ import { FinanceComponent } from './modules/admin/finance/finance.component'
 import { AdsComponent } from './modules/admin/ads/ads.component'
 import { EngagementsComponent } from './modules/admin/engagements/engagements.component';
 import { OfferReviewComponent } from './modules/admin/offer-review/offer-review.component'
+import { OfferDetailComponent } from './modules/user/offer/offer-detail/offer-detail.component'
 
 
 export const routes: Routes = [
@@ -156,6 +157,7 @@ export const routes: Routes = [
          { path: 'dashboard', component: OverviewComponent },
          { path: 'info', component: InfoComponent  },
          { path: 'offers', component: OfferComponent  },
+         { path: 'offer/:detail', component: OfferDetailComponent  },
          { path: 'wallet', component: WalletComponent  },
          { path: 'post', component: CommunityPostComponent  },
          { path: 'events', component: HappeningComponent  },

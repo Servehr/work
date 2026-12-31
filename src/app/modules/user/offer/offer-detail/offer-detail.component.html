@@ -1,0 +1,313 @@
+@if(fetchingData() === true)
+{
+    <div 
+      class="h-[400px] box-shadow w-full flex justify-center items-center"
+    >
+        <app-data-loader></app-data-loader>
+    </div>
+}
+
+@if(fetchingData() === false)
+{
+  <div 
+    class="px-1 md:px-1"
+  >
+    <div 
+      class="grid md:grid-cols-12 grid-cols-1 gap-5 mt-7 mb-2 justify-center items-center md:px-3"
+    >
+        <button
+          type="button"
+          onclick="history.back()"
+          class="col-span-1 inline-flex items-center space-x-4 rounded-lg border border-gray-300 bg-white px-1 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-900/10"
+        >
+          <svg
+            class="h-3 w-3 transition-transform duration-150 group-hover:-translate-x-0.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span class="">Back</span>
+        </button>
+
+        <div 
+          class="flex col-span-11 justify-between items-center pr-2"
+        >
+          <div 
+            class="font-bold text-md text-gray-500 mb-3 px-3.5 py-2 w-fit whitespace-nowrap pt-4"
+          >
+            {{ PageTitle() }}
+          </div>
+
+          <div 
+            class="-mt-2 px-2 py-1 rounded-lg text-[11px] bg-yellow-100 cursor-pointer hover:bg-yellow-300"
+            (click)="openRateOffer()"
+          >
+            Rate Offer
+          </div>
+
+          <div 
+            class="-mt-2 px-2 py-1 rounded-lg text-[11px] bg-red-200 cursor-pointer hover:bg-red-400"
+            (click)="openReportOffer()"
+          >
+            Report Offer
+          </div>
+
+          <div 
+            class="-mt-2 px-2 py-1 rounded-lg text-[11px] bg-blue-200 cursor-pointer hover:bg-blue-400"
+            (click)="openInterestInOffer()"
+          >
+            Show Interest In Offer
+          </div>
+
+          <div 
+            class="-mt-2"
+          >
+            @if(data()?.status === 'pending')
+            {
+              <span class="px-2 py-1 rounded-lg text-[11px] bg-black text-white">{{data()?.status}}</span>
+            }
+            @if(data()?.status === 'approved')
+            {
+              <span class="px-2 py-1 rounded-lg text-[11px] bg-green-500 text-white">{{data()?.status}}</span>
+            }  
+            @if(data()?.status === 'cancelled')
+            {
+              <span class="px-2 py-1 rounded-lg text-[11px] bg-red-500 text-white">{{data()?.status}}</span>
+            } 
+          </div>
+        </div>
+
+    </div>
+  </div>
+
+
+<div 
+  class="grid md:grid-cols-12 grid-cols-1 gap-5 mt-7 mb-2 flex items-start md:px-3 flex align-top"
+>
+   <div 
+     class="flex-col col-span-12 md:col-span-3 shadow p-2 shadow border border-1"
+   >
+     <div 
+       class="flex justify-center items-center"
+     >
+      <app-image
+        [src]="data().user?.passport"
+        [alt]="'alt'"
+        [height]="height"
+        [width]="width"
+        [ngClass]="imageClass"
+        [style]="imageStyle"
+        objectFit="fill"
+        [customClass]="customClass()"
+      >
+      </app-image>
+     </div>
+     <div class="gap-1 w-full">
+        <app-label [title]="''" [content]="data().user?.firstname?.charAt(0).toUpperCase() + data().user?.firstname?.slice(1).toLowerCase() +' '+ data().user?.surname?.charAt(0).toUpperCase() + data().user?.surname?.slice(1).toLowerCase()" [noBorder]="true"></app-label>
+        <app-label [title]="''" [content]="data().user?.phone" [noBorder]="true"></app-label>
+        <app-label [title]="''" [content]="data().user?.email" [noBorder]="true"></app-label>
+     </div>
+   </div>
+
+  <div 
+     class="d-flex md:d-flex col-span-12 md:col-span-9 "
+   >
+    <div class="w-full flex p-2 gap-3 items-start">
+      <div 
+        class="w-1/2"
+      >
+        <app-label [title]="'Title'" [content]="data().title?.charAt(0).toUpperCase() + data().title?.slice(1).toLowerCase()"></app-label>
+      </div>
+
+      <div 
+        class="w-1/2"
+      >
+        <div 
+          class="flex-col p-2 shadow-md border-1 border-blue-200"
+        >
+          <span
+            class="w-full text-sm"
+          >
+           Divisions
+          </span>
+          <ul 
+            class="list-disc list-inside"
+          >
+            @for(division of data()?.divisions; track division.name)
+            {
+              <li>{{ division.name?.charAt(0).toUpperCase() + division.name?.slice(1).toLowerCase() }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full flex p-2 gap-3 items-start">
+      <div 
+        class="w-1/4"
+      >
+        <app-label [title]="'Amount'" [content]="formatAmount(data().amount)"></app-label>
+      </div>
+      <div 
+        class="w-1/4"
+      >
+        <app-label [title]="'Tag'" [content]="percentage(data().amount)"></app-label>
+      </div>
+      <div 
+        class="w-2/4"
+      >
+        <app-label [title]="'Tag'" [content]="data().tag?.charAt(0).toUpperCase() + data().tag?.slice(1).toLowerCase()"></app-label>
+      </div>
+    </div>
+
+    <div 
+      class="w-full flex p-2 gap-3 items-start"
+    >      
+      <div 
+        class="w-1/2"
+      >
+        <app-label [title]="'Country'" [content]="data().country?.charAt(0).toUpperCase() + data().country?.slice(1).toLowerCase()"></app-label>
+      </div>
+      <div 
+        class="w-1/2"
+      >
+        <app-label [title]="'State'" [content]="data().state?.charAt(0).toUpperCase() + data().state?.slice(1).toLowerCase()"></app-label>
+      </div>
+    </div>
+    
+    <div 
+      class="w-full flex p-2 gap-3 items-start"
+    >
+      <div 
+        class="w-1/2"
+      >
+        <app-label [title]="'Workers Needed'" [content]="data().noOfWorkers"></app-label>
+      </div>
+      <div 
+        class="w-1/2"
+      >
+        <app-label [textColor]="data().Status !== 'pending' ? 'text-blue-600' : data().Status === 'accept' ? 'text-green-600' : 'text-red-700'" [title]="'Status'" [content]="data().status?.charAt(0).toUpperCase() + data().status?.slice(1).toLowerCase()"></app-label>
+      </div>
+      <div 
+        class="w-1/2"
+      >
+        <app-label [textColor]="data().paymentStatus ? 'text-green-800' : 'text-red-700'" [title]="'Payment Status'" [content]="data().paymentStatus ? 'Yes' : 'No'"></app-label>
+      </div>
+    </div>
+
+    <app-label [title]="'Address'" [content]="data().address?.charAt(0).toUpperCase() + data().address?.slice(1).toLowerCase()"></app-label>
+
+    <app-label [title]="'Information About Offer'" [content]="data().information"></app-label>
+
+    <div class="p-2"></div>
+
+    <div 
+     class=""
+    >
+      <form 
+        [formGroup]="commentForm"
+        class="flex flex-col space-y-5 mb-5"
+      >
+          <div 
+            class="flex flex-col space-y-1 text-gray-200"
+          >
+            <app-text-area  
+              placeholder="Enter comment"
+              [rows]="rows"
+              [cols]="cols"
+              formControlName="comment"
+              [customErrorMessages]="errorMessages"
+              [value]="''"
+            >
+            </app-text-area>
+          </div>
+          <div 
+             class="flex justify-end -mt-5 mb-4"
+          >
+            <app-botin
+              (ChangeOnButtonHoverIn)="ChangeOnButtonHoverIn()" 
+              (ChangeOnButtonHoverOut)="ChangeOnButtonHoverOut()"
+              (sendData)="writeComment()"
+              [style]="style"
+              (click)="write()"
+            >
+              <div
+                class="flex flex-col space-y-1 items-center justify-between"
+              >
+                @if(isLoading())
+                {
+                   <div 
+                    class="font-bold text-white flex"
+                  > 
+                    <app-data-loader [size]="18"></app-data-loader> 
+                    <span> ... posting Offer </span>
+                  </div>
+                }
+                @if(!isLoading())
+                {
+                  <h3>Post</h3>
+                }
+              </div>
+            </app-botin>
+          </div>
+      </form>
+    </div>
+
+    <div 
+      class="d-flex md:d-flex col-span-12 md:col-span-9 m-1 md:m-0"
+    >
+      @if(!data().comments)
+      {
+        <div 
+          class="w-full border border-1 flex justify-center items-center rounded-lg h-[120px]"
+        >
+          No Comment Yet
+        </div>
+      } 
+      @if(data().comments)
+      {
+        <p class="font-bold text-blue-400 mb-2">Comments:</p>
+        @for(comment of userComments(); track comment?.firstname)
+        {
+          <app-comment-post [post]="comment"></app-comment-post>
+        }
+      }
+    </div>
+    
+    <div class="p-10"></div>
+
+    </div>  
+  </div>
+}
+
+<app-modal 
+  [isOpen]="rateOffer()" 
+  title="'Rate Offer'" 
+  [modalWidth]="modalWidth()"
+  (closeModal)="closeRatingOffer()"
+>
+
+</app-modal>
+
+<app-modal 
+  [isOpen]="reportOffer()" 
+  title="'Report Offer'" 
+  [modalWidth]="modalWidth()"
+  (closeModal)="closeReportOffer()"
+>
+
+</app-modal>
+
+
+<app-modal 
+  [isOpen]="interestInOffer()" 
+  title="'Show Interest In Offer'" 
+  [modalWidth]="modalWidth()"
+  (closeModal)="closeInterestInOffer()"
+>
+
+</app-modal>

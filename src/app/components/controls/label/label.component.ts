@@ -19,5 +19,6 @@ export class LabelComponent {
    title = input<string>('')
    content = input<string>('')
    noBorder = input<boolean>(false)
+   textColor = input<string>('text-gray-400')
 
 }

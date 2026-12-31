@@ -6,9 +6,9 @@ import { Router } from "@angular/router";
 import { Store } from "@ngrx/store";
 import { SetErrorMessage, SetLoadingStatus } from "../actions/spinner.action";
 import AppState from "../app.state";
-import { ADMINSITER_USER, ASSIGNED_RESTRICTION, DASH_BOARD, FastForm, OVER_VIEW, PROFILE_SUCCESS, RETRIEVED_STAFFS, SEARCH_SUCCESS, SERARCH_USER, STAFF_CREATION, STAFF_CREATION_SUCCESS, STAFFS, START_PROFILE, SUBSCRIBE, UPDATE_USER, USER_ADMINISTRATION, USER_RESTRICTION, WITHDRAW_USER } from "../actions/user.actions";
+import { ADMINSITER_USER, DASH_BOARD, FastForm, OVER_VIEW, PROFILE_SUCCESS, RETRIEVED_STAFFS, SEARCH_SUCCESS, SERARCH_USER, STAFF_CREATION, STAFF_CREATION_SUCCESS, STAFFS, START_PROFILE, SUBSCRIBE, UPDATE_USER, USER_ADMINISTRATION, USER_RESTRICTION, WITHDRAW_USER } from "../actions/user.actions";
 import { UserService } from "../../service/user.service";
-import { STAFF_SUCCESS, USER_PROFILE_SUCCESS, USER_SEARCH_START } from "../constants/user.constant";
+import { USER_PROFILE_SUCCESS } from "../constants/user.constant";
 import { ToastrService } from "ngx-toastr";
 
 @Injectable({

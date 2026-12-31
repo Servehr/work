@@ -185,10 +185,11 @@ export class HeaderComponent implements OnInit {
     }
 
     goToPage  = async (page: any) =>
-    {
+    {console.log(page)
       if(page === '/dashboard')
       {
         const userType = await this.db.getUser()
+        console.log(userType)
         if(userType[0].uType === 'admin')
         {
           this.router.navigate(['/admin'])
