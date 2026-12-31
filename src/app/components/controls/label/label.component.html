@@ -1,9 +1,9 @@
 <div 
-  class="w-full flex-col {{ noBorder() ? 'p-2 mb-1' : 'py-3 px-2 shadow-md border-1 border-blue-200 mb-3' }} text-gray-400 bg-gray-50"
+  class="w-full flex-col {{ noBorder() ? 'p-2 mb-1' : 'py-3 px-2 shadow-md border-1 border-blue-200 mb-3' }} {{ textColor() }} bg-gray-50"
 > 
   <div class="text-sm text-gray-500">{{ title() }}</div>
   <div 
-    class="text-md text-gray-700"
+    class="text-md {{ textColor() }}"
   >
     {{ content() }}
   </div>

@@ -222,6 +222,7 @@ export class RegisterComponent
       fileSizeExceeded: 'File maximum upload exceeded',
       invalidExtension: 'Only file types is allowed (png)'  
    } 
+   
    private destroyRef = inject(DestroyRef);
    data = signal<any>([])
 

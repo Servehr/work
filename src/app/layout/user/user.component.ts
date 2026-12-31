@@ -5,11 +5,17 @@ import { HeaderComponent } from '../../shared/anonymous/header/header.component'
 import { SidebarComponent } from '../../shared/sidebar/sidebar.component';
 import { PlacardComponent } from '../../components/placard/placard.component';
 import { AuthService } from '../../service/auth.service';
+import { ImageUploadComponent } from '../../components/image-upload/image-upload.component';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { fileValidator } from '../../modules/auth/register/register.component';
+import { InputFieldComponent } from '../../components/controls/input-field/input-field.component';
+import { BotinComponent } from '../../components/controls/botin/botin.component';
+import { DataLoaderComponent } from '../../shared/data-loader/data-loader.component';
 
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [RouterOutlet, PlacardComponent, HeaderComponent, FooterComponent, SidebarComponent],
+  imports: [ReactiveFormsModule, RouterOutlet, BotinComponent, DataLoaderComponent, InputFieldComponent, PlacardComponent, HeaderComponent, FooterComponent, SidebarComponent, ImageUploadComponent],
   templateUrl: './user.component.html',
   styleUrl: './user.component.scss'
 })
@@ -17,10 +23,19 @@ export class UserComponent {
 
   authService = inject(AuthService)
   user = signal({ firstname: '', surname: '', passport: '', userType: '' })
-  showText = input<boolean>(true)
+
+  isLoading = signal<boolean>(false)
+  showText = signal<boolean>(true)
+  disabled = signal<boolean>(false)
+
+  style: any = {
+    'background-color' : '#be9d18',
+    'color': 'black',
+    'padding': '20px'
+  }  
 
   imageStyle: any = {
-    'border-radius' : '0%'
+    'border-radius' : '20%'
   }
 
   sidebarData = [
@@ -39,9 +54,27 @@ export class UserComponent {
     { label: 'settings', path: '/user/settings', icon: '' },
   ]
 
-  constructor()
-  {
+  errorMessages = 
+  { 
+    passwordRequired: 'Enter Pasword',
+    passportRequired: 'Kindly upload your passport photograph',
+    fileSizeExceeded: 'File maximum upload exceeded',
+    invalidExtension: 'Only file types is allowed (png)'  
+  }
+
+  private readonly MAX_SIZE = 2097152; 
+  private readonly ALLOWED_EXT = ['jpeg', 'jpg', 'png'];  
+
+  firstTimer: FormGroup
+  
+  constructor() 
+  { 
     this.userInfo()
+
+    this.firstTimer = new FormGroup(
+    {
+      ninImage: new FormControl(null, fileValidator('ninRequired', this.MAX_SIZE, this.ALLOWED_EXT))
+    })   
   }
 
   userInfo = async () => 
@@ -53,7 +86,30 @@ export class UserComponent {
   ngOninit()
   {
      this.userInfo()
-  }  
+  } 
+  
+  ChangeOnButtonHoverIn()
+  {
+    this.style = {
+      'background-color' : '#776005',
+      'color': 'white',
+      'padding': '20px'     
+    }
+  }
+
+  ChangeOnButtonHoverOut()
+  {
+     this.style = {
+      'background-color' : '#be9d18',
+      'color': 'black',
+      'padding': '20px'   
+     } 
+  }
+  
+  write()
+  {
+
+  }
   
   
 

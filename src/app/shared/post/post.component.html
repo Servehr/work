@@ -88,7 +88,7 @@
         <div 
           class="w-2/2 mb-4 flex gap-2"
         >
-          <div class="w-1/2">
+          <div class="w-1/4">
             <input-field
               [id]="'amount'"
               #amount
@@ -102,8 +102,29 @@
             </input-field>
           </div>
 
+          <div class="w-1/4">
+            <input-field
+              [id]="'noOfWorkers'"
+              #workers
+              [name]="'noOfWorkers'"
+              [placeholder]="'No of workers?'"
+              [type]="'number'"
+              [value]="''"
+              formControlName="noOfWorkers"
+              [customErrorMessages]="errorMessages"
+            >
+            </input-field>
+            <div 
+              class="row {{ noOfWorkersError() ? 'text-red-400 mb-3 text-[13px] font-bolder mt-2' : 'text-red-400 mb-3 text-[14px] font-bolder mt-2' }}"
+              style="font-weight: bold;"
+            >          
+              {{ noOfWorkersError() ? noOfWorkersError() : ''  }}  
+            </div>            
+            
+          </div>
+
           <div 
-            class="w-1/2"
+            class="w-2/4"
           >                
             <app-select 
               #floor

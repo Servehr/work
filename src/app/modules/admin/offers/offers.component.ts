@@ -28,7 +28,7 @@ import { HyperlinkNavigateToComponent } from '../../../util/icons/hyperlink-navi
 
 
 @Component({
-  selector: 'app-staff',
+  selector: 'app-offers',
   standalone: true,
   imports: [
               FlexRenderDirective, ModalComponent, NgIcon, ReactiveFormsModule, LoaderComponent, DataLoaderComponent, InputFieldComponent, BotinComponent 
@@ -142,17 +142,25 @@ export class OffersComponent implements OnInit {
       header: 'State',
       cell: (info) => toSentenceCase(info.renderValue() as string),
     },
+    // {
+    //   accessorKey: 'address',
+    //   header: 'Address',
+    //   cell: (info) => toSentenceCase(info.renderValue() as string),
+    // },
     {
-      accessorKey: 'address',
-      header: 'Address',
-      cell: (info) => toSentenceCase(info.renderValue() as string),
+      accessorKey: 'requiredWorker',
+      header: 'Workers',
+      cell: (info) => {
+        const request = info.renderValue()
+        return `<div class="flex justify-center items-center">`+request+`</div>`
+      }
     },
     {
       accessorKey: 'technicianRequest',
       header: 'Request',
       cell: (info) => {
         const request = info.renderValue()
-        return request
+        return `<div class="flex justify-center items-center">`+request+`</div>`
       }
     },
     {
@@ -160,7 +168,7 @@ export class OffersComponent implements OnInit {
       header: 'Comments',
       cell: (info) => {
         const comment = info.renderValue()
-        return comment
+        return `<div class="flex justify-center items-center">`+comment+`</div>`
       }
     },
     {
@@ -174,15 +182,18 @@ export class OffersComponent implements OnInit {
 
         if(status === 'pending')
         {
-          match = `<span class="px-2 py-1 rounded-lg text-[11px] bg-black text-white">`+status+`</span>`
+          // match = `<span class="px-2 py-1 rounded-lg text-[11px] bg-black text-white">`+status+`</span>`
+          match = `<span class="px-2 py-1 rounded-lg text-[12px] text-black font-bold">`+status?.charAt(0).toUpperCase() + status?.slice(1).toLowerCase()+`</span>`
         }
         if(status === 'approved')
         {
-          match = `<span class="px-2 py-1 rounded-lg text-[11px] bg-green-500 text-white">`+status+`</span>`
+          match = `<span class="px-2 py-1 rounded-lg text-[12px] text-green-700 font-bold">`+status?.charAt(0).toUpperCase() + status?.slice(1).toLowerCase()+`</span>`
+          // match = `<span class="px-2 py-1 rounded-lg text-[12px] bg-green-500 text-white">`+status+`</span>`
         }  
         if(status === 'cancelled')
         {
-          match = `<span class="px-2 py-1 rounded-lg text-[11px] bg-red-500 text-white">`+status+`</span>`
+          // match = `<span class="px-2 py-1 rounded-lg text-[12px] bg-red-500 text-white">`+status+`</span>`
+          match = `<span class="px-2 py-1 rounded-lg text-[12px] text-red-700 font-bold">`+status?.charAt(0).toUpperCase() + status?.slice(1).toLowerCase()+`</span>`
         } 
         return match
       }
@@ -193,7 +204,17 @@ export class OffersComponent implements OnInit {
       cell: (info) => 
       {
         const paymentStatus = info.renderValue() === false ? 'Not Paid' : 'Paid'
-        return paymentStatus
+        let match: string = ''
+
+        if(paymentStatus === 'Not Paid')
+        {
+          match = `<span class="px-2 py-1 rounded-lg text-[10px] bg-red-500 text-white">`+paymentStatus+`</span>`
+        }
+        if(paymentStatus === 'Paid')
+        {
+          match = `<span class="px-2 py-1 rounded-lg text-[10px] bg-green-500 text-white">`+paymentStatus+`</span>`
+        } 
+        return match
 
       },
     },

@@ -42,13 +42,18 @@ export const jobDescriptionRequired = (control: AbstractControl): ValidationErro
    return control.value?.length === 0 || control.value === null ? { jobDescriptionRequired : 'jobDescriptionRequired' } :  null
 }
 
+export const noOfWorkersRequired = (control: AbstractControl): ValidationErrors | null => 
+{
+   return control.value?.length === 0 || control.value === null ? { noOfWorkersRequired : 'noOfWorkersRequired' } :  null
+}
+
 
 
 @Component({
   selector: 'app-post',
   standalone: true,
   imports: [
-              RouterModule, ReactiveFormsModule, CommonModule, NgIf, NgFor, DataLoaderComponent, SelectComponent,
+              RouterModule, ReactiveFormsModule, CommonModule, NgIf, NgFor, DataLoaderComponent, SelectComponent, DataLoaderComponent,
               BotinComponent, InputFieldComponent, CheckComponent, ModalComponent, TextAreaComponent, LoaderComponent, SearchComponent, SuggestionComponent
            ],
   templateUrl: './post.component.html',
@@ -64,6 +69,7 @@ export class PostComponent implements OnInit, OnChanges {
    close = output()
    option: string = '-1'
    @ViewChild('location') location: ElementRef | undefined
+   @ViewChild('workers') wk!: InputFieldComponent<number>
    posting = input<boolean>(false)
    loadingCategories = signal<boolean>(false)
    enable = signal<boolean>(true)
@@ -81,6 +87,7 @@ export class PostComponent implements OnInit, OnChanges {
    locationError = signal<string>('')
    postingJobError = signal<string>('')
    selectDivisionError = signal<string>('')
+   noOfWorkersError = signal<string>('')
    error = signal<string>('')
        
    pageTitle: string = 'Post Job'
@@ -107,7 +114,8 @@ export class PostComponent implements OnInit, OnChanges {
      jobTitleRequired: 'Enter job title',
      jobAmountRequired: 'Enter job amount',
      floorLevelRequired: 'Select floor level',
-     jobDescriptionRequired: 'Give necessary info about the job'
+     jobDescriptionRequired: 'Give necessary info about the job',
+     noOfWorkersRequired: 'Give the number of worker you need on site'
    } 
 
    floors: { _id: string, name: string }[] = 
@@ -132,7 +140,8 @@ export class PostComponent implements OnInit, OnChanges {
           jobTitle: new FormControl('', [jobTitleRequired]),
           floor: new FormControl('-1', [floorLevelRequired]),
           jobInformation: new FormControl('', [jobDescriptionRequired]),
-          location: new FormControl('')
+          location: new FormControl(''),
+          noOfWorkers: new FormControl('', [noOfWorkersRequired])
         }
       );
 
@@ -194,7 +203,6 @@ export class PostComponent implements OnInit, OnChanges {
         this.options.push(this.fb.control(content))      
       }
     }
-    console.log(this.selectedOption())
   }
 
   closeModal()
@@ -259,6 +267,7 @@ export class PostComponent implements OnInit, OnChanges {
       this.locationError.set("Give location where work will be done")
       this.isLoading = false
     }
+
     // this.store.dispatch(SetLoadingStatus({ loader: { loading: true, statusCode: 0 }}))
     if(this.postJob.valid)
     {
@@ -266,29 +275,39 @@ export class PostComponent implements OnInit, OnChanges {
       .pipe(delay(1000))
       .subscribe(jobPosting => 
        {
-         const jobTitle = jobPosting['jobTitle']!
-         const jobOptions = jobPosting['options']!
-         const jobAmount = jobPosting['amount']!
-         const jobFloor = jobPosting['floor']!
-         const jobInfo = jobPosting['jobInformation']!  
-         const jobLocation = jobPosting['location']
+          const workerValue = this.wk?.value
+          if(workerValue === "" || Number(workerValue) < 0 || Number(workerValue) === 0 || workerValue === null)
+          {
+            this.noOfWorkersError.set("How many artisan do you need")
+            this.isLoading = false
+          } else {
 
-         const workOffer = 
-         {
-            work: this.job(),
-            divisions: this.selectedOption(),
-            title: jobTitle,
-            amount: jobAmount,
-            floor: jobFloor,
-            information: jobInfo,
-            longitude: this.longitude(),
-            latitude: this.latitude(),
-            country: this.country(),
-            state: this.state(),
-            location: jobLocation,
-            address: this.address()
-         }
-        this.store.dispatch(POST_OFFER({ offer: workOffer }))
+            const jobTitle = jobPosting['jobTitle']!
+            const jobOptions = jobPosting['options']!
+            const jobAmount = jobPosting['amount']!
+            const jobFloor = jobPosting['floor']!
+            const jobInfo = jobPosting['jobInformation']!  
+            const jobLocation = jobPosting['location']
+            const noOfWorkers = jobPosting['noOfWorkers']!  
+
+            const workOffer = 
+            {
+                work: this.job(),
+                divisions: this.selectedOption(),
+                title: jobTitle,
+                amount: jobAmount,
+                floor: jobFloor,
+                information: jobInfo,
+                longitude: this.longitude(),
+                latitude: this.latitude(),
+                country: this.country(),
+                state: this.state(),
+                location: jobLocation,
+                noOfWorkers: noOfWorkers,
+                address: this.address()
+            }
+            this.store.dispatch(POST_OFFER({ offer: workOffer }))
+          }
        }
       )
     } else {

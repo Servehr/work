@@ -166,29 +166,38 @@
       </div>
     </div>
 
-    <div class="w-full flex p-2 gap-3 items-start">
-      <div 
-        class="w-1/2"
-      >
-        <app-label [title]="'Status'" [content]="data().status?.charAt(0).toUpperCase() + data().status?.slice(1).toLowerCase()"></app-label>
-      </div>
+    <div 
+      class="w-full flex p-2 gap-3 items-start"
+    >      
       <div 
         class="w-1/2"
       >
         <app-label [title]="'Country'" [content]="data().country?.charAt(0).toUpperCase() + data().country?.slice(1).toLowerCase()"></app-label>
       </div>
-    </div>
-
-    <div class="w-full flex p-2 gap-3 items-start">
       <div 
         class="w-1/2"
       >
         <app-label [title]="'State'" [content]="data().state?.charAt(0).toUpperCase() + data().state?.slice(1).toLowerCase()"></app-label>
       </div>
+    </div>
+    
+    <div 
+      class="w-full flex p-2 gap-3 items-start"
+    >
       <div 
         class="w-1/2"
       >
-        <app-label [title]="'Payment Status'" [content]="data().paymentStatus ? 'Yes' : 'No'"></app-label>
+        <app-label [title]="'Workers Needed'" [content]="data().noOfWorkers"></app-label>
+      </div>
+      <div 
+        class="w-1/2"
+      >
+        <app-label [textColor]="data().Status !== 'pending' ? 'text-blue-700' : data().Status === 'accept' ? 'text-green-600' : 'text-red-700'" [title]="'Status'" [content]="data().status?.charAt(0).toUpperCase() + data().status?.slice(1).toLowerCase()"></app-label>
+      </div>
+      <div 
+        class="w-1/2"
+      >
+        <app-label [textColor]="data().paymentStatus ? 'text-green-800' : 'text-red-700'" [title]="'Payment Status'" [content]="data().paymentStatus ? 'Yes' : 'No'"></app-label>
       </div>
     </div>
 

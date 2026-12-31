@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { catchError, map, switchMap, tap } from "rxjs/operators";
+import { catchError, exhaustMap, map, switchMap, tap } from "rxjs/operators";
 import { of } from "rxjs";
 import { Store } from "@ngrx/store";
 import { SetErrorMessage, SetLoadingStatus } from "../actions/spinner.action";
@@ -8,6 +8,7 @@ import AppState from "../app.state";
 import { OfferService } from "../../service/offer.service";
 import { GET_OFFER_DETAIL, GET_OFFERS, OFFER_DETAIL_REVIEW, OFFER_SUCCESS, OFFERs_PLACED, POST_OFFER } from "../actions/offer.actions";
 import { ToastrService } from "ngx-toastr";
+import { ACT_ON_USER } from "../actions/user.actions";
 
 
 @Injectable({
@@ -38,7 +39,8 @@ export class OfferEffect {
                     ...item,
                     percentage: { amount: (item?.amount * 0.15) },
                     technicianRequest: item?.request?.length,
-                    comments: item?.comments ? item?.comments?.length : 0
+                    comments: item?.comments ? item?.comments?.length : 0,
+                    requiredWorker: (item?.noOfWorkers && item?.noOfWorkers !== null && item?.noOfWorkers !== undefined && item?.noOfWorkers > 0) ? item?.noOfWorkers : 1
                   }))
                   this.store.dispatch(SetErrorMessage({ msg: "successful", statusCode: 200, operation: "get-offer"  }))
                   this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 200, page: 'get-offer' }}))
@@ -99,7 +101,7 @@ export class OfferEffect {
       return this.actions$.pipe(
         ofType(GET_OFFER_DETAIL),
           switchMap((action) => 
-           {
+           {console.log(action)
             return this.offerService.offerDetail(action?.offerDetail)
              .pipe(
                 map((data) => 
@@ -119,7 +121,31 @@ export class OfferEffect {
             )
           })
       )
-    })   
+    }) 
+    
+    takeActionOnUser$ = createEffect(() => {
+      return this.actions$.pipe(
+          ofType(ACT_ON_USER),
+          exhaustMap((action) => {
+            return this.offerService.authorizeUserOffer(action?.offer)
+               .pipe(
+                  map((data) => 
+                  {
+                    this.store.dispatch(SetErrorMessage({ msg: data?.message, statusCode: data?.statusCode, operation: "overview"  }))
+                    this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'dashboard' }}))
+                    return GET_OFFER_DETAIL({ offerDetail: action?.offer })
+                  }),
+                  catchError((err: any) => 
+                    {
+                      this.store.dispatch(SetErrorMessage({ msg: err.error?.message, statusCode: err.error?.statusCode, operation: "overview"  }))
+                      this.store.dispatch(SetLoadingStatus({ loader: { loading: false, statusCode: 0, page: 'dashboard' }}))
+                      return of();
+                    }
+                  )
+              )
+           })
+          )
+    })    
       
 
 }
