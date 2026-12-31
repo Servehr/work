@@ -57,7 +57,7 @@ export const AuthorizationGuard: CanActivateChildFn = (childRoute, state) => {
     take(1),
     map((userType) => {
       const role = userType?.toLowerCase() ?? '';
-      const userRoles = ['technician'];
+      const userRoles = ['technician', undefined];
 
       // return state.url.startsWith('/admin') ? true : router.createUrlTree(['/admin']);
       // console.log(role)
